@@ -587,3 +587,9 @@
 .order-combo-discount-total{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px dashed rgba(23,60,43,.16);color:#80662f;font:700 14px/1.3 Arial,sans-serif}
 .order-combo-discount-total strong{white-space:nowrap;color:#80662f;font-size:16px}
 @media(max-width:600px){.order-combo-products{padding:6px 8px;gap:2px}.order-combo-product{font-size:12px;line-height:1.25}.order-combo-product.is-addon{font-size:11px}.order-combo-discount{font-size:11px}}
+
+/* Make combo savings stand out in Order Desk */
+.order-combo-discount{display:inline-flex;align-items:center;gap:4px;width:fit-content;max-width:100%;margin:6px 0 3px;padding:6px 10px;border:1px solid #d8bc77;border-radius:8px;background:#fff3d7;color:#765719;font:800 12px/1.25 Arial,sans-serif;overflow-wrap:anywhere}
+.order-combo-discount-total{margin:8px 0;padding:11px 12px;border:1px solid #d8bc77;border-radius:10px;background:#fff3d7;border-top:1px solid #d8bc77;color:#765719}
+.order-combo-discount-total strong{color:#765719;font-size:17px}
+@media(max-width:600px){.order-combo-discount{font-size:11px;padding:5px 8px}.order-combo-discount-total{padding:9px 10px}}
