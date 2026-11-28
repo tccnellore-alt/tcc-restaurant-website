@@ -572,3 +572,18 @@
 #loadMoreOrdersButton.orders-pagination{display:block;margin:16px auto;padding:10px 16px;border:1px solid var(--green);border-radius:10px;background:#fff;color:var(--green);font-weight:700;cursor:pointer}
 #loadMoreOrdersButton.orders-pagination[hidden]{display:none!important}
 #loadMoreOrdersButton.orders-pagination:disabled{opacity:.65;cursor:wait}
+
+/* Combo item breakdown in Order Desk */
+.order-combo-includes-label{display:block;margin:8px 0 4px;color:#7b704f;font:800 10px/1.2 Arial,sans-serif;letter-spacing:.06em}
+.order-combo-products{display:grid;gap:3px;margin:0 0 6px;padding:7px 9px;border:1px solid rgba(23,60,43,.12);border-radius:9px;background:rgba(244,238,225,.38)}
+.order-combo-product{display:flex;align-items:flex-start;gap:6px;min-width:0;color:#3b4c40;font:600 13px/1.3 Arial,sans-serif}
+.order-combo-product-marker{flex:0 0 10px;color:#8e7845;font-weight:800}
+.order-combo-product-text{flex:1;min-width:0;overflow-wrap:anywhere}
+.order-combo-pasta-group{display:grid;gap:3px;padding-bottom:4px;margin-bottom:3px;border-bottom:1px dashed rgba(23,60,43,.15)}
+.order-combo-product.is-addon{padding-left:14px;color:#657067;font-size:12px;font-weight:500}
+.order-combo-addon-price{flex:0 0 auto;white-space:nowrap;color:#566b5d;font-size:12px;font-weight:800}
+.order-combo-discount{display:block;margin:5px 0 2px;color:#986f25;font:800 12px/1.3 Arial,sans-serif}
+.order-combo-price-details{display:block;color:#737a73;font:500 11px/1.35 Arial,sans-serif}
+.order-combo-discount-total{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px dashed rgba(23,60,43,.16);color:#80662f;font:700 14px/1.3 Arial,sans-serif}
+.order-combo-discount-total strong{white-space:nowrap;color:#80662f;font-size:16px}
+@media(max-width:600px){.order-combo-products{padding:6px 8px;gap:2px}.order-combo-product{font-size:12px;line-height:1.25}.order-combo-product.is-addon{font-size:11px}.order-combo-discount{font-size:11px}}
