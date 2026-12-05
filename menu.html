@@ -2979,6 +2979,19 @@ body:not(.menu-text-mode) .menu-section .m-item{
  .tcc-weekly-combo-grid .tcc-combo-price strong{font-size:18px!important}
  .tcc-weekly-combo-grid .tcc-combo-price span{padding:4px 6px!important;font-size:7px!important}
 }
+
+/* Keep the weekly title and rounded special badge on one clean row. */
+.tcc-weekly-combo-grid .tcc-combo-content{display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;grid-template-rows:auto auto auto auto!important;column-gap:8px!important;row-gap:0!important;align-items:center!important}
+.tcc-weekly-combo-grid .tcc-combo-kicker{grid-column:2!important;grid-row:1!important;align-self:center!important;justify-self:end!important;margin:0!important;max-width:100%!important;font-size:8px!important;padding:4px 7px!important;white-space:nowrap!important;letter-spacing:.025em!important}
+.tcc-weekly-combo-grid .tcc-combo-card h3{grid-column:1!important;grid-row:1!important;align-self:center!important;min-width:0!important;margin:0!important;font-size:18px!important;line-height:1.15!important}
+.tcc-weekly-combo-grid .tcc-combo-includes-label{grid-column:1/-1!important;grid-row:2!important;margin:5px 0 6px!important}
+.tcc-weekly-combo-grid .tcc-combo-products{grid-column:1/-1!important;grid-row:3!important}
+.tcc-weekly-combo-grid .tcc-combo-price{grid-column:1/-1!important;grid-row:4!important}
+@media(max-width:380px){
+ .tcc-weekly-combo-grid .tcc-combo-content{column-gap:5px!important}
+ .tcc-weekly-combo-grid .tcc-combo-kicker{font-size:7px!important;padding:3px 5px!important}
+ .tcc-weekly-combo-grid .tcc-combo-card h3{font-size:16px!important}
+}
 </style>
 </head>
 <body>
