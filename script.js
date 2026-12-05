@@ -886,26 +886,6 @@ const body=document.body,toggle=document.querySelector('[data-toggle]'),close=do
     "tcc-chicken-feast":{name:"TCC Chicken Feast",variants:[{id:"fixed",label:"TCC Chicken Feast · 5 Food + 3 Drinks",items:"BBQ Chicken Pizza + Penne Alfredo with Grilled Chicken (₹40 add-on) + Crispy Chicken Burger + Tuscan Honey Chicken + Peri Peri French Fries + Blueberry Mojito + Sunset Bliss + Strawberry Ocean",originalPrice:2201,comboPrice:1899}]}
   };
   const tccComboPastaAddons=[{name:"Grilled Chicken",price:40},{name:"Crispy Chicken",price:40},{name:"Mushroom",price:40},{name:"Prawns",price:60},{name:"Extra Parmesan Cheese",price:50}];
-  // Weekly group feast countdown: this launch runs for seven days, through 12 Dec 2026 (IST).
-  const weeklyComboEndAt=new Date('2026-12-12T23:59:59+05:30').getTime();
-  const weeklyComboCountdown=document.getElementById('tccWeeklyComboCountdown');
-  let weeklyComboExpired=false;
-  const updateWeeklyComboCountdown=()=>{
-    if(!weeklyComboCountdown)return;
-    const remaining=Math.max(0,weeklyComboEndAt-Date.now());
-    const totalSeconds=Math.floor(remaining/1000);
-    const values={days:Math.floor(totalSeconds/86400),hours:Math.floor((totalSeconds%86400)/3600),minutes:Math.floor((totalSeconds%3600)/60),seconds:totalSeconds%60};
-    Object.entries(values).forEach(([unit,value])=>{const node=weeklyComboCountdown.querySelector('[data-weekly-'+unit+']');if(node)node.textContent=String(value).padStart(2,'0');});
-    if(remaining<=0&&!weeklyComboExpired){
-      weeklyComboExpired=true;
-      const status=document.getElementById('tccWeeklyComboStatus');if(status)status.textContent="This week's group specials have ended. Watch for next week's feast!";
-      weeklyComboCountdown.setAttribute('aria-label',"This week's weekly group specials have ended");
-      document.querySelectorAll('.tcc-weekly-combo-card').forEach(card=>{card.classList.add('is-expired');const button=card.querySelector('[data-weekly-special="true"]');if(button){button.disabled=true;button.textContent='Weekly Special Ended';}});
-    }
-  };
-  updateWeeklyComboCountdown();
-  if(weeklyComboCountdown){const weeklyComboTimer=setInterval(()=>{updateWeeklyComboCountdown();if(weeklyComboExpired)clearInterval(weeklyComboTimer);},1000);}
-
   if(window.TCC_COMBO_PROTOTYPE_MODE){
     const placeOrderButton=backdrop.querySelector('.tcc-wish-send');
     if(placeOrderButton){placeOrderButton.disabled=true;placeOrderButton.textContent='Preview Only — No Orders';placeOrderButton.setAttribute('title','Checkout is disabled in this prototype.');}
@@ -1011,7 +991,6 @@ const body=document.body,toggle=document.querySelector('[data-toggle]'),close=do
     save();render();closeTccComboModal();
   });
   document.querySelectorAll('.tcc-combo-select').forEach(button=>button.addEventListener('click',()=>{
-    if(button.dataset.weeklySpecial==='true'&&weeklyComboExpired){alert("This week's group special has ended.");return;}
     if(!tccCustomerOrderingEnabled&&!window.TCC_COMBO_PROTOTYPE_MODE){alert('Online ordering is currently paused. Please ask our team for assistance.');return;}
     openTccComboModal(button.dataset.comboId);
   }));
