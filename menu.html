@@ -2939,6 +2939,41 @@ body:not(.menu-text-mode) .menu-section .m-item{
 .tcc-weekly-combo-card.is-expired{opacity:.62}.tcc-weekly-combo-card .tcc-combo-select:disabled{background:#858b82;cursor:not-allowed}
 @media(max-width:520px){.tcc-weekly-countdown{align-items:flex-start;flex-direction:column}.tcc-weekly-clock{width:100%}.tcc-weekly-clock span{flex:1}}
 </style>
+
+<style id="tcc-weekly-combo-layout-refine">
+/* Weekly group specials only: wide landscape photo, full-width details below. */
+.tcc-weekly-combo-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:22px;margin:20px 0 28px}
+.tcc-weekly-combo-grid .tcc-weekly-combo-card{display:flex!important;flex-direction:column!important;overflow:hidden;border:1.5px solid rgba(183,154,90,.48)!important;border-radius:20px!important;background:#fffdf8!important;box-shadow:0 10px 28px rgba(23,60,43,.09)!important}
+.tcc-weekly-combo-grid .tcc-combo-visual{width:100%!important;min-height:0!important;height:auto!important;aspect-ratio:16/9!important;overflow:hidden!important;border:0!important;border-bottom:1px solid rgba(23,60,43,.12)!important;background:#e9eee6!important}
+.tcc-weekly-combo-grid .tcc-combo-image{display:block!important;width:100%!important;height:100%!important;aspect-ratio:16/9!important;object-fit:cover!important;object-position:center!important}
+.tcc-weekly-combo-grid .tcc-combo-content{display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;padding:20px 20px 8px!important;background:linear-gradient(180deg,#fffdf8 0%,#f7faf5 100%)!important}
+.tcc-weekly-combo-grid .tcc-combo-kicker{display:inline-flex!important;align-self:flex-start!important;margin:0 0 9px!important;padding:7px 10px!important;border:1px solid rgba(47,108,69,.18)!important;border-radius:999px!important;background:#e6f0e5!important;color:#245b37!important;font-size:10px!important;letter-spacing:.08em!important}
+.tcc-weekly-combo-grid .tcc-combo-card h3{margin:0 0 10px!important;color:#173c2b!important;font-size:24px!important;line-height:1.2!important}
+.tcc-weekly-combo-grid .tcc-combo-includes-label{margin:0 0 10px!important;color:#52735b!important;font-size:10px!important;letter-spacing:.1em!important}
+.tcc-weekly-combo-grid .tcc-combo-products{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
+.tcc-weekly-combo-grid .tcc-combo-product{min-width:0!important;padding:10px 11px!important;border:1px solid #e4ebe1!important;border-radius:10px!important;background:#f4f8f1!important}
+.tcc-weekly-combo-grid .tcc-combo-product-name strong{color:#294d35!important;font-size:12px!important;line-height:1.35!important}
+.tcc-weekly-combo-grid .tcc-combo-item-alt{display:block!important;margin-top:3px!important;color:#718071!important;font-size:10px!important}
+.tcc-weekly-combo-grid .tcc-combo-price{display:flex!important;align-items:center!important;gap:10px!important;margin:16px 0 14px!important;padding:12px 14px!important;border:1px solid #dce9d9!important;border-radius:12px!important;background:#edf5e9!important}
+.tcc-weekly-combo-grid .tcc-combo-price del{color:#758174!important;font-size:12px!important}
+.tcc-weekly-combo-grid .tcc-combo-price strong{color:#1e6238!important;font-size:29px!important}
+.tcc-weekly-combo-grid .tcc-combo-price span{margin-left:auto!important;padding:6px 9px!important;border-radius:8px!important;background:#d8ead5!important;color:#245b37!important;font-size:10px!important}
+.tcc-weekly-combo-grid .tcc-combo-select{display:flex!important;align-items:center!important;justify-content:center!important;width:calc(100% - 40px)!important;min-height:50px!important;margin:0 20px 20px!important;padding:13px 18px!important;border:0!important;border-radius:12px!important;background:#1d5935!important;color:#fff!important;font-size:14px!important;font-weight:800!important;box-shadow:0 5px 14px rgba(29,89,53,.18)!important}
+.tcc-weekly-combo-grid .tcc-combo-select:active{transform:translateY(1px)}
+.tcc-more-combos-heading{margin:30px 0 12px!important;color:#173c2b!important;font:800 19px/1.25 Manrope,Arial,sans-serif}
+@media(max-width:520px){
+ .tcc-weekly-combo-grid{gap:16px!important}
+ .tcc-weekly-combo-grid .tcc-combo-content{padding:15px 13px 7px!important}
+ .tcc-weekly-combo-grid .tcc-combo-card h3{font-size:21px!important}
+ .tcc-weekly-combo-grid .tcc-combo-products{grid-template-columns:1fr 1fr!important;gap:6px!important}
+ .tcc-weekly-combo-grid .tcc-combo-product{padding:8px!important}
+ .tcc-weekly-combo-grid .tcc-combo-product-name strong{font-size:10.5px!important}
+ .tcc-weekly-combo-grid .tcc-combo-price{gap:7px!important;padding:10px!important}
+ .tcc-weekly-combo-grid .tcc-combo-price strong{font-size:25px!important}
+ .tcc-weekly-combo-grid .tcc-combo-price span{font-size:9px!important}
+ .tcc-weekly-combo-grid .tcc-combo-select{width:calc(100% - 26px)!important;margin:0 13px 14px!important}
+}
+</style>
 </head>
 <body>
 <!-- HEADER -->
@@ -4059,7 +4094,7 @@ body:not(.menu-text-mode) .menu-section .m-item{
   <span><b data-weekly-days>07</b><small>DAYS</small></span><span><b data-weekly-hours>00</b><small>HRS</small></span><span><b data-weekly-minutes>00</b><small>MIN</small></span><span><b data-weekly-seconds>00</b><small>SEC</small></span>
  </div>
 </div>
-          <div class="tcc-combo-grid" aria-label="TCC combo offers">
+          <div class="tcc-weekly-combo-grid" aria-label="This week’s group combo specials">
  <article class="tcc-combo-card tcc-weekly-combo-card" data-combo-id="tcc-veggie-feast">
  <div class="tcc-combo-visual"><img class="tcc-combo-image" src="images/menu/optimized/the-farmers-pizza-400.webp" srcset="images/menu/optimized/the-farmers-pizza-400.webp 400w, images/menu/optimized/the-farmers-pizza-800.webp 800w" sizes="(max-width: 600px) 50vw, (max-width: 899px) 30vw, 40vw" alt="TCC Veggie Feast with The Farmer's Pizza" loading="lazy" decoding="async"></div>
  <div class="tcc-combo-content">
@@ -4094,6 +4129,9 @@ body:not(.menu-text-mode) .menu-section .m-item{
   <button type="button" class="tcc-combo-select" data-combo-id="tcc-chicken-feast" data-weekly-special="true">Add Chicken Feast <span aria-hidden="true">→</span></button>
  </div>
 </article>
+          </div>
+          <h3 class="tcc-more-combos-heading">More TCC Combos</h3>
+          <div class="tcc-combo-grid" aria-label="TCC regular combo offers">
  <article class="tcc-combo-card" data-combo-id="alfredo-affair">
   <div class="tcc-combo-visual"><img class="tcc-combo-image" src="images/menu/optimized/alfredo-affair-400.webp" srcset="images/menu/optimized/alfredo-affair-400.webp 400w, images/menu/optimized/alfredo-affair-800.webp 800w" sizes="(max-width: 600px) 50vw, (max-width: 899px) 30vw, 40vw" alt="Alfredo Affair" loading="lazy" decoding="async"></div>
   <div class="tcc-combo-content">
