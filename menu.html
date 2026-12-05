@@ -2941,12 +2941,12 @@ body:not(.menu-text-mode) .menu-section .m-item{
 </style>
 
 <style id="tcc-weekly-combo-layout-refine">
-/* Weekly group specials only: wide landscape photo, full-width details below. */
+/* Weekly specials: one full-width landscape image, then details, then a separate cart action. */
 .tcc-weekly-combo-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:22px;margin:20px 0 28px}
-.tcc-weekly-combo-grid .tcc-weekly-combo-card{display:flex!important;flex-direction:column!important;overflow:hidden;border:1.5px solid rgba(183,154,90,.48)!important;border-radius:20px!important;background:#fffdf8!important;box-shadow:0 10px 28px rgba(23,60,43,.09)!important}
-.tcc-weekly-combo-grid .tcc-combo-visual{width:100%!important;min-height:0!important;height:auto!important;aspect-ratio:16/9!important;overflow:hidden!important;border:0!important;border-bottom:1px solid rgba(23,60,43,.12)!important;background:#e9eee6!important}
+.tcc-weekly-combo-grid .tcc-weekly-combo-card{display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto auto auto!important;gap:0!important;overflow:hidden;border:1.5px solid rgba(183,154,90,.48)!important;border-radius:20px!important;background:#fffdf8!important;box-shadow:0 10px 28px rgba(23,60,43,.09)!important}
+.tcc-weekly-combo-grid .tcc-combo-visual{grid-column:1!important;grid-row:1!important;display:block!important;position:relative!important;width:100%!important;min-width:0!important;min-height:0!important;height:auto!important;aspect-ratio:16/9!important;overflow:hidden!important;border:0!important;border-bottom:1px solid rgba(23,60,43,.12)!important;background:#e9eee6!important}
 .tcc-weekly-combo-grid .tcc-combo-image{display:block!important;width:100%!important;height:100%!important;aspect-ratio:16/9!important;object-fit:cover!important;object-position:center!important}
-.tcc-weekly-combo-grid .tcc-combo-content{display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;padding:20px 20px 8px!important;background:linear-gradient(180deg,#fffdf8 0%,#f7faf5 100%)!important}
+.tcc-weekly-combo-grid .tcc-combo-content{grid-column:1!important;grid-row:2!important;display:flex!important;position:static!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;min-width:0!important;padding:20px 20px 8px!important;background:linear-gradient(180deg,#fffdf8 0%,#f7faf5 100%)!important}
 .tcc-weekly-combo-grid .tcc-combo-kicker{display:inline-flex!important;align-self:flex-start!important;margin:0 0 9px!important;padding:7px 10px!important;border:1px solid rgba(47,108,69,.18)!important;border-radius:999px!important;background:#e6f0e5!important;color:#245b37!important;font-size:10px!important;letter-spacing:.08em!important}
 .tcc-weekly-combo-grid .tcc-combo-card h3{margin:0 0 10px!important;color:#173c2b!important;font-size:24px!important;line-height:1.2!important}
 .tcc-weekly-combo-grid .tcc-combo-includes-label{margin:0 0 10px!important;color:#52735b!important;font-size:10px!important;letter-spacing:.1em!important}
@@ -2958,7 +2958,7 @@ body:not(.menu-text-mode) .menu-section .m-item{
 .tcc-weekly-combo-grid .tcc-combo-price del{color:#758174!important;font-size:12px!important}
 .tcc-weekly-combo-grid .tcc-combo-price strong{color:#1e6238!important;font-size:29px!important}
 .tcc-weekly-combo-grid .tcc-combo-price span{margin-left:auto!important;padding:6px 9px!important;border-radius:8px!important;background:#d8ead5!important;color:#245b37!important;font-size:10px!important}
-.tcc-weekly-combo-grid .tcc-combo-select{display:flex!important;align-items:center!important;justify-content:center!important;width:calc(100% - 40px)!important;min-height:50px!important;margin:0 20px 20px!important;padding:13px 18px!important;border:0!important;border-radius:12px!important;background:#1d5935!important;color:#fff!important;font-size:14px!important;font-weight:800!important;box-shadow:0 5px 14px rgba(29,89,53,.18)!important}
+.tcc-weekly-combo-grid .tcc-combo-select{grid-column:1!important;grid-row:3!important;display:flex!important;align-items:center!important;justify-content:center!important;width:calc(100% - 40px)!important;min-height:50px!important;margin:0 20px 20px!important;padding:13px 18px!important;border:0!important;border-radius:12px!important;background:#1d5935!important;color:#fff!important;font-size:14px!important;font-weight:800!important;box-shadow:0 5px 14px rgba(29,89,53,.18)!important}
 .tcc-weekly-combo-grid .tcc-combo-select:active{transform:translateY(1px)}
 .tcc-more-combos-heading{margin:30px 0 12px!important;color:#173c2b!important;font:800 19px/1.25 Manrope,Arial,sans-serif}
 @media(max-width:520px){
@@ -4109,8 +4109,8 @@ body:not(.menu-text-mode) .menu-section .m-item{
    <div class="tcc-combo-product"><span class="tcc-combo-product-name"><strong>Blueberry Mojito + Sunset Bliss + Strawberry Ocean</strong><small class="tcc-combo-item-alt">3 different refreshers</small></span></div>
   </div>
   <div class="tcc-combo-price"><del>₹1,921</del><strong>₹1,649</strong><span>Save ₹272 · 14.16% OFF</span></div>
-  <button type="button" class="tcc-combo-select" data-combo-id="tcc-veggie-feast" data-weekly-special="true">Add Veggie Feast <span aria-hidden="true">→</span></button>
  </div>
+ <button type="button" class="tcc-combo-select" data-combo-id="tcc-veggie-feast" data-weekly-special="true">Add to Cart <span aria-hidden="true">→</span></button>
 </article>
 <article class="tcc-combo-card tcc-weekly-combo-card" data-combo-id="tcc-chicken-feast">
  <div class="tcc-combo-visual"><img class="tcc-combo-image" src="images/menu/optimized/tuscan-honey-chicken-400.webp" srcset="images/menu/optimized/tuscan-honey-chicken-400.webp 400w, images/menu/optimized/tuscan-honey-chicken-800.webp 800w" sizes="(max-width: 600px) 50vw, (max-width: 899px) 30vw, 40vw" alt="TCC Chicken Feast with Tuscan Honey Chicken" loading="lazy" decoding="async"></div>
@@ -4126,8 +4126,8 @@ body:not(.menu-text-mode) .menu-section .m-item{
    <div class="tcc-combo-product"><span class="tcc-combo-product-name"><strong>Blueberry Mojito + Sunset Bliss + Strawberry Ocean</strong><small class="tcc-combo-item-alt">3 different refreshers</small></span></div>
   </div>
   <div class="tcc-combo-price"><del>₹2,201</del><strong>₹1,899</strong><span>Save ₹302 · 13.72% OFF</span></div>
-  <button type="button" class="tcc-combo-select" data-combo-id="tcc-chicken-feast" data-weekly-special="true">Add Chicken Feast <span aria-hidden="true">→</span></button>
  </div>
+ <button type="button" class="tcc-combo-select" data-combo-id="tcc-chicken-feast" data-weekly-special="true">Add to Cart <span aria-hidden="true">→</span></button>
 </article>
           </div>
           <h3 class="tcc-more-combos-heading">More TCC Combos</h3>
