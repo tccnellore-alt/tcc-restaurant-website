@@ -2929,6 +2929,16 @@ body:not(.menu-text-mode) .menu-section .m-item{
  .tcc-combo-grid .tcc-combo-card,.tcc-combo-grid .tcc-combo-select{transition:none!important}
 }
 </style>
+
+<style id="tcc-weekly-combo-styles">
+.tcc-weekly-countdown{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:18px 0 20px;padding:15px 17px;border:1px solid rgba(183,154,90,.38);border-radius:16px;background:linear-gradient(120deg,#173c2b,#244f39);color:#fffaf0;box-shadow:0 8px 22px rgba(23,60,43,.12)}
+.tcc-weekly-countdown-copy{min-width:0}.tcc-weekly-countdown-copy strong{display:block;font:800 12px/1.3 Manrope,Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase}.tcc-weekly-countdown-copy span{display:block;margin-top:4px;color:#e9dfc9;font:500 11px/1.4 Manrope,Arial,sans-serif}
+.tcc-weekly-clock{display:flex;gap:6px;flex-shrink:0}.tcc-weekly-clock span{display:grid;min-width:43px;padding:7px 5px;border:1px solid rgba(255,255,255,.2);border-radius:9px;background:rgba(255,255,255,.09);text-align:center}.tcc-weekly-clock b{font:850 17px/1.1 Manrope,Arial,sans-serif;font-variant-numeric:tabular-nums}.tcc-weekly-clock small{margin-top:3px;color:#e9dfc9;font:700 8px/1 Manrope,Arial,sans-serif;letter-spacing:.08em}
+.tcc-weekly-combo-card{position:relative}.tcc-weekly-combo-card .tcc-combo-kicker{background:#eaf1e8!important;color:#2f6c45!important}.tcc-weekly-combo-card .tcc-combo-products{display:grid;gap:5px}.tcc-weekly-combo-card .tcc-combo-product{padding:7px 9px}.tcc-weekly-combo-card .tcc-combo-product-name strong{font-size:11px}
+.tcc-weekly-combo-card .tcc-combo-price span{background:#e2efe1;color:#245c37}
+.tcc-weekly-combo-card.is-expired{opacity:.62}.tcc-weekly-combo-card .tcc-combo-select:disabled{background:#858b82;cursor:not-allowed}
+@media(max-width:520px){.tcc-weekly-countdown{align-items:flex-start;flex-direction:column}.tcc-weekly-clock{width:100%}.tcc-weekly-clock span{flex:1}}
+</style>
 </head>
 <body>
 <!-- HEADER -->
@@ -4043,7 +4053,47 @@ body:not(.menu-text-mode) .menu-section .m-item{
       <div class="menu-group" id="tcc-combos" data-group="TCC Combos">
         <section class="menu-section" data-group="TCC Combos">
           <h2>TCC Combos</h2>
+          <div class="tcc-weekly-countdown" id="tccWeeklyComboCountdown" role="timer" aria-live="off" aria-label="Weekly specials end in seven days">
+ <div class="tcc-weekly-countdown-copy"><strong>✦ This Week at TCC</strong><span id="tccWeeklyComboStatus">Weekly group feasts · Available for 7 days only</span></div>
+ <div class="tcc-weekly-clock" aria-hidden="true">
+  <span><b data-weekly-days>07</b><small>DAYS</small></span><span><b data-weekly-hours>00</b><small>HRS</small></span><span><b data-weekly-minutes>00</b><small>MIN</small></span><span><b data-weekly-seconds>00</b><small>SEC</small></span>
+ </div>
+</div>
           <div class="tcc-combo-grid" aria-label="TCC combo offers">
+ <article class="tcc-combo-card tcc-weekly-combo-card" data-combo-id="tcc-veggie-feast">
+ <div class="tcc-combo-visual"><img class="tcc-combo-image" src="images/menu/optimized/the-farmers-pizza-400.webp" srcset="images/menu/optimized/the-farmers-pizza-400.webp 400w, images/menu/optimized/the-farmers-pizza-800.webp 800w" sizes="(max-width: 600px) 50vw, (max-width: 899px) 30vw, 40vw" alt="TCC Veggie Feast with The Farmer's Pizza" loading="lazy" decoding="async"></div>
+ <div class="tcc-combo-content">
+  <div class="tcc-combo-kicker">WEEKLY SPECIAL · VEG · SERVES 4–5</div><h3>TCC Veggie Feast</h3>
+  <div class="tcc-combo-includes-label">5 FOOD ITEMS + 3 DIFFERENT DRINKS</div>
+  <div class="tcc-combo-products">
+   <div class="tcc-combo-product"><span class="tcc-combo-product-name"><strong>The Farmer's Pizza</strong></span></div>
+   <div class="tcc-combo-product"><span class="tcc-combo-product-name"><strong>Penne Alfredo</strong></span></div>
+   <div class="tcc-combo-product"><span class="tcc-combo-product-name"><strong>Grilled Paneer Burger</strong></span></div>
+   <div class="tcc-combo-product"><span class="tcc-combo-product-name"><strong>Corn Ribs</strong></span></div>
+   <div class="tcc-combo-product"><span class="tcc-combo-product-name"><strong>Peri Peri French Fries</strong></span></div>
+   <div class="tcc-combo-product"><span class="tcc-combo-product-name"><strong>Blueberry Mojito + Sunset Bliss + Strawberry Ocean</strong><small class="tcc-combo-item-alt">3 different refreshers</small></span></div>
+  </div>
+  <div class="tcc-combo-price"><del>₹1,921</del><strong>₹1,649</strong><span>Save ₹272 · 14.16% OFF</span></div>
+  <button type="button" class="tcc-combo-select" data-combo-id="tcc-veggie-feast" data-weekly-special="true">Add Veggie Feast <span aria-hidden="true">→</span></button>
+ </div>
+</article>
+<article class="tcc-combo-card tcc-weekly-combo-card" data-combo-id="tcc-chicken-feast">
+ <div class="tcc-combo-visual"><img class="tcc-combo-image" src="images/menu/optimized/tuscan-honey-chicken-400.webp" srcset="images/menu/optimized/tuscan-honey-chicken-400.webp 400w, images/menu/optimized/tuscan-honey-chicken-800.webp 800w" sizes="(max-width: 600px) 50vw, (max-width: 899px) 30vw, 40vw" alt="TCC Chicken Feast with Tuscan Honey Chicken" loading="lazy" decoding="async"></div>
+ <div class="tcc-combo-content">
+  <div class="tcc-combo-kicker">WEEKLY SPECIAL · NON-VEG · SERVES 4–5</div><h3>TCC Chicken Feast</h3>
+  <div class="tcc-combo-includes-label">5 FOOD ITEMS + 3 DIFFERENT DRINKS</div>
+  <div class="tcc-combo-products">
+   <div class="tcc-combo-product"><span class="tcc-combo-product-name"><strong>BBQ Chicken Pizza</strong></span></div>
+   <div class="tcc-combo-product"><span class="tcc-combo-product-name"><strong>Penne Alfredo with Grilled Chicken</strong><small class="tcc-combo-item-alt">Includes ₹40 grilled chicken add-on</small></span></div>
+   <div class="tcc-combo-product"><span class="tcc-combo-product-name"><strong>Crispy Chicken Burger</strong></span></div>
+   <div class="tcc-combo-product"><span class="tcc-combo-product-name"><strong>Tuscan Honey Chicken</strong></span></div>
+   <div class="tcc-combo-product"><span class="tcc-combo-product-name"><strong>Peri Peri French Fries</strong></span></div>
+   <div class="tcc-combo-product"><span class="tcc-combo-product-name"><strong>Blueberry Mojito + Sunset Bliss + Strawberry Ocean</strong><small class="tcc-combo-item-alt">3 different refreshers</small></span></div>
+  </div>
+  <div class="tcc-combo-price"><del>₹2,201</del><strong>₹1,899</strong><span>Save ₹302 · 13.72% OFF</span></div>
+  <button type="button" class="tcc-combo-select" data-combo-id="tcc-chicken-feast" data-weekly-special="true">Add Chicken Feast <span aria-hidden="true">→</span></button>
+ </div>
+</article>
  <article class="tcc-combo-card" data-combo-id="alfredo-affair">
   <div class="tcc-combo-visual"><img class="tcc-combo-image" src="images/menu/optimized/alfredo-affair-400.webp" srcset="images/menu/optimized/alfredo-affair-400.webp 400w, images/menu/optimized/alfredo-affair-800.webp 800w" sizes="(max-width: 600px) 50vw, (max-width: 899px) 30vw, 40vw" alt="Alfredo Affair" loading="lazy" decoding="async"></div>
   <div class="tcc-combo-content">
