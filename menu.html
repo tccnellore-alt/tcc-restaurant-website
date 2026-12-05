@@ -2941,37 +2941,40 @@ body:not(.menu-text-mode) .menu-section .m-item{
 </style>
 
 <style id="tcc-weekly-combo-layout-refine">
-/* Weekly specials: one full-width landscape image, then details, then a separate cart action. */
-.tcc-weekly-combo-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:22px;margin:20px 0 28px}
-.tcc-weekly-combo-grid .tcc-weekly-combo-card{display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto auto auto!important;gap:0!important;overflow:hidden;border:1.5px solid rgba(183,154,90,.48)!important;border-radius:20px!important;background:#fffdf8!important;box-shadow:0 10px 28px rgba(23,60,43,.09)!important}
-.tcc-weekly-combo-grid .tcc-combo-visual{grid-column:1!important;grid-row:1!important;display:block!important;position:relative!important;width:100%!important;min-width:0!important;min-height:0!important;height:auto!important;aspect-ratio:16/9!important;overflow:hidden!important;border:0!important;border-bottom:1px solid rgba(23,60,43,.12)!important;background:#e9eee6!important}
-.tcc-weekly-combo-grid .tcc-combo-image{display:block!important;width:100%!important;height:100%!important;aspect-ratio:16/9!important;object-fit:cover!important;object-position:center!important}
-.tcc-weekly-combo-grid .tcc-combo-content{grid-column:1!important;grid-row:2!important;display:flex!important;position:static!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;min-width:0!important;padding:20px 20px 8px!important;background:linear-gradient(180deg,#fffdf8 0%,#f7faf5 100%)!important}
-.tcc-weekly-combo-grid .tcc-combo-kicker{display:inline-flex!important;align-self:flex-start!important;margin:0 0 9px!important;padding:7px 10px!important;border:1px solid rgba(47,108,69,.18)!important;border-radius:999px!important;background:#e6f0e5!important;color:#245b37!important;font-size:10px!important;letter-spacing:.08em!important}
-.tcc-weekly-combo-grid .tcc-combo-card h3{margin:0 0 10px!important;color:#173c2b!important;font-size:24px!important;line-height:1.2!important}
-.tcc-weekly-combo-grid .tcc-combo-includes-label{margin:0 0 10px!important;color:#52735b!important;font-size:10px!important;letter-spacing:.1em!important}
-.tcc-weekly-combo-grid .tcc-combo-products{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
-.tcc-weekly-combo-grid .tcc-combo-product{min-width:0!important;padding:10px 11px!important;border:1px solid #e4ebe1!important;border-radius:10px!important;background:#f4f8f1!important}
-.tcc-weekly-combo-grid .tcc-combo-product-name strong{color:#294d35!important;font-size:12px!important;line-height:1.35!important}
-.tcc-weekly-combo-grid .tcc-combo-item-alt{display:block!important;margin-top:3px!important;color:#718071!important;font-size:10px!important}
-.tcc-weekly-combo-grid .tcc-combo-price{display:flex!important;align-items:center!important;gap:10px!important;margin:16px 0 14px!important;padding:12px 14px!important;border:1px solid #dce9d9!important;border-radius:12px!important;background:#edf5e9!important}
-.tcc-weekly-combo-grid .tcc-combo-price del{color:#758174!important;font-size:12px!important}
-.tcc-weekly-combo-grid .tcc-combo-price strong{color:#1e6238!important;font-size:29px!important}
-.tcc-weekly-combo-grid .tcc-combo-price span{margin-left:auto!important;padding:6px 9px!important;border-radius:8px!important;background:#d8ead5!important;color:#245b37!important;font-size:10px!important}
-.tcc-weekly-combo-grid .tcc-combo-select{grid-column:1!important;grid-row:3!important;display:flex!important;align-items:center!important;justify-content:center!important;width:calc(100% - 40px)!important;min-height:50px!important;margin:0 20px 20px!important;padding:13px 18px!important;border:0!important;border-radius:12px!important;background:#1d5935!important;color:#fff!important;font-size:14px!important;font-weight:800!important;box-shadow:0 5px 14px rgba(29,89,53,.18)!important}
+/* Compact weekly specials: landscape photo first, details below, price and cart action together. */
+.tcc-weekly-combo-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;margin:16px 0 26px}
+.tcc-weekly-combo-grid .tcc-weekly-combo-card{display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto auto auto!important;gap:0!important;overflow:hidden;border:1.5px solid rgba(183,154,90,.48)!important;border-radius:18px!important;background:#fffdf8!important;box-shadow:0 8px 22px rgba(23,60,43,.08)!important}
+.tcc-weekly-combo-grid .tcc-combo-visual{grid-column:1!important;grid-row:1!important;display:block!important;position:relative!important;width:100%!important;min-width:0!important;min-height:0!important;height:auto!important;aspect-ratio:2.35/1!important;overflow:hidden!important;border:0!important;border-bottom:1px solid rgba(23,60,43,.12)!important;background:#e9eee6!important}
+.tcc-weekly-combo-grid .tcc-combo-image{display:block!important;width:100%!important;height:100%!important;aspect-ratio:2.35/1!important;object-fit:cover!important;object-position:center 52%!important}
+.tcc-weekly-combo-grid .tcc-combo-content{grid-column:1!important;grid-row:2!important;display:flex!important;position:static!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;min-width:0!important;padding:12px 14px 8px!important;background:linear-gradient(180deg,#fffdf8 0%,#f7faf5 100%)!important}
+.tcc-weekly-combo-grid .tcc-combo-kicker{display:inline-flex!important;align-self:flex-start!important;margin:0 0 6px!important;padding:5px 8px!important;border:1px solid rgba(47,108,69,.18)!important;border-radius:999px!important;background:#e6f0e5!important;color:#245b37!important;font-size:9px!important;letter-spacing:.06em!important}
+.tcc-weekly-combo-grid .tcc-combo-card h3{margin:0 0 6px!important;color:#173c2b!important;font-size:20px!important;line-height:1.15!important}
+.tcc-weekly-combo-grid .tcc-combo-includes-label{margin:0 0 7px!important;color:#52735b!important;font-size:9px!important;letter-spacing:.08em!important}
+.tcc-weekly-combo-grid .tcc-combo-products{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:5px!important}
+.tcc-weekly-combo-grid .tcc-combo-product{display:flex!important;align-items:center!important;min-width:0!important;min-height:36px!important;padding:6px 8px!important;border:1px solid #e4ebe1!important;border-radius:9px!important;background:#f4f8f1!important}
+.tcc-weekly-combo-grid .tcc-combo-product-name strong{color:#294d35!important;font-size:10.5px!important;line-height:1.2!important}
+.tcc-weekly-combo-grid .tcc-combo-item-alt{display:block!important;margin-top:2px!important;color:#718071!important;font-size:9px!important;line-height:1.15!important}
+.tcc-weekly-combo-grid .tcc-combo-price{display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:7px!important;min-width:0!important;margin:8px 0 8px!important;padding:7px 9px!important;border:1px solid #dce9d9!important;border-radius:10px!important;background:#edf5e9!important}
+.tcc-weekly-combo-grid .tcc-combo-price del{color:#758174!important;font-size:10px!important}
+.tcc-weekly-combo-grid .tcc-combo-price strong{color:#1e6238!important;font-size:23px!important;white-space:nowrap!important}
+.tcc-weekly-combo-grid .tcc-combo-price span{margin-left:auto!important;padding:5px 6px!important;border-radius:7px!important;background:#d8ead5!important;color:#245b37!important;font-size:8px!important;white-space:nowrap!important}
+.tcc-weekly-combo-grid .tcc-combo-select{grid-column:1!important;grid-row:3!important;display:flex!important;align-items:center!important;justify-content:center!important;width:calc(100% - 28px)!important;min-height:42px!important;margin:0 14px 12px!important;padding:10px 14px!important;border:0!important;border-radius:10px!important;background:#1d5935!important;color:#fff!important;font-size:13px!important;font-weight:800!important;box-shadow:0 4px 11px rgba(29,89,53,.16)!important}
 .tcc-weekly-combo-grid .tcc-combo-select:active{transform:translateY(1px)}
-.tcc-more-combos-heading{margin:30px 0 12px!important;color:#173c2b!important;font:800 19px/1.25 Manrope,Arial,sans-serif}
-@media(max-width:520px){
- .tcc-weekly-combo-grid{gap:16px!important}
- .tcc-weekly-combo-grid .tcc-combo-content{padding:15px 13px 7px!important}
- .tcc-weekly-combo-grid .tcc-combo-card h3{font-size:21px!important}
- .tcc-weekly-combo-grid .tcc-combo-products{grid-template-columns:1fr 1fr!important;gap:6px!important}
- .tcc-weekly-combo-grid .tcc-combo-product{padding:8px!important}
- .tcc-weekly-combo-grid .tcc-combo-product-name strong{font-size:10.5px!important}
- .tcc-weekly-combo-grid .tcc-combo-price{gap:7px!important;padding:10px!important}
- .tcc-weekly-combo-grid .tcc-combo-price strong{font-size:25px!important}
- .tcc-weekly-combo-grid .tcc-combo-price span{font-size:9px!important}
- .tcc-weekly-combo-grid .tcc-combo-select{width:calc(100% - 26px)!important;margin:0 13px 14px!important}
+.tcc-more-combos-heading{margin:26px 0 12px!important;color:#173c2b!important;font:800 19px/1.25 Manrope,Arial,sans-serif}
+@media(min-width:700px){
+ .tcc-weekly-combo-grid .tcc-combo-visual{aspect-ratio:2.8/1!important}
+ .tcc-weekly-combo-grid .tcc-combo-image{aspect-ratio:2.8/1!important}
+ .tcc-weekly-combo-grid .tcc-combo-content{padding:16px 18px 8px!important}
+ .tcc-weekly-combo-grid .tcc-combo-products{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+ .tcc-weekly-combo-grid .tcc-combo-select{width:calc(100% - 36px)!important;margin:0 18px 16px!important}
+}
+@media(max-width:380px){
+ .tcc-weekly-combo-grid .tcc-combo-content{padding:10px 10px 6px!important}
+ .tcc-weekly-combo-grid .tcc-combo-card h3{font-size:18px!important}
+ .tcc-weekly-combo-grid .tcc-combo-product{padding:5px 6px!important}
+ .tcc-weekly-combo-grid .tcc-combo-product-name strong{font-size:9.5px!important}
+ .tcc-weekly-combo-grid .tcc-combo-price strong{font-size:20px!important}
+ .tcc-weekly-combo-grid .tcc-combo-price span{font-size:7px!important}
 }
 </style>
 </head>
