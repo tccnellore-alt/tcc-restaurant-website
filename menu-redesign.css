@@ -158,3 +158,6 @@ body{background:var(--tcc-cream);color:var(--tcc-ink)}
  .tcc-combo-kicker{font-size:7px!important}
 }
 @media(max-width:390px){.tcc-combo-card{grid-template-columns:34% minmax(0,1fr)!important}.tcc-combo-content{padding:11px 9px 7px!important}.tcc-combo-content h3{font-size:18px!important}.tcc-combo-price>strong{font-size:16px!important}}
+
+.tcc-redesign-feature-copy .tcc-redesign-feature-flag{grid-row:1}.tcc-redesign-feature-copy>strong{grid-row:2}.tcc-redesign-feature-copy>small{grid-column:1;grid-row:3}.tcc-redesign-feature-view{grid-column:1;grid-row:4}.tcc-redesign-feature-action{grid-column:2;grid-row:4}
+.menu-tabs .menu-tab-count{display:inline-grid;place-items:center;min-width:19px;height:19px;margin-left:4px;padding:0 5px;border-radius:999px;background:rgba(23,60,43,.09);color:inherit;font:800 9px Manrope,Arial,sans-serif}.menu-tabs .menu-tab.active .menu-tab-count{background:rgba(255,255,255,.18);color:#fff9ed}
