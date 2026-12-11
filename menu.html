@@ -5669,6 +5669,37 @@ body:not(.menu-text-mode) .menu-group .m-item.tcc-special-card .tcc-wish-add{
 
 
 
+
+<style id="tcc-mobile-card-whitespace-optimization">
+/* Reduce unused vertical space without changing the 4:5 image ratio or card layout. */
+@media(max-width:600px){
+ body:not(.menu-text-mode) .menu-section .m-item,
+ body:not(.menu-text-mode) .menu-group .m-item{
+   height:auto!important;
+ }
+ body:not(.menu-text-mode) .menu-section .m-item-info,
+ body:not(.menu-text-mode) .menu-group .m-item-info{
+   flex:0 0 auto!important;
+   padding:10px 10px 4px!important;
+ }
+ body:not(.menu-text-mode) .menu-section .m-item h3,
+ body:not(.menu-text-mode) .menu-group .m-item h3{
+   margin:0!important;
+   line-height:1.3!important;
+ }
+ body:not(.menu-text-mode) .menu-section .m-item p,
+ body:not(.menu-text-mode) .menu-group .m-item p{
+   margin:5px 0 0!important;
+   line-height:1.4!important;
+ }
+ /* The previous auto top-margin pushed prices to the bottom and created a large blank gap. */
+ body:not(.menu-text-mode) .menu-section .m-item > strong,
+ body:not(.menu-text-mode) .menu-group .m-item > strong{
+   margin:8px 10px 10px!important;
+ }
+}
+</style>
+
 </body>
 </html>
 
