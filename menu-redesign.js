@@ -1,71 +1,87 @@
-/* TCC MENU REDESIGN V2 — discovery, navigation and accessibility. Existing order/cart code remains untouched. */
+/* TCC MENU REDESIGN V3 — editorial discovery and navigation; legacy cart/order engine remains the source of truth. */
 (()=>{'use strict';
-const ready=fn=>document.readyState==='loading'?document.addEventListener('DOMContentLoaded',fn,{once:true}):fn();
 const clean=s=>(s||'').replace(/\s+/g,' ').trim();
 const norm=s=>clean(s).toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
-const el=(tag,cls,txt)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;return n};
-ready(()=>{
+const make=(tag,cls,text)=>{const node=document.createElement(tag);if(cls)node.className=cls;if(text!==undefined)node.textContent=text;return node};
+const start=()=>{
  const root=document.querySelector('.menu-content'),intro=document.querySelector('.menu-category-intro'),hero=document.querySelector('.menu-intro .container');
- if(!root||!intro||!hero)return;
- const heroCopy=hero.querySelector('p');if(heroCopy)heroCopy.textContent='Good Food, Brighter Days. Thoughtful coffee, comforting plates and little treats for every mood.';
- const getCardName=card=>{const h=card.querySelector('h3')?.cloneNode(true);h?.querySelectorAll('.tcc-bestseller-badge,.tcc-special-badge,.tcc-new-arrival-badge,.food-badge,.availability-status,[class*="badge"]').forEach(n=>n.remove());return clean(h?.textContent)};
- const findCard=name=>[...root.querySelectorAll('.m-item')].find(card=>norm(getCardName(card))===norm(name));
+ if(!root||!intro||!hero||document.documentElement.dataset.tccRedesignReady==='1')return;
+ document.documentElement.dataset.tccRedesignReady='1';
+ const getName=card=>{const heading=card.querySelector('h3')?.cloneNode(true);heading?.querySelectorAll('[class*="badge"],.food-badge,.availability-status,.spice-level').forEach(n=>n.remove());return clean(heading?.textContent)};
+ const getCard=name=>[...root.querySelectorAll('.m-item')].find(card=>norm(getName(card))===norm(name));
+ // Brand-led hero copy and clear routes into the menu.
+ const heroCopy=hero.querySelector('p');
+ if(heroCopy)heroCopy.textContent='Good Food, Brighter Days. Thoughtful coffee, comforting plates and little treats for every mood.';
  if(!hero.querySelector('.menu-intro-actions')){
-  const actions=el('div','menu-intro-actions');
-  const favourites=el('a','menu-intro-action primary','Explore favourites ↓');favourites.href='#tcc-redesign-favourites';
-  favourites.addEventListener('click',e=>{e.preventDefault();document.getElementById('tcc-redesign-favourites')?.scrollIntoView({behavior:'smooth',block:'start'})});
-  const combos=el('a','menu-intro-action','Explore TCC Combos →');combos.href='#tcc-combos';
-  combos.addEventListener('click',e=>{e.preventDefault();const tab=document.querySelector('.menu-tab[data-target="tcc-combos"]');if(tab&&!tab.classList.contains('active'))tab.click();document.getElementById('tcc-combos')?.scrollIntoView({behavior:'smooth',block:'start'})});
+  const actions=make('div','menu-intro-actions');
+  const favourites=make('a','menu-intro-action primary','Explore favourites ↓');favourites.href='#tcc-redesign-favourites';
+  favourites.addEventListener('click',event=>{event.preventDefault();document.getElementById('tcc-redesign-favourites')?.scrollIntoView({behavior:'smooth',block:'start'})});
+  const combos=make('a','menu-intro-action','Explore TCC Combos →');combos.href='#tcc-combos';
+  combos.addEventListener('click',event=>{event.preventDefault();const tab=document.querySelector('.menu-tab[data-target="tcc-combos"]');if(tab&&!tab.classList.contains('active'))tab.click();requestAnimationFrame(()=>document.getElementById('tcc-combos')?.scrollIntoView({behavior:'smooth',block:'start'}))});
   actions.append(favourites,combos);hero.append(actions);
  }
- const candidates=['Maska Bun','Peri Peri French Fries','Penne Alfredo','Cheese Grilled Sandwich','Bombay Street Sandwich','Hot Chocolate'];
- const cards=candidates.map(findCard).filter(Boolean);
+ // Curated discovery uses actual menu cards, verified photo mapping, live price and live Add action.
+ const picks=['Maska Bun','Peri Peri French Fries','Penne Alfredo','Cheese Grilled Sandwich','Bombay Street Sandwich','Hot Chocolate','Fried Chicken Strips'];
+ const selected=picks.map(name=>getCard(name)).filter(Boolean);
  document.querySelector('.tcc-redesign-discovery')?.remove();
- if(cards.length){
-  const panel=el('section','tcc-redesign-discovery');panel.id='tcc-redesign-favourites';panel.setAttribute('aria-labelledby','tccRedesignFavouritesTitle');
-  const head=el('div','tcc-redesign-discovery-head'),left=el('div');
-  left.append(el('p','tcc-redesign-discovery-kicker','LOVED AT TCC · NELLORE'),el('h2','', 'Customer favourites'));
-  head.append(left,el('span','tcc-redesign-discovery-note','A few popular picks to get you started. Explore the full menu below.'));
-  const grid=el('div','tcc-redesign-feature-grid');
-  cards.forEach(card=>{
-   const h=card.querySelector('h3')?.cloneNode(true);h?.querySelectorAll('.tcc-bestseller-badge,.tcc-special-badge,.tcc-new-arrival-badge,.food-badge,.availability-status').forEach(n=>n.remove());
-   const name=clean(h?.textContent),price=clean(card.querySelector(':scope > strong')?.textContent||card.querySelector('strong')?.textContent);
-   const group=card.closest('.menu-group'),image=card.querySelector('.m-photo-wrap img');
-   const article=el('article','tcc-redesign-feature'),media=el('div','tcc-redesign-feature-media');
-   if(image){const img=el('img');img.src=image.currentSrc||image.src;img.alt=name;img.loading='lazy';img.decoding='async';media.append(img)}else media.textContent='TCC';
-   const copy=el('div','tcc-redesign-feature-copy'),actualAdd=card.querySelector('.tcc-wish-add');
-   const flag=el('span','tcc-redesign-feature-flag',card.querySelector('.tcc-bestseller-badge')?'TCC bestseller':'A TCC favourite');
-   const title=el('strong','',name),cost=el('small','',price?'₹'+price.replace(/[₹,]/g,''):'');
-   const view=el('span','tcc-redesign-feature-view','View item'),add=el('button','tcc-redesign-feature-action',actualAdd?'Add +':'View');
-   const openCard=()=>{if(group){const tab=document.querySelector('.menu-tab[data-target="'+group.id+'"]');if(tab&&!group.classList.contains('active'))tab.click()}requestAnimationFrame(()=>{card.scrollIntoView({behavior:'smooth',block:'center'});card.classList.add('tcc-redesign-highlight');setTimeout(()=>card.classList.remove('tcc-redesign-highlight'),1400)})};
-   add.type='button';add.disabled=!!(actualAdd&&(actualAdd.disabled||actualAdd.getAttribute('aria-disabled')==='true'))||!!card.querySelector('.availability-status.sold-out,.sold-out');
+ if(selected.length){
+  const panel=make('section','tcc-redesign-discovery');panel.id='tcc-redesign-favourites';panel.setAttribute('aria-labelledby','tccRedesignFavouritesTitle');
+  const header=make('div','tcc-redesign-discovery-head'),introCopy=make('div');
+  introCopy.append(make('p','tcc-redesign-discovery-kicker','LOVED AT TCC · NELLORE'),make('h2','','Customer favourites'));
+  header.append(introCopy,make('span','tcc-redesign-discovery-note','Start with the favourites guests come back for. Then explore the full menu.'));
+  const grid=make('div','tcc-redesign-feature-grid');
+  selected.forEach(card=>{
+   const name=getName(card),group=card.closest('.menu-group'),sourceImage=card.querySelector('.m-photo-wrap img');
+   const price=clean(card.querySelector(':scope > strong')?.textContent||card.querySelector('.m-item-info + strong')?.textContent||'');
+   const article=make('article','tcc-redesign-feature'),media=make('div','tcc-redesign-feature-media');
+   if(sourceImage){const image=make('img');image.src=sourceImage.currentSrc||sourceImage.src;image.alt=name+' at TCC';image.loading='lazy';image.decoding='async';media.append(image)}
+   else{const placeholder=card.querySelector('.m-photo-placeholder');if(placeholder)media.append(placeholder.cloneNode(true));else media.textContent='TCC'}
+   const copy=make('div','tcc-redesign-feature-copy');
+   const bestseller=!!card.querySelector('.tcc-bestseller-badge');
+   const flag=make('span','tcc-redesign-feature-flag',bestseller?'TCC bestseller':'Guest favourite');
+   const title=make('strong','',name),cost=make('small','',price?'₹'+price.replace(/[₹,]/g,''):'');
+   const actualAdd=card.querySelector('.tcc-wish-add');
+   const view=make('button','tcc-redesign-feature-view','View item');
+   const add=make('button','tcc-redesign-feature-action',actualAdd?'Add +':'View');
+   const reveal=()=>{
+    if(group){const tab=document.querySelector('.menu-tab[data-target="'+group.id+'"]');if(tab&&!group.classList.contains('active'))tab.click()}
+    requestAnimationFrame(()=>{card.scrollIntoView({behavior:'smooth',block:'center'});card.classList.add('tcc-redesign-highlight');setTimeout(()=>card.classList.remove('tcc-redesign-highlight'),1400)});
+   };
+   view.type='button';view.addEventListener('click',reveal);
+   add.type='button';
+   const status=clean(card.querySelector('.availability-status')?.textContent).toLowerCase();
+   add.disabled=!!(actualAdd&&(actualAdd.disabled||actualAdd.getAttribute('aria-disabled')==='true'))||/sold out|unavailable|not available/.test(status);
    if(add.disabled)add.textContent='Unavailable';
-   add.addEventListener('click',event=>{event.stopPropagation();if(actualAdd&&!add.disabled)actualAdd.click();else openCard()});
-   view.addEventListener('click',openCard);article.addEventListener('click',event=>{if(event.target!==add)openCard()});
-   copy.append(flag,title,cost,view,add);article.append(media,copy);grid.append(article);
+   add.addEventListener('click',event=>{event.stopPropagation();if(actualAdd&&!add.disabled)actualAdd.click();else reveal()});
+   article.append(media,copy);copy.append(flag,title,cost,view,add);grid.append(article);
   });
-  panel.append(head,grid);intro.insertAdjacentElement('afterend',panel);
+  panel.append(header,grid);intro.insertAdjacentElement('afterend',panel);
  }
+ // Search clear button is additive: the original search listener still performs filtering.
  const search=document.getElementById('menuSearch');
  if(search&&!search.parentElement.classList.contains('menu-search-wrap')){
-  const wrap=el('div','menu-search-wrap');search.parentNode.insertBefore(wrap,search);wrap.append(search);
-  const clear=el('button','menu-search-clear','×');clear.type='button';clear.setAttribute('aria-label','Clear menu search');clear.hidden=!search.value;
+  const wrap=make('div','menu-search-wrap');search.parentNode.insertBefore(wrap,search);wrap.append(search);
+  const clear=make('button','menu-search-clear','×');clear.type='button';clear.setAttribute('aria-label','Clear menu search');clear.hidden=!search.value;
   clear.addEventListener('click',()=>{search.value='';search.dispatchEvent(new Event('input',{bubbles:true}));clear.hidden=true;search.focus()});
   search.addEventListener('input',()=>{clear.hidden=!search.value});wrap.append(clear);
  }
+ // Count real menu items per category; no hard-coded catalogue totals.
  document.querySelectorAll('.menu-tab[data-target]').forEach(tab=>{
   const group=document.getElementById(tab.dataset.target);if(!group)return;
-  const count=[...group.querySelectorAll('.menu-section .m-item')].filter(item=>!item.hidden&&item.dataset.temporarilyHidden!=='true').length;
-  if(count&&!tab.querySelector('.menu-tab-count')){const badge=el('span','menu-tab-count',String(count));badge.setAttribute('aria-label',count+' items');tab.append(' ');tab.append(badge)}
+  const count=group.querySelectorAll('.menu-section .m-item').length+group.querySelectorAll('.tcc-combo-card').length;
+  if(count&&!tab.querySelector('.menu-tab-count')){const badge=make('span','menu-tab-count',String(count));badge.setAttribute('aria-label',count+' menu options');tab.append(' ',badge)}
   tab.setAttribute('aria-pressed',String(tab.classList.contains('active')));
-  tab.addEventListener('click',()=>document.querySelectorAll('.menu-tab').forEach(t=>t.setAttribute('aria-pressed',String(t===tab))));
+  tab.addEventListener('click',()=>document.querySelectorAll('.menu-tab').forEach(item=>item.setAttribute('aria-pressed',String(item===tab))));
  });
+ // Keep unavailable presentation in sync with the existing live availability updater.
  const syncAvailability=()=>root.querySelectorAll('.m-item').forEach(card=>{
-  const status=card.querySelector('.availability-status'),text=clean(status?.textContent).toLowerCase();
-  card.classList.toggle('tcc-menu-sold-out',!!status&&(/sold out|unavailable|not available/.test(text)||status.classList.contains('sold-out')));
+  const status=card.querySelector('.availability-status'),label=clean(status?.textContent).toLowerCase();
+  card.classList.toggle('tcc-menu-sold-out',!!status&&(/sold out|unavailable|not available/.test(label)||status.classList.contains('sold-out')));
  });
  syncAvailability();
- const observer=new MutationObserver(()=>{observer.disconnect();syncAvailability();observer.observe(root,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['class']})});
+ const observer=new MutationObserver(syncAvailability);
  observer.observe(root,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['class']});
-});
+};
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>setTimeout(start,0),{once:true});
+else setTimeout(start,0);
 })();
