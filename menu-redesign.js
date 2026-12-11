@@ -27,7 +27,7 @@ const start=()=>{
  if(selected.length){
   const panel=make('section','tcc-redesign-discovery');panel.id='tcc-redesign-favourites';panel.setAttribute('aria-labelledby','tccRedesignFavouritesTitle');
   const header=make('div','tcc-redesign-discovery-head'),introCopy=make('div');
-  introCopy.append(make('p','tcc-redesign-discovery-kicker','LOVED AT TCC · NELLORE'),make('h2','','Customer favourites'));
+  introCopy.append(make('p','tcc-redesign-discovery-kicker','LOVED AT TCC · NELLORE'),Object.assign(make('h2','','Customer favourites'),{id:'tccRedesignFavouritesTitle'}));
   header.append(introCopy,make('span','tcc-redesign-discovery-note','Start with the favourites guests come back for. Then explore the full menu.'));
   const grid=make('div','tcc-redesign-feature-grid');
   selected.forEach(card=>{
