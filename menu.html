@@ -5677,11 +5677,19 @@ body:not(.menu-text-mode) .menu-group .m-item.tcc-special-card .tcc-wish-add{
 
 
 <style id="tcc-test-full-bleed-menu-photos">
-/* Trial: fill the existing 4:5 photo frame instead of letterboxing images. */
-#food.menu-group .menu-section .m-photo,
-#coffee.menu-group .menu-section .m-photo{
+/* Apply full-bleed photography consistently to every menu category.
+   Keep the established 4:5 frame; crop the image edges rather than letterboxing. */
+body:not(.menu-text-mode) .menu-group .menu-section .m-photo,
+body:not(.menu-text-mode) .menu-group .m-photo{
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
   object-fit:cover!important;
   object-position:center center!important;
+}
+/* Keep missing-photo placeholders undistorted and preserve their full branding. */
+body:not(.menu-text-mode) .menu-group .m-photo-placeholder{
+  object-fit:contain!important;
 }
 </style>
 
