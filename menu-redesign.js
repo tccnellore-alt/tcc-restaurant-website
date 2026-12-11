@@ -7,6 +7,7 @@ const el=(tag,cls,txt)=>{const n=document.createElement(tag);if(cls)n.className=
 ready(()=>{
  const root=document.querySelector('.menu-content'),intro=document.querySelector('.menu-category-intro'),hero=document.querySelector('.menu-intro .container');
  if(!root||!intro||!hero)return;
+ const heroCopy=hero.querySelector('p');if(heroCopy)heroCopy.textContent='Good Food, Brighter Days. Thoughtful coffee, comforting plates and little treats for every mood.';
  const findCard=name=>[...root.querySelectorAll('.m-item')].find(card=>norm(card.querySelector('h3')?.textContent)===norm(name));
  if(!hero.querySelector('.menu-intro-actions')){
   const actions=el('div','menu-intro-actions');
