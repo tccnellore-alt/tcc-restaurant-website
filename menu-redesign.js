@@ -21,7 +21,7 @@ const start=()=>{
   actions.append(favourites,combos);hero.append(actions);
  }
  // Curated discovery uses actual menu cards, verified photo mapping, live price and live Add action.
- const picks=['Maska Bun','Peri Peri French Fries','Penne Alfredo','Cheese Grilled Sandwich','Bombay Street Sandwich','Hot Chocolate','Fried Chicken Strips'];
+ const picks=['Maska Bun','Peri Peri French Fries','Penne Alfredo','Cheese Grilled Sandwich','Bombay Street Sandwich','Hot Chocolate','Fried Chicken Strips','Crispy Chicken Sandwich','Grilled Chicken Sandwich'];
  const selected=picks.map(name=>getCard(name)).filter(Boolean);
  document.querySelector('.tcc-redesign-discovery')?.remove();
  if(selected.length){
