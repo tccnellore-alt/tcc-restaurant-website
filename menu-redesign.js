@@ -8,7 +8,8 @@ ready(()=>{
  const root=document.querySelector('.menu-content'),intro=document.querySelector('.menu-category-intro'),hero=document.querySelector('.menu-intro .container');
  if(!root||!intro||!hero)return;
  const heroCopy=hero.querySelector('p');if(heroCopy)heroCopy.textContent='Good Food, Brighter Days. Thoughtful coffee, comforting plates and little treats for every mood.';
- const findCard=name=>[...root.querySelectorAll('.m-item')].find(card=>norm(card.querySelector('h3')?.textContent)===norm(name));
+ const getCardName=card=>{const h=card.querySelector('h3')?.cloneNode(true);h?.querySelectorAll('.tcc-bestseller-badge,.tcc-special-badge,.tcc-new-arrival-badge,.food-badge,.availability-status,[class*="badge"]').forEach(n=>n.remove());return clean(h?.textContent)};
+ const findCard=name=>[...root.querySelectorAll('.m-item')].find(card=>norm(getCardName(card))===norm(name));
  if(!hero.querySelector('.menu-intro-actions')){
   const actions=el('div','menu-intro-actions');
   const favourites=el('a','menu-intro-action primary','Explore favourites ↓');favourites.href='#tcc-redesign-favourites';
@@ -54,7 +55,7 @@ ready(()=>{
  }
  document.querySelectorAll('.menu-tab[data-target]').forEach(tab=>{
   const group=document.getElementById(tab.dataset.target);if(!group)return;
-  const count=group.querySelectorAll('.menu-section .m-item').length;
+  const count=[...group.querySelectorAll('.menu-section .m-item')].filter(item=>!item.hidden&&item.dataset.temporarilyHidden!=='true').length;
   if(count&&!tab.querySelector('.menu-tab-count')){const badge=el('span','menu-tab-count',String(count));badge.setAttribute('aria-label',count+' items');tab.append(' ');tab.append(badge)}
   tab.setAttribute('aria-pressed',String(tab.classList.contains('active')));
   tab.addEventListener('click',()=>document.querySelectorAll('.menu-tab').forEach(t=>t.setAttribute('aria-pressed',String(t===tab))));
