@@ -2208,3 +2208,24 @@ const body=document.body,toggle=document.querySelector('[data-toggle]'),close=do
   `;
   document.head.appendChild(style);
 })();
+
+
+/* Keep available dessert items above sold-out items, including live stock updates. */
+(function(){
+  const sortDessertAvailability=()=>{
+    document.querySelectorAll('.menu-group[data-group="Desserts"] .menu-section[data-group="Desserts"] .m-list').forEach(list=>{
+      const cards=[...list.querySelectorAll(':scope > .m-item')];
+      if(cards.length<2)return;
+      const sorted=[...cards].sort((a,b)=>{
+        const aSold=!!a.querySelector('.availability-status');
+        const bSold=!!b.querySelector('.availability-status');
+        return Number(aSold)-Number(bSold);
+      });
+      if(sorted.some((card,index)=>card!==cards[index])) sorted.forEach(card=>list.appendChild(card));
+    });
+  };
+  sortDessertAvailability();
+  const observer=new MutationObserver(sortDessertAvailability);
+  observer.observe(document.querySelector('.menu-content')||document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['class']});
+  document.addEventListener('DOMContentLoaded',sortDessertAvailability,{once:true});
+})();
