@@ -3130,7 +3130,7 @@ body:not(.menu-text-mode) .menu-section .m-item{
       </article>
           </div>
         </section>
-<section class="menu-section" data-group="Coffee">
+<section class="menu-section davidoff-menu-section" data-group="Coffee">
           <h2>DAVIDOFF COFFEE</h2>
           <div class="m-list">
       <article class="m-item">
@@ -5666,6 +5666,46 @@ body:not(.menu-text-mode) .menu-group .m-item.tcc-special-card .tcc-wish-add{
  -webkit-text-fill-color:#173c2b!important;border:1px solid #d7bd82!important;
 }
 </style>
+
+
+
+
+
+
+
+
+
+
+<style id="tcc-test-full-bleed-menu-photos">
+/* Apply full-bleed photography consistently to every menu category.
+   Keep the established 4:5 frame; crop the image edges rather than letterboxing. */
+body:not(.menu-text-mode) .menu-group .menu-section .m-photo,
+body:not(.menu-text-mode) .menu-group .m-photo{
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  object-fit:cover!important;
+  object-position:center center!important;
+}
+/* Keep missing-photo placeholders undistorted and preserve their full branding. */
+body:not(.menu-text-mode) .menu-group .m-photo-placeholder{
+  object-fit:contain!important;
+}
+<style id="tcc-specific-food-photo-framing">
+/* Preserve the full plated composition for these wide food photographs.
+   The 4:5 card frame stays unchanged; fit the complete source image inside it. */
+body:not(.menu-text-mode) .menu-group .m-photo[src*="french-fries-classic"],
+body:not(.menu-text-mode) .menu-group .m-photo[src*="peri-peri-french-fries"],
+body:not(.menu-text-mode) .menu-group .m-photo[src*="potato-cheese-balls"]{
+  object-fit:contain!important;
+  object-position:center center!important;
+  background:#eee5d4!important;
+  padding:2%!important;
+  box-sizing:border-box!important;
+}
+</style>
+</style>
+
 </body>
 </html>
 
@@ -5746,4 +5786,12 @@ body:not(.menu-text-mode) .menu-section .m-item.tcc-special-card .tcc-special-ba
 body:not(.menu-text-mode) .menu-group .m-item.tcc-special-card .tcc-special-badge{
   z-index:25!important;
 }
+
+/* DAVIDOFF cards: separate tasting-note label from description text. */
+.davidoff-menu-section .m-item-info{align-items:stretch!important;text-align:left!important;}
+.davidoff-menu-section .m-item h3{width:100%!important;text-align:left!important;margin:0 0 6px!important;}
+.davidoff-menu-section .m-item p{display:block!important;width:100%!important;min-width:0!important;text-align:left!important;line-height:1.5!important;overflow-wrap:break-word!important;}
+.davidoff-menu-section .m-item p strong{display:table!important;width:auto!important;max-width:100%!important;white-space:normal!important;margin:0 0 7px!important;padding:5px 10px!important;border:1px solid rgba(183,154,90,.28)!important;border-radius:999px!important;background:#f8f1e3!important;color:#80632c!important;font:700 11px/1.25 Manrope,Arial,sans-serif!important;}
+.davidoff-menu-section .m-item > strong{display:inline-flex!important;align-self:flex-start!important;margin:9px 12px 12px!important;padding:6px 12px!important;font:800 12px/1.2 Manrope,Arial,sans-serif!important;}
+@media(max-width:480px){.davidoff-menu-section .m-item-info{padding:12px 12px 7px!important}.davidoff-menu-section .m-item h3{font-size:13px!important}.davidoff-menu-section .m-item p{font-size:11px!important}.davidoff-menu-section .m-item p strong{font-size:10px!important;margin-bottom:6px!important}}
 </style>
