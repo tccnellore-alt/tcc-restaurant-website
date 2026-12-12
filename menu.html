@@ -5691,6 +5691,19 @@ body:not(.menu-text-mode) .menu-group .m-photo{
 body:not(.menu-text-mode) .menu-group .m-photo-placeholder{
   object-fit:contain!important;
 }
+<style id="tcc-specific-food-photo-framing">
+/* Preserve the full plated composition for these wide food photographs.
+   The 4:5 card frame stays unchanged; fit the complete source image inside it. */
+body:not(.menu-text-mode) .menu-group .m-photo[src*="french-fries-classic"],
+body:not(.menu-text-mode) .menu-group .m-photo[src*="peri-peri-french-fries"],
+body:not(.menu-text-mode) .menu-group .m-photo[src*="potato-cheese-balls"]{
+  object-fit:contain!important;
+  object-position:center center!important;
+  background:#eee5d4!important;
+  padding:2%!important;
+  box-sizing:border-box!important;
+}
+</style>
 </style>
 
 </body>
