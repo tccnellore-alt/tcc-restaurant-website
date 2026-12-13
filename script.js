@@ -34,6 +34,7 @@ const body=document.body,toggle=document.querySelector('[data-toggle]'),close=do
     }else if(section.includes('rice bowls')&&data.name==='Emadazi'){
       source=[
         {name:'Grilled Chicken',price:40},
+        {name:'Crispy Chicken',price:40},
         {name:'Mushroom',price:40},
         {name:'Prawns',price:60}
       ];
