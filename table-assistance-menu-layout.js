@@ -48,6 +48,48 @@
   }
  }
  `;
+
+ style.textContent+=`
+ /* Match the supplied reference: wide paired cards, compact side margins. */
+ @media(max-width:849px){
+  .menu-intro .container{
+   grid-template-rows:66px 198px!important;
+   row-gap:18px!important;
+   padding-left:15px!important;padding-right:15px!important;
+  }
+  .menu-intro .container .menu-intro-actions{
+   display:grid!important;
+   grid-column:1/-1!important;grid-row:2!important;
+   grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
+   grid-template-rows:198px!important;
+   align-self:stretch!important;justify-self:stretch!important;align-items:stretch!important;
+   gap:18px!important;width:100%!important;min-width:0!important;max-width:none!important;
+   height:198px!important;min-height:198px!important;max-height:198px!important;
+   margin:0!important;padding:0!important;box-sizing:border-box!important;overflow:visible!important;
+  }
+  .menu-intro .container .menu-intro-actions>.takeaway-charge-notice,
+  .menu-intro .container .menu-intro-actions>.tcc-table-action.bill,
+  .menu-intro .container .menu-intro-actions>.tcc-request-bill-action{
+   display:flex!important;position:relative!important;inset:auto!important;transform:none!important;float:none!important;
+   grid-row:1!important;align-self:stretch!important;justify-self:stretch!important;
+   width:100%!important;min-width:0!important;height:198px!important;min-height:198px!important;max-height:198px!important;
+   margin:0!important;padding:18px!important;box-sizing:border-box!important;border-radius:24px!important;
+   overflow:hidden!important;white-space:normal!important;
+  }
+  .menu-intro .container .menu-intro-actions>.takeaway-charge-notice{grid-column:1!important}
+  .menu-intro .container .menu-intro-actions>.tcc-table-action.bill,
+  .menu-intro .container .menu-intro-actions>.tcc-request-bill-action{
+   grid-column:2!important;align-items:center!important;justify-content:center!important;
+   text-align:center!important;font:800 18px/1.2 Manrope,Arial,sans-serif!important;
+  }
+  .menu-intro .container .menu-intro-actions>.takeaway-charge-notice{
+   justify-content:flex-start!important;gap:12px!important;text-align:left!important;
+  }
+  .menu-intro .container .menu-intro-actions .takeaway-charge-notice strong{font-size:11px!important}
+  .menu-intro .container .menu-intro-actions .takeaway-charge-notice .takeaway-charge-amount{font-size:18px!important}
+  .menu-intro .container .menu-intro-actions .takeaway-charge-notice .takeaway-charge-detail{font-size:13px!important}
+ }
+ `;
  document.head.append(style);
  let done=false,billButton=null,note=null;
  function restore(){
