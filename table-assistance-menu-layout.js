@@ -18,6 +18,35 @@
  @media(max-width:340px){.menu-intro-actions{gap:6px!important}.menu-intro-actions .takeaway-charge-notice,.menu-intro-actions .tcc-table-action.bill{padding:7px!important}.menu-intro-actions .takeaway-charge-notice .takeaway-charge-amount{font-size:12px!important}}
  `;
 
+
+ style.textContent+=`
+ /* Keep the Request Bill tile exactly the same outer size as the takeaway tile. */
+ @media(max-width:849px){
+  .menu-intro .container .menu-intro-actions{
+   display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
+   grid-template-rows:104px!important;align-items:stretch!important;
+   height:104px!important;min-height:104px!important;max-height:104px!important;
+   overflow:visible!important;
+  }
+  .menu-intro .container .menu-intro-actions>.takeaway-charge-notice,
+  .menu-intro .container .menu-intro-actions>.tcc-table-action.bill{
+   display:flex!important;position:relative!important;inset:auto!important;transform:none!important;
+   grid-row:1!important;align-self:stretch!important;justify-self:stretch!important;
+   width:100%!important;height:104px!important;min-height:104px!important;max-height:104px!important;
+   margin:0!important;padding:9px!important;box-sizing:border-box!important;overflow:hidden!important;
+   border-radius:16px!important;
+  }
+  .menu-intro .container .menu-intro-actions>.takeaway-charge-notice{grid-column:1!important}
+  .menu-intro .container .menu-intro-actions>.tcc-table-action.bill{
+   grid-column:2!important;min-width:0!important;white-space:normal!important;
+   font-size:14px!important;line-height:1.2!important;
+  }
+  .menu-intro .container .menu-intro-actions>.tcc-table-action-note{
+   position:absolute!important;top:calc(100% + 4px)!important;left:0!important;right:0!important;
+   grid-column:1/-1!important;
+  }
+ }
+ `;
  document.head.append(style);
  let done=false,billButton=null,note=null;
  function restore(){
