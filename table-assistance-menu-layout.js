@@ -35,38 +35,38 @@
    grid-row:1!important;align-self:stretch!important;justify-self:stretch!important;
    width:100%!important;min-width:0!important;
    height:80px!important;min-height:80px!important;max-height:80px!important;
-   margin:0!important;padding:7px 9px!important;
+   margin:0!important;padding:5px 7px!important;
    box-sizing:border-box!important;border-radius:20px!important;
    overflow:hidden!important;
   }
   .menu-intro .menu-intro-actions>.takeaway-charge-notice{
    grid-column:1!important;justify-content:center!important;
-   gap:7px!important;text-align:left!important;
+   gap:5px!important;text-align:left!important;
    background:#fffaf0!important;color:#173c2b!important;
   }
   .menu-intro .menu-intro-actions .takeaway-charge-icon{
-   flex:0 0 30px!important;width:30px!important;height:30px!important;
-   font-size:25px!important;line-height:1!important;
+   flex:0 0 22px!important;width:22px!important;height:22px!important;
+   font-size:19px!important;line-height:1!important;
   }
   .menu-intro .menu-intro-actions .takeaway-charge-notice>span:last-child{
-   display:grid!important;gap:3px!important;min-width:0!important;
+   display:grid!important;gap:1px!important;min-width:0!important;
   }
   .menu-intro .menu-intro-actions .takeaway-charge-notice strong{
-   display:block!important;margin:0!important;font:800 9.5px/1.15 Manrope,Arial,sans-serif!important;
+   display:block!important;margin:0!important;font:800 7.5px/1.1 Manrope,Arial,sans-serif!important;
    letter-spacing:.08em!important;
   }
   .menu-intro .menu-intro-actions .takeaway-charge-notice .takeaway-charge-amount{
-   display:block!important;margin:0!important;font:800 15px/1.12 Manrope,Arial,sans-serif!important;
+   display:block!important;margin:0!important;font:800 11.5px/1.1 Manrope,Arial,sans-serif!important;
    overflow-wrap:anywhere!important;
   }
   .menu-intro .menu-intro-actions .takeaway-charge-notice .takeaway-charge-detail{
-   display:block!important;margin:0!important;font:600 10px/1.15 Manrope,Arial,sans-serif!important;
+   display:block!important;margin:0!important;font:500 8px/1.1 Manrope,Arial,sans-serif!important;
   }
   .menu-intro .menu-intro-actions>.tcc-table-action.bill{
    grid-column:2!important;align-items:center!important;justify-content:center!important;
    border:1px solid rgba(226,211,169,.62)!important;
    border-radius:20px!important;background:#dce8dc!important;color:#214b37!important;
-   box-shadow:none!important;font:800 16px/1.2 Manrope,Arial,sans-serif!important;
+   box-shadow:none!important;font:800 12px/1.15 Manrope,Arial,sans-serif!important;
    text-align:center!important;white-space:normal!important;
   }
   .menu-intro .menu-intro-actions>.tcc-table-action.bill[hidden]{display:none!important}
@@ -77,10 +77,10 @@
  @media(max-width:380px){
   .menu-intro .container{padding-left:12px!important;padding-right:12px!important}
   .menu-intro .menu-intro-actions{gap:10px!important}
-  .menu-intro .menu-intro-actions .takeaway-charge-notice{padding:8px!important;gap:6px!important}
-  .menu-intro .menu-intro-actions .takeaway-charge-notice .takeaway-charge-amount{font-size:14px!important}
-  .menu-intro .menu-intro-actions .takeaway-charge-notice .takeaway-charge-detail{font-size:9.5px!important}
-  .menu-intro .menu-intro-actions>.tcc-table-action.bill{font-size:14px!important}
+  .menu-intro .menu-intro-actions .takeaway-charge-notice{padding:5px!important;gap:4px!important}
+  .menu-intro .menu-intro-actions .takeaway-charge-notice .takeaway-charge-amount{font-size:11px!important}
+  .menu-intro .menu-intro-actions .takeaway-charge-notice .takeaway-charge-detail{font-size:7.5px!important}
+  .menu-intro .menu-intro-actions>.tcc-table-action.bill{font-size:11px!important}
  }
  @media(min-width:850px){.menu-intro .menu-intro-actions .tcc-table-action.bill{display:none!important}}
  `;
