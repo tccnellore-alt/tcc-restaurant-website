@@ -3,7 +3,7 @@
  const slot=document.querySelector(".menu-intro-actions");if(!slot)return;
  const style=document.createElement("style");
  style.textContent=`
- .menu-intro-actions{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;align-items:stretch!important;gap:10px!important;width:100%!important;max-width:700px!important;margin:12px auto 0!important;box-sizing:border-box!important}
+ .menu-intro .container .menu-intro-actions{display:grid!important;grid-template-columns:repeat(2,minmax(0,min(1fr,50%)))!important;grid-column:1/-1!important;grid-row:2!important;align-self:stretch!important;justify-self:stretch!important;align-items:stretch!important;gap:10px!important;width:100%!important;max-width:none!important;min-width:0!important;margin:0!important;box-sizing:border-box!important}
  .menu-intro-actions .takeaway-charge-notice,.menu-intro-actions .tcc-table-action.bill{position:static!important;inset:auto!important;transform:none!important;float:none!important;display:flex!important;align-self:stretch!important;grid-row:auto!important;grid-column:auto!important;align-items:center!important;justify-content:center!important;gap:10px!important;width:100%!important;min-width:0!important;height:104px!important;min-height:104px!important;max-height:104px!important;max-width:none!important;margin:0!important;padding:12px!important;box-sizing:border-box!important;border-radius:16px!important;overflow:hidden!important}
  .menu-intro-actions .takeaway-charge-notice{background:#fffaf0!important;color:#173c2b!important}
  .menu-intro-actions .takeaway-charge-notice>span:last-child{display:grid!important;gap:3px!important;min-width:0!important}
