@@ -24,8 +24,8 @@
  @media(max-width:849px){
   .menu-intro .container .menu-intro-actions{
    display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
-   grid-template-rows:108px!important;align-items:stretch!important;
-   height:108px!important;min-height:108px!important;max-height:108px!important;
+   grid-template-rows:80px!important;align-items:stretch!important;
+   height:80px!important;min-height:80px!important;max-height:80px!important;
    overflow:visible!important;
   }
   .menu-intro .container .menu-intro-actions>.takeaway-charge-notice,
