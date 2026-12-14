@@ -24,15 +24,15 @@
  @media(max-width:849px){
   .menu-intro .container .menu-intro-actions{
    display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
-   grid-template-rows:104px!important;align-items:stretch!important;
-   height:104px!important;min-height:104px!important;max-height:104px!important;
+   grid-template-rows:108px!important;align-items:stretch!important;
+   height:108px!important;min-height:108px!important;max-height:108px!important;
    overflow:visible!important;
   }
   .menu-intro .container .menu-intro-actions>.takeaway-charge-notice,
   .menu-intro .container .menu-intro-actions>.tcc-table-action.bill{
    display:flex!important;position:relative!important;inset:auto!important;transform:none!important;
    grid-row:1!important;align-self:stretch!important;justify-self:stretch!important;
-   width:100%!important;height:104px!important;min-height:104px!important;max-height:104px!important;
+   width:100%!important;height:108px!important;min-height:108px!important;max-height:108px!important;
    margin:0!important;padding:9px!important;box-sizing:border-box!important;overflow:hidden!important;
    border-radius:16px!important;
   }
