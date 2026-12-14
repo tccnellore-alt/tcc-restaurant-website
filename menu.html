@@ -29,6 +29,9 @@
 .m-item h3{margin:0;color:#173c2b;font-size:17px;line-height:1.25}
 .m-item p{margin:5px 0 0;color:#6c756d;font:13px/1.45 Arial,sans-serif}
 .m-item strong{white-space:nowrap;color:#8d7337;font:bold 14px Arial}
+.menu-item-image{flex:0 0 76px;width:76px;height:76px;object-fit:cover;border-radius:11px;background:#f2eadb}
+.menu-item-copy{flex:1;min-width:0}
+@media(max-width:380px){.menu-item-image{flex-basis:64px;width:64px;height:64px}}
 .menu-note{margin:0 0 22px;padding:15px 16px;background:#f5efe1;border-left:3px solid #b79a5a;border-radius:10px;font:13px/1.5 Arial;color:#526057}
 .no-results{display:none;padding:30px;text-align:center;color:#69746b;font:14px Arial}
 
@@ -3642,7 +3645,8 @@ body:not(.menu-text-mode) .menu-section .m-item{
           <h2>Fresh Salads</h2>
           <div class="m-list">
       <article class="m-item tcc-special-card">
-        <div>
+        <img class="menu-item-image" src="images/menu/optimized/pineapple-salad-800.webp" alt="Pineapple Salad" loading="lazy" decoding="async">
+        <div class="menu-item-copy">
           <h3>Pineapple Salad <span class="tcc-special-badge" role="img" aria-label="TCC Special">✦ TCC SPECIAL</span></h3>
         </div>
         <strong>179</strong>
