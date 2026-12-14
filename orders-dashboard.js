@@ -9,7 +9,31 @@ function renderSoundToggle(){const button=$("#enableAlertsButton");button.setAtt
 document.addEventListener("pointerdown",()=>{if(alertSoundEnabled&&(!audioContext||audioContext.state==="suspended"))unlockAlertAudio();},{passive:true});document.addEventListener("keydown",()=>{if(alertSoundEnabled&&(!audioContext||audioContext.state==="suspended"))unlockAlertAudio();});
 function unlockAlertAudio(){try{const AudioCtor=window.AudioContext||window.webkitAudioContext;if(!AudioCtor)return;audioContext=audioContext||new AudioCtor();if(audioContext.state==="suspended")audioContext.resume().catch(()=>{});}catch(error){console.warn("TCC sound alerts unavailable:",error);}}
 async function request(action,{method="GET",body,auth=true,query={}}={}){const headers={"Content-Type":"application/json","apikey":PUBLIC_KEY,"Authorization":"Bearer "+PUBLIC_KEY};if(auth&&token)headers["x-tcc-admin-session"]=token;const url=new URL(API);url.searchParams.set("action",action);Object.entries(query).forEach(([key,value])=>{if(value!==undefined&&value!==null)url.searchParams.set(key,String(value));});let response;try{response=await fetch(url.toString(),{method,headers,body:body?JSON.stringify(body):undefined,cache:method==="GET"?"no-store":"default"});}catch(error){if(error.name==="AbortError")throw new Error("The request timed out. Please try again.");throw new Error("Cannot reach the TCC login server. Check your internet connection and try again.");}const data=await response.json().catch(()=>({}));if(!response.ok){if(response.status===401)throw new Error(data.error||"Invalid username or password. Check both fields and try again.");if(response.status===429)throw new Error("Too many login attempts. Please wait a few minutes and try again.");if(response.status>=500)throw new Error(data.error||"The server is temporarily unavailable. Please try again shortly.");throw new Error(data.error||"Request failed (HTTP "+response.status+").");}return data;}
-function showDashboard(){ $("#loginView").hidden=true;$("#dashboardView").hidden=false;loadOrders();clearInterval(refreshTimer);let lastOrderUpdates=Date.now();refreshTimer=setInterval(()=>{const now=Date.now();pollNewOrders();if(now-lastOrderUpdates>=120000){lastOrderUpdates=now;pollOrderUpdates();}},12000);}
+let billRequestsBusy=false;
+const escapeBillText=value=>String(value??"").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
+function billRequestAge(value){const date=new Date(value);if(!Number.isFinite(date.getTime()))return "Time unavailable";const minutes=Math.max(0,Math.floor((Date.now()-date.getTime())/60000));return minutes<1?"Just now":minutes+" min ago";}
+async function refreshBillRequests(){
+ const list=$("#billAssistanceList"),count=$("#billAssistanceCount");
+ if(!list||billRequestsBusy||!token)return;
+ billRequestsBusy=true;
+ try{
+  const data=await request("table-assistance-requests");
+  const requests=(data.requests||[]).filter(item=>item.request_type==="bill"&&item.status==="pending");
+  count.textContent=requests.length+" pending";
+  if(!requests.length){list.innerHTML='<p class="assistance-empty">No pending bill requests.</p>';return;}
+  list.innerHTML=requests.map(item=>'<article class="bill-request-card" data-bill-request-id="'+escapeBillText(item.id)+'"><div><strong>Table '+escapeBillText(item.table_number)+'</strong><span>Bill requested · '+escapeBillText(billRequestAge(item.created_at))+'</span></div><button class="bill-request-attend" type="button" data-bill-attend="'+escapeBillText(item.id)+'">Bill Handed Over</button></article>').join("");
+ }catch(error){list.innerHTML='<p class="assistance-empty">'+escapeBillText(error.message||"Unable to load bill requests.")+'</p>';}
+ finally{billRequestsBusy=false;}
+}
+document.addEventListener("click",async event=>{
+ const button=event.target.closest("[data-bill-attend]");
+ if(!button)return;
+ const id=button.dataset.billAttend;
+ button.disabled=true;button.textContent="Updating…";
+ try{await request("attend-table-assistance",{method:"PATCH",body:{id}});await refreshBillRequests();}
+ catch(error){button.disabled=false;button.textContent="Bill Handed Over";alert(error.message||"Unable to update this request.");}
+});
+function showDashboard(){ $("#loginView").hidden=true;$("#dashboardView").hidden=false;loadOrders();refreshBillRequests();clearInterval(refreshTimer);let lastOrderUpdates=Date.now();refreshTimer=setInterval(()=>{const now=Date.now();pollNewOrders();refreshBillRequests();if(now-lastOrderUpdates>=120000){lastOrderUpdates=now;pollOrderUpdates();}},12000);}
 function showLogin(){clearInterval(refreshTimer);$("#dashboardView").hidden=true;$("#loginView").hidden=false;$("#password").value="";}
 $("#loginForm").addEventListener("submit",async e=>{e.preventDefault();if(alertSoundEnabled){unlockAlertAudio();requestDesktopNotificationPermission();}const errorBox=$("#loginError");errorBox.textContent="";errorBox.classList.remove("error-success");const username=$("#username").value.trim(),password=$("#password").value;if(!username||!password){errorBox.textContent="Enter both your username and password.";return;}const button=e.currentTarget.querySelector("button");button.disabled=true;button.textContent="Signing in…";try{const data=await request("login",{method:"POST",body:{username,password},auth:false});if(!data.token)throw new Error("The server responded but did not create a login session. Please try again.");token=data.token;localStorage.setItem(TOKEN_KEY,token);showDashboard();}catch(error){errorBox.textContent=error.message||"Sign-in failed for an unknown reason. Please try again.";console.error("TCC Order Desk sign-in failed:",error);}finally{button.disabled=false;button.textContent="Sign in";}});
 $("#logoutButton").addEventListener("click",async()=>{try{await request("logout",{method:"POST"});}catch{}token="";localStorage.removeItem(TOKEN_KEY);showLogin();});
