@@ -9,7 +9,7 @@
   .menu-intro .container{
    display:grid!important;
    grid-template-columns:repeat(12,minmax(0,1fr))!important;
-   grid-template-rows:66px 108px!important;
+   grid-template-rows:66px 80px!important;
    column-gap:7px!important;row-gap:8px!important;
    padding-left:14px!important;padding-right:14px!important;
    box-sizing:border-box!important;
@@ -20,10 +20,10 @@
    display:grid!important;
    grid-column:1/13!important;grid-row:2!important;
    grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
-   grid-template-rows:108px!important;
+   grid-template-rows:80px!important;
    gap:14px!important;
    width:100%!important;min-width:0!important;max-width:none!important;
-   height:108px!important;min-height:108px!important;max-height:108px!important;
+   height:80px!important;min-height:80px!important;max-height:80px!important;
    margin:0!important;padding:0!important;
    align-items:stretch!important;justify-self:stretch!important;
    box-sizing:border-box!important;
@@ -34,7 +34,7 @@
    transform:none!important;float:none!important;
    grid-row:1!important;align-self:stretch!important;justify-self:stretch!important;
    width:100%!important;min-width:0!important;
-   height:108px!important;min-height:108px!important;max-height:108px!important;
+   height:80px!important;min-height:80px!important;max-height:80px!important;
    margin:0!important;padding:10px 12px!important;
    box-sizing:border-box!important;border-radius:20px!important;
    overflow:hidden!important;
