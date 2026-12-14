@@ -20,12 +20,13 @@
 
 
  style.textContent+=`
- /* Keep the Request Bill tile exactly the same outer size as the takeaway tile. */
+ /* Match both header cards to the original compact takeaway card (108px). */
  @media(max-width:849px){
+  .menu-intro .container{grid-template-rows:66px 108px!important;row-gap:8px!important}
   .menu-intro .container .menu-intro-actions{
    display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
-   grid-template-rows:80px!important;align-items:stretch!important;
-   height:80px!important;min-height:80px!important;max-height:80px!important;
+   grid-template-rows:108px!important;align-items:stretch!important;
+   height:108px!important;min-height:108px!important;max-height:108px!important;
    overflow:visible!important;
   }
   .menu-intro .container .menu-intro-actions>.takeaway-charge-notice,
