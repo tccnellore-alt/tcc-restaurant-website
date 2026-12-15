@@ -721,3 +721,34 @@ body:not(.menu-text-mode) .menu-group .m-item .tcc-bestseller-badge .tcc-bestsel
     word-break:normal!important;
   }
 }
+
+/* TEST1 mobile polish: tighter category tiles and reduced vertical whitespace. */
+@media(max-width:849px){
+  .menu-page .menu-tools{padding-top:3px!important;padding-bottom:1px!important;}
+  .menu-page .menu-tabs{
+    gap:4px!important;
+    column-gap:4px!important;
+    row-gap:4px!important;
+    margin:0 0 1px!important;
+    padding:0!important;
+  }
+  .menu-page .menu-tabs .menu-tab{
+    height:38px!important;
+    min-height:38px!important;
+    max-height:38px!important;
+    padding:2px 2px!important;
+    border-radius:9px!important;
+    font-size:7.6px!important;
+    line-height:1.02!important;
+    font-weight:800!important;
+  }
+  .menu-page .food-tabs{margin:2px 0 0!important;padding:0!important;min-height:0!important;}
+  .menu-page .food-tabs:empty{display:none!important;}
+  .menu-page .menu-search{margin-top:3px!important;}
+  .menu-page .menu-search-status{margin:0!important;padding:0!important;min-height:0!important;}
+  .menu-page .menu-content{padding-top:1px!important;}
+  .menu-page .menu-category-intro{padding-top:1px!important;padding-bottom:3px!important;margin:0 0 1px!important;}
+  .menu-page .menu-group .menu-section{margin-top:4px!important;}
+  .menu-page .menu-group .menu-section h2{padding-top:0!important;padding-bottom:2px!important;margin-bottom:0!important;}
+  .menu-page .menu-group .m-list{gap:6px!important;row-gap:6px!important;}
+}
