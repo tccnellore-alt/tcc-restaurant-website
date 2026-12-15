@@ -688,3 +688,9 @@ body:not(.menu-text-mode) .menu-group .m-item .tcc-bestseller-badge .tcc-bestsel
     letter-spacing:.015em!important;
   }
 }
+
+/* TEST1: compact four-column category tiles on mobile. */
+@media(max-width:849px){
+  .menu-tabs{gap:6px!important;padding:2px 0 4px!important;}
+  .menu-tabs .menu-tab{min-height:52px!important;padding:5px 3px!important;border-radius:13px!important;font-size:8.5px!important;line-height:1.15!important;}
+}
