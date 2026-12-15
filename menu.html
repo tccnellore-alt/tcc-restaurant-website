@@ -2455,6 +2455,12 @@ body.tcc-ordering-enabled .tcc-order-guide-wrap{display:block!important}
   content:""!important;display:block!important;width:34px!important;height:2px!important;
   background:#b79a5a!important;margin-top:7px!important;
 }
+
+/* TEST1: compact four-column category tiles on mobile. */
+@media(max-width:849px){
+  .menu-tabs{gap:6px!important;padding:2px 0 4px!important;}
+  .menu-tabs .menu-tab{min-height:52px!important;padding:5px 3px!important;border-radius:13px!important;font-size:8.5px!important;line-height:1.15!important;}
+}
 </style>
 <style id="tcc-category-end-nav-styles">
 /* TCC category-end navigation */
@@ -3166,7 +3172,8 @@ body:not(.menu-text-mode) .menu-section .m-item{
       <button class="menu-tab" data-target="shakes-and-teas" aria-label="Shakes and Teas menu">🥤 Shakes &amp; Teas</button>
       <button class="menu-tab" data-target="refreshers-and-tea" aria-label="Refreshers menu">🧊 Refreshers</button>
       <button class="menu-tab" data-target="signatures" aria-label="Signature drinks menu">✨ Signatures</button>
-      <button class="menu-tab" data-target="food" aria-label="Food menu">🍽️ Food</button>
+      <button class="menu-tab" data-target="light-bites" aria-label="Light Bites and Starters menu">🍟 Light Bites</button>
+      <button class="menu-tab" data-target="mains" aria-label="Mains and Handhelds menu">🍕 Mains</button>
       <button class="menu-tab" data-target="desserts" aria-label="Ice Creams and Desserts menu">🍨 Ice Creams &amp; Desserts</button>
       <button class="menu-tab" data-target="tcc-combos" aria-label="TCC Combos menu">🎁 TCC Combos</button>
     </div>
@@ -3608,9 +3615,9 @@ body:not(.menu-text-mode) .menu-section .m-item{
 
         
         
-        </div><div class="menu-group" id="food" data-group="Food">
-        <div class="menu-note food-prep-notice" role="note"><strong>Freshly Prepared to Order</strong><br>All our food is freshly prepared after you order. Please allow 15–20 minutes. Thank you for your understanding!</div>
-        <section class="menu-section" data-group="Food">
+        </div><div class="menu-group" id="light-bites" data-group="Light Bites & Starters">
+<div class="menu-note food-prep-notice" role="note"><strong>Freshly Prepared to Order</strong><br>All our food is freshly prepared after you order. Please allow 15–20 minutes. Thank you for your understanding!</div>
+<section class="menu-section" data-group="Food">
           <h2>THE MORNING CLUB</h2>
           
           <div class="m-list">
@@ -3643,7 +3650,7 @@ body:not(.menu-text-mode) .menu-section .m-item{
       </article>
           </div>
         </section>
-        <section class="menu-section" data-group="Food">
+<section class="menu-section" data-group="Food">
           <h2>Appetizers · Veg</h2>
           <div class="m-list">
       <article class="m-item">
@@ -3689,7 +3696,7 @@ body:not(.menu-text-mode) .menu-section .m-item{
       
       </div>
         </section>
-        <section class="menu-section" data-group="Food">
+<section class="menu-section" data-group="Food">
           <h2>Appetizers · Non-Veg</h2>
           <div class="m-list">
       <article class="m-item tcc-special-card">
@@ -3733,7 +3740,10 @@ body:not(.menu-text-mode) .menu-section .m-item{
       
       </div>
         </section>
-        <section class="menu-section" data-group="Food">
+</div>
+<div class="menu-group" id="mains" data-group="Mains & Handhelds">
+<div class="menu-note food-prep-notice" role="note"><strong>Freshly Prepared to Order</strong><br>All our food is freshly prepared after you order. Please allow 15–20 minutes. Thank you for your understanding!</div>
+<section class="menu-section" data-group="Food">
           <h2>Rice Bowls</h2>
           <div class="pasta-addon-inline" data-addon-panel aria-label="Rice bowl add-ons">
             <span class="pasta-addon-label">ADD TO EMADAZI</span>
@@ -3749,7 +3759,7 @@ body:not(.menu-text-mode) .menu-section .m-item{
             <article class="m-item" data-temporarily-hidden="true" hidden><div><h3>Veggie's &amp; Rice</h3></div><strong>279</strong></article>
           </div>
         </section>
-        <section class="menu-section" data-group="Food">
+<section class="menu-section" data-group="Food">
           <h2>Pastas</h2>
           <div class="pasta-addon-inline" data-addon-panel aria-label="Pasta add-ons">
             <span class="pasta-addon-label">ADD TO ANY PASTA</span>
@@ -3814,7 +3824,7 @@ body:not(.menu-text-mode) .menu-section .m-item{
         <strong>269</strong>
       </article></div>
         </section>
-        <section class="menu-section" data-group="Food">
+<section class="menu-section" data-group="Food">
           <h2>Pizzas · Veg</h2>
           <div class="pasta-addon-inline pizza-addon-inline" aria-label="Pizza add-ons">
             <span class="pasta-addon-label">ADD TO ANY PIZZA</span>
@@ -3860,7 +3870,7 @@ body:not(.menu-text-mode) .menu-section .m-item{
         <strong>329</strong>
       </article></div>
         </section>
-        <section class="menu-section" data-group="Food">
+<section class="menu-section" data-group="Food">
           <h2>Pizzas · Non-Veg</h2>
           <div class="pasta-addon-inline pizza-addon-inline" aria-label="Pizza add-ons">
             <span class="pasta-addon-label">ADD TO ANY PIZZA</span>
@@ -3897,7 +3907,7 @@ body:not(.menu-text-mode) .menu-section .m-item{
         <strong>429</strong>
       </article></div>
         </section>
-        <section class="menu-section" data-group="Food">
+<section class="menu-section" data-group="Food">
           <h2>Burgers · Veg</h2>
           <div class="m-list">
       <article class="m-item">
@@ -3919,7 +3929,7 @@ body:not(.menu-text-mode) .menu-section .m-item{
         <strong>248</strong>
       </article></div>
         </section>
-        <section class="menu-section" data-group="Food">
+<section class="menu-section" data-group="Food">
           <h2>Burgers · Non-Veg</h2>
           <div class="m-list">
       <article class="m-item">
@@ -3941,7 +3951,7 @@ body:not(.menu-text-mode) .menu-section .m-item{
         <strong>248</strong>
       </article></div>
         </section>
-        <section class="menu-section" data-group="Food">
+<section class="menu-section" data-group="Food">
           <h2>Sandwiches · Veg</h2>
           <div class="m-list">
       <article class="m-item">
@@ -3967,7 +3977,7 @@ body:not(.menu-text-mode) .menu-section .m-item{
         <strong>179</strong>
       </article></div>
         </section>
-        <section class="menu-section" data-group="Food">
+<section class="menu-section" data-group="Food">
           <h2>Sandwiches · Non-Veg</h2>
           <div class="m-list">
       
@@ -3997,9 +4007,8 @@ body:not(.menu-text-mode) .menu-section .m-item{
         <strong>289</strong>
       </article></div>
         </section>
-
-      </div>
-      <div class="menu-group" id="desserts" data-group="Desserts">
+</div>
+<div class="menu-group" id="desserts" data-group="Desserts">
         <section class="menu-section" data-group="Desserts">
           <h2>South Indian Favourites</h2>
           <div class="m-list">
@@ -4755,7 +4764,7 @@ function buildSubTabs(id){
   const all=document.createElement("button");
   all.className="food-tab active";
   all.dataset.foodTarget="all";
-  all.textContent=id==="food"?"All Food":"All";
+  all.textContent=id==="light-bites"?"All Bites":id==="mains"?"All Mains":"All";
   foodTabsWrap.appendChild(all);
   if(id==="food"){
     const labels=[
@@ -5348,9 +5357,10 @@ function showGroup(id,scrollToCategory=true){
     "shakes-and-teas":["02 · SHAKES & TEAS","A little something sweet.","Shakes, smoothies and a soothing cup of tea."],
     "refreshers-and-tea":["03 · REFRESHERS","Bright. Cold. Refreshing.","Iced teas, coolers and South Indian favourites."],
     signatures:["04 · SIGNATURES","Made the TCC way.","Matcha, pour-over and house favourites."],
-    food:["05 · FOOD","Good food, no fuss.","Starters and pasta, while we refine the TCC food menu."],
-    desserts:["06 · ICE CREAMS & DESSERTS","A little scoop of joy.","Classic scoops, cakes, dessert tins and sweet treats."],
-    "tcc-combos":["07 · TCC COMBOS","Good things go together.","Discover TCC pairings and combo offers."]
+    "light-bites":["05 · LIGHT BITES & STARTERS","A little bite, a lot of flavour.","Freshly prepared starters and lighter favourites."],
+    mains:["06 · MAINS & HANDHELDS","Made for a satisfying meal.","Rice bowls, pastas, pizzas, burgers and sandwiches."],
+    desserts:["07 · ICE CREAMS & DESSERTS","A little scoop of joy.","Classic scoops, cakes, dessert tins and sweet treats."],
+    "tcc-combos":["08 · TCC COMBOS","Good things go together.","Discover TCC pairings and combo offers."]
   }[id];
   if(intro&&copy){intro.querySelector(".category-kicker").textContent=copy[0];intro.querySelector("h2").textContent=copy[1];intro.querySelector("span").textContent=copy[2];}
   syncTccDrinkPicker();
@@ -5405,14 +5415,14 @@ function closeFoodSpotlight(fromPopState=false){
   foodSpotlight.classList.remove("is-open");
   foodSpotlight.setAttribute("aria-hidden","true");
   document.body.style.overflow="";
-  if(foodSpotlightPending){foodSpotlightPending=false;showGroup("food");}
+  if(foodSpotlightPending){foodSpotlightPending=false;showGroup("light-bites");}
 }
 document.getElementById("foodSpotlightExplore")?.addEventListener("click",closeFoodSpotlight);
 document.getElementById("foodSpotlightClose")?.addEventListener("click",closeFoodSpotlight);
 foodSpotlight?.addEventListener("click",e=>{if(e.target===foodSpotlight) closeFoodSpotlight();});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&foodSpotlight?.classList.contains("is-open")) closeFoodSpotlight();});
 tabs.forEach(t=>t.addEventListener("click",()=>{
-  if(t.dataset.target==="food"&&openFoodSpotlight()) return;
+  if(t.dataset.target==="light-bites"&&openFoodSpotlight()) return;
   showGroup(t.dataset.target);
 }));
 document.querySelectorAll("[data-fav-target]").forEach(a=>a.remove());
