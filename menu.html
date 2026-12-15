@@ -2419,6 +2419,48 @@ body.tcc-ordering-enabled .tcc-order-guide-wrap{display:block!important}
   height:62px!important;min-height:62px!important;max-height:62px!important;
  }
 }
+
+/* TEST1: four compact category tiles per row on mobile. */
+@media(max-width:849px){
+  .menu-tabs{
+    display:grid!important;
+    grid-template-columns:repeat(4,minmax(0,1fr))!important;
+    gap:7px!important;
+    overflow:visible!important;
+    justify-content:initial!important;
+    padding:2px 0 5px!important;
+  }
+  .menu-tabs .menu-tab{
+    display:flex!important;
+    align-items:center!important;
+    justify-content:center!important;
+    width:100%!important;
+    min-width:0!important;
+    min-height:58px!important;
+    padding:7px 4px!important;
+    border-radius:15px!important;
+    white-space:normal!important;
+    overflow-wrap:anywhere!important;
+    font-size:9px!important;
+    line-height:1.2!important;
+    letter-spacing:.015em!important;
+  }
+}
+
+.menu-group#shakes-and-teas .menu-section h2{
+  color:#8d7337!important;font-size:12px!important;letter-spacing:.12em!important;
+  text-transform:uppercase!important;border:0!important;padding:0 0 12px!important;margin:0!important;
+}
+.menu-group#shakes-and-teas .menu-section h2:after{
+  content:""!important;display:block!important;width:34px!important;height:2px!important;
+  background:#b79a5a!important;margin-top:7px!important;
+}
+
+/* TEST1: compact four-column category tiles on mobile. */
+@media(max-width:849px){
+  .menu-tabs{gap:6px!important;padding:2px 0 4px!important;}
+  .menu-tabs .menu-tab{min-height:52px!important;padding:5px 3px!important;border-radius:13px!important;font-size:8.5px!important;line-height:1.15!important;}
+}
 </style>
 <style id="tcc-category-end-nav-styles">
 /* TCC category-end navigation */
@@ -3126,10 +3168,12 @@ body:not(.menu-text-mode) .menu-section .m-item{
 <div class="menu-tools">
   <div class="container">
     <div class="menu-tabs">
-      <button class="menu-tab active" data-target="coffee" aria-label="Coffee and Tea menu">☕ Coffee &amp; Tea</button>
+      <button class="menu-tab active" data-target="coffee" aria-label="Hot and Cold Coffee menu">☕ Hot &amp; Cold Coffee</button>
+      <button class="menu-tab" data-target="shakes-and-teas" aria-label="Shakes and Teas menu">🥤 Shakes &amp; Teas</button>
       <button class="menu-tab" data-target="refreshers-and-tea" aria-label="Refreshers menu">🧊 Refreshers</button>
       <button class="menu-tab" data-target="signatures" aria-label="Signature drinks menu">✨ Signatures</button>
-      <button class="menu-tab" data-target="food" aria-label="Food menu">🍽️ Food</button>
+      <button class="menu-tab" data-target="light-bites" aria-label="Starters and Snacks food menu">🍟 Starters &amp; Snacks</button>
+      <button class="menu-tab" data-target="mains" aria-label="Meals and Main Course food menu">🍕 Meals &amp; Main Course</button>
       <button class="menu-tab" data-target="desserts" aria-label="Ice Creams and Desserts menu">🍨 Ice Creams &amp; Desserts</button>
       <button class="menu-tab" data-target="tcc-combos" aria-label="TCC Combos menu">🎁 TCC Combos</button>
     </div>
@@ -3179,8 +3223,8 @@ body:not(.menu-text-mode) .menu-section .m-item{
         </div>
       </div>
     </section>
-<div class="menu-group" id="coffee" data-group="Coffee">
-        <section class="menu-addons-panel coffee-addons-panel" aria-label="Coffee add-ons">
+<div class="menu-group" id="coffee" data-group="Hot & Cold Coffee">
+<section class="menu-addons-panel coffee-addons-panel" aria-label="Coffee add-ons">
           <div class="addons-heading">
             <span class="eyebrow">MAKE IT YOUR OWN</span>
             <strong>Make It Your Own</strong>
@@ -3196,56 +3240,7 @@ body:not(.menu-text-mode) .menu-section .m-item{
             <span><span class="addon-name">Honey</span><span class="addon-meta"><b>50</b></span></span>
           </div>
         </section>
-        
-                <section class="menu-section" data-group="Coffee">
-          <h2>Hot Tea</h2>
-          <div class="m-list">
-      <article class="m-item">
-        <div>
-          <h3>Ginger Honey Lemon Tea</h3>
-          
-        </div>
-        <strong>129</strong>
-      </article></div>
-        </section>
-<section class="menu-section" data-group="Coffee">
-          <h2>FRESH BLENDS</h2>
-          <div class="m-list">
-      <article class="m-item tcc-special-card">
-        <div>
-          <h3>Avo Banana Smoothie <span class="tcc-special-badge" role="img" aria-label="TCC Special">✦ TCC SPECIAL</span></h3>
-        </div>
-        <strong>299</strong>
-      </article>
-          </div>
-        </section>
-<section class="menu-section davidoff-menu-section" data-group="Coffee">
-          <h2>DAVIDOFF COFFEE</h2>
-          <div class="m-list">
-      <article class="m-item">
-        <div>
-          <h3>DAVIDOFF Fine Aroma</h3>
-          <p><strong>Smooth &amp; Delicate</strong> · A smooth and mild instant coffee with a pleasant aroma.</p>
-        </div>
-        <strong>99</strong>
-      </article>
-      <article class="m-item">
-        <div>
-          <h3>DAVIDOFF Rich Aroma</h3>
-          <p><strong>Bold &amp; Aromatic</strong> · A strong and rich instant coffee with a bold aroma.</p>
-        </div>
-        <strong>119</strong>
-      </article>
-      <article class="m-item">
-        <div>
-          <h3>DAVIDOFF Espresso 57</h3>
-          <p><strong>Dark &amp; Chocolate</strong> · A bold, intense instant coffee with rich dark and chocolate notes. Made with 100% Arabica.</p>
-        </div>
-        <strong>109</strong>
-      </article>
-          </div>
-        </section>
-<section class="menu-section" data-group="Coffee">
+<section class="menu-section" data-group="Hot & Cold Coffee">
           <h2>Hot Coffee</h2>
           <div class="m-list">
       <article class="m-item">
@@ -3344,8 +3339,7 @@ body:not(.menu-text-mode) .menu-section .m-item{
       </article>
           </div>
         </section>
-        
-        <section class="menu-section" data-group="Coffee">
+<section class="menu-section" data-group="Hot & Cold Coffee">
           <h2>Cold Coffee</h2>
           <div class="m-list">
       <article class="m-item">
@@ -3415,7 +3409,7 @@ body:not(.menu-text-mode) .menu-section .m-item{
       </article>
       </div>
         </section>
-        <section class="menu-section" data-group="Coffee">
+<section class="menu-section" data-group="Hot & Cold Coffee">
           <h2>Cold Brew</h2>
           <div class="m-list">
       <article class="m-item">
@@ -3445,7 +3439,31 @@ body:not(.menu-text-mode) .menu-section .m-item{
         <strong>350</strong>
       </article></div>
         </section>
-        <section class="menu-section" data-group="Coffee">
+</div>
+<div class="menu-group" id="shakes-and-teas" data-group="Shakes & Teas">
+<section class="menu-section" data-group="Shakes & Teas">
+          <h2>Teas</h2>
+          <div class="m-list">
+      <article class="m-item">
+        <div>
+          <h3>Ginger Honey Lemon Tea</h3>
+          
+        </div>
+        <strong>129</strong>
+      </article></div>
+        </section>
+<section class="menu-section" data-group="Shakes & Teas">
+          <h2>Smoothies</h2>
+          <div class="m-list">
+      <article class="m-item tcc-special-card">
+        <div>
+          <h3>Avo Banana Smoothie <span class="tcc-special-badge" role="img" aria-label="TCC Special">✦ TCC SPECIAL</span></h3>
+        </div>
+        <strong>299</strong>
+      </article>
+          </div>
+        </section>
+<section class="menu-section" data-group="Shakes & Teas">
           <h2>Shakes</h2>
           <div class="m-list">
       <article class="m-item">
@@ -3460,7 +3478,8 @@ body:not(.menu-text-mode) .menu-section .m-item{
         </div>
         <strong>249</strong>
       </article></div>
-        </section></div><div class="menu-group" id="refreshers-and-tea" data-group="Refreshers">
+        </section>
+</div><div class="menu-group" id="refreshers-and-tea" data-group="Refreshers">
         <section class="menu-section" data-group="Refreshers">
           <h2>TCC Specials</h2>
           <div class="m-list">
@@ -3596,9 +3615,9 @@ body:not(.menu-text-mode) .menu-section .m-item{
 
         
         
-        </div><div class="menu-group" id="food" data-group="Food">
-        <div class="menu-note food-prep-notice" role="note"><strong>Freshly Prepared to Order</strong><br>All our food is freshly prepared after you order. Please allow 15–20 minutes. Thank you for your understanding!</div>
-        <section class="menu-section" data-group="Food">
+        </div><div class="menu-group" id="light-bites" data-group="Starters & Snacks">
+<div class="menu-note food-prep-notice" role="note"><strong>Freshly Prepared to Order</strong><br>All our food is freshly prepared after you order. Please allow 15–20 minutes. Thank you for your understanding!</div>
+<section class="menu-section" data-group="Food">
           <h2>THE MORNING CLUB</h2>
           
           <div class="m-list">
@@ -3631,7 +3650,7 @@ body:not(.menu-text-mode) .menu-section .m-item{
       </article>
           </div>
         </section>
-        <section class="menu-section" data-group="Food">
+<section class="menu-section" data-group="Food">
           <h2>Appetizers · Veg</h2>
           <div class="m-list">
       <article class="m-item">
@@ -3677,7 +3696,7 @@ body:not(.menu-text-mode) .menu-section .m-item{
       
       </div>
         </section>
-        <section class="menu-section" data-group="Food">
+<section class="menu-section" data-group="Food">
           <h2>Appetizers · Non-Veg</h2>
           <div class="m-list">
       <article class="m-item tcc-special-card">
@@ -3721,7 +3740,10 @@ body:not(.menu-text-mode) .menu-section .m-item{
       
       </div>
         </section>
-        <section class="menu-section" data-group="Food">
+</div>
+<div class="menu-group" id="mains" data-group="Meals & Main Course">
+<div class="menu-note food-prep-notice" role="note"><strong>Freshly Prepared to Order</strong><br>All our food is freshly prepared after you order. Please allow 15–20 minutes. Thank you for your understanding!</div>
+<section class="menu-section" data-group="Food">
           <h2>Rice Bowls</h2>
           <div class="pasta-addon-inline" data-addon-panel aria-label="Rice bowl add-ons">
             <span class="pasta-addon-label">ADD TO EMADAZI</span>
@@ -3737,7 +3759,7 @@ body:not(.menu-text-mode) .menu-section .m-item{
             <article class="m-item" data-temporarily-hidden="true" hidden><div><h3>Veggie's &amp; Rice</h3></div><strong>279</strong></article>
           </div>
         </section>
-        <section class="menu-section" data-group="Food">
+<section class="menu-section" data-group="Food">
           <h2>Pastas</h2>
           <div class="pasta-addon-inline" data-addon-panel aria-label="Pasta add-ons">
             <span class="pasta-addon-label">ADD TO ANY PASTA</span>
@@ -3802,7 +3824,7 @@ body:not(.menu-text-mode) .menu-section .m-item{
         <strong>269</strong>
       </article></div>
         </section>
-        <section class="menu-section" data-group="Food">
+<section class="menu-section" data-group="Food">
           <h2>Pizzas · Veg</h2>
           <div class="pasta-addon-inline pizza-addon-inline" aria-label="Pizza add-ons">
             <span class="pasta-addon-label">ADD TO ANY PIZZA</span>
@@ -3848,7 +3870,7 @@ body:not(.menu-text-mode) .menu-section .m-item{
         <strong>329</strong>
       </article></div>
         </section>
-        <section class="menu-section" data-group="Food">
+<section class="menu-section" data-group="Food">
           <h2>Pizzas · Non-Veg</h2>
           <div class="pasta-addon-inline pizza-addon-inline" aria-label="Pizza add-ons">
             <span class="pasta-addon-label">ADD TO ANY PIZZA</span>
@@ -3885,7 +3907,7 @@ body:not(.menu-text-mode) .menu-section .m-item{
         <strong>429</strong>
       </article></div>
         </section>
-        <section class="menu-section" data-group="Food">
+<section class="menu-section" data-group="Food">
           <h2>Burgers · Veg</h2>
           <div class="m-list">
       <article class="m-item">
@@ -3907,7 +3929,7 @@ body:not(.menu-text-mode) .menu-section .m-item{
         <strong>248</strong>
       </article></div>
         </section>
-        <section class="menu-section" data-group="Food">
+<section class="menu-section" data-group="Food">
           <h2>Burgers · Non-Veg</h2>
           <div class="m-list">
       <article class="m-item">
@@ -3929,7 +3951,7 @@ body:not(.menu-text-mode) .menu-section .m-item{
         <strong>248</strong>
       </article></div>
         </section>
-        <section class="menu-section" data-group="Food">
+<section class="menu-section" data-group="Food">
           <h2>Sandwiches · Veg</h2>
           <div class="m-list">
       <article class="m-item">
@@ -3955,7 +3977,7 @@ body:not(.menu-text-mode) .menu-section .m-item{
         <strong>179</strong>
       </article></div>
         </section>
-        <section class="menu-section" data-group="Food">
+<section class="menu-section" data-group="Food">
           <h2>Sandwiches · Non-Veg</h2>
           <div class="m-list">
       
@@ -3985,9 +4007,8 @@ body:not(.menu-text-mode) .menu-section .m-item{
         <strong>289</strong>
       </article></div>
         </section>
-
-      </div>
-      <div class="menu-group" id="desserts" data-group="Desserts">
+</div>
+<div class="menu-group" id="desserts" data-group="Desserts">
         <section class="menu-section" data-group="Desserts">
           <h2>South Indian Favourites</h2>
           <div class="m-list">
@@ -4743,7 +4764,7 @@ function buildSubTabs(id){
   const all=document.createElement("button");
   all.className="food-tab active";
   all.dataset.foodTarget="all";
-  all.textContent=id==="food"?"All Food":"All";
+  all.textContent=id==="light-bites"?"All Starters":id==="mains"?"All Meals":"All";
   foodTabsWrap.appendChild(all);
   if(id==="food"){
     const labels=[
@@ -4998,7 +5019,7 @@ function tccProfileForDrink(name){
  return profile;
 }
 function tccEligibleDrinks(){
- return ["coffee","refreshers-and-tea","signatures"].flatMap(groupId=>{
+ return ["coffee","shakes-and-teas","refreshers-and-tea","signatures"].flatMap(groupId=>{
   const group=document.getElementById(groupId);if(!group)return [];
   return [...group.querySelectorAll(".m-item")].filter(item=>
    !item.querySelector(".availability-status")&&!/sold\s*out|temporarily unavailable/i.test(item.textContent)
@@ -5284,7 +5305,7 @@ function tccViewPickedDrink(){
  if(!chosen?.name)return;
  // Resolve the live menu row by its exact displayed name. This avoids relying
  // on a stale DOM node if the menu has been re-rendered since the quiz began.
- const groupsToSearch=["coffee","refreshers-and-tea","signatures"];
+ const groupsToSearch=["coffee","shakes-and-teas","refreshers-and-tea","signatures"];
  let item=chosen.item?.isConnected?chosen.item:null;
  if(!item){
   for(const id of groupsToSearch){
@@ -5314,7 +5335,7 @@ function tccViewPickedDrink(){
 document.getElementById("tccViewPickedDrink")?.addEventListener("click",tccViewPickedDrink);
 function syncTccDrinkPicker(){
  const active=document.querySelector(".menu-group.active");
- const drinkCategory=!!active&&["coffee","refreshers-and-tea","signatures"].includes(active.id);
+ const drinkCategory=!!active&&["coffee","shakes-and-teas","refreshers-and-tea","signatures"].includes(active.id);
  const show=drinkCategory&&!search?.value.trim();
  tccDrinkPicker?.classList.toggle("is-visible",show);
 }
@@ -5332,12 +5353,14 @@ function showGroup(id,scrollToCategory=true){
   groups.forEach(g=>g.classList.toggle("active",g.id===id));
   const intro=document.getElementById("menuCategoryIntro");
   const copy={
-    coffee:["01 · COFFEE & TEA","Slow down. Sip well.","Classic brews, cold favourites and everyday comforts."],
-    "refreshers-and-tea":["02 · REFRESHERS","Bright. Cold. Refreshing.","Iced teas, coolers and South Indian favourites."],
-    signatures:["03 · SIGNATURES","Made the TCC way.","Matcha, pour-over and house favourites."],
-    food:["04 · FOOD","Good food, no fuss.","Starters and pasta, while we refine the TCC food menu."],
-    desserts:["05 · ICE CREAMS & DESSERTS","A little scoop of joy.","Classic scoops, cakes, dessert tins and sweet treats."],
-    "tcc-combos":["06 · TCC COMBOS","Good things go together.","Discover TCC pairings and combo offers."]
+    coffee:["01 · HOT & COLD COFFEE","Slow down. Sip well.","Classic brews, cold favourites and everyday comforts."],
+    "shakes-and-teas":["02 · SHAKES & TEAS","A little something sweet.","Shakes, smoothies and a soothing cup of tea."],
+    "refreshers-and-tea":["03 · REFRESHERS","Bright. Cold. Refreshing.","Iced teas, coolers and South Indian favourites."],
+    signatures:["04 · SIGNATURES","Made the TCC way.","Matcha, pour-over and house favourites."],
+    "light-bites":["05 · STARTERS & SNACKS","Start your meal with something delicious.","Explore our breakfast favourites, veg starters and non-veg starters."],
+    mains:["06 · MEALS & MAIN COURSE","Hearty favourites, from bowls to burgers.","Choose from rice bowls, pastas, pizzas, burgers and sandwiches."],
+    desserts:["07 · ICE CREAMS & DESSERTS","A little scoop of joy.","Classic scoops, cakes, dessert tins and sweet treats."],
+    "tcc-combos":["08 · TCC COMBOS","Good things go together.","Discover TCC pairings and combo offers."]
   }[id];
   if(intro&&copy){intro.querySelector(".category-kicker").textContent=copy[0];intro.querySelector("h2").textContent=copy[1];intro.querySelector("span").textContent=copy[2];}
   syncTccDrinkPicker();
@@ -5392,14 +5415,14 @@ function closeFoodSpotlight(fromPopState=false){
   foodSpotlight.classList.remove("is-open");
   foodSpotlight.setAttribute("aria-hidden","true");
   document.body.style.overflow="";
-  if(foodSpotlightPending){foodSpotlightPending=false;showGroup("food");}
+  if(foodSpotlightPending){foodSpotlightPending=false;showGroup("light-bites");}
 }
 document.getElementById("foodSpotlightExplore")?.addEventListener("click",closeFoodSpotlight);
 document.getElementById("foodSpotlightClose")?.addEventListener("click",closeFoodSpotlight);
 foodSpotlight?.addEventListener("click",e=>{if(e.target===foodSpotlight) closeFoodSpotlight();});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&foodSpotlight?.classList.contains("is-open")) closeFoodSpotlight();});
 tabs.forEach(t=>t.addEventListener("click",()=>{
-  if(t.dataset.target==="food"&&openFoodSpotlight()) return;
+  if(t.dataset.target==="light-bites"&&openFoodSpotlight()) return;
   showGroup(t.dataset.target);
 }));
 document.querySelectorAll("[data-fav-target]").forEach(a=>a.remove());
@@ -5580,7 +5603,7 @@ document.addEventListener("DOMContentLoaded", function addTccSpiceLevels(){
     if(!group||group.querySelector(".tcc-category-end-nav"))return;
     const next=labels[(index+1)%labels.length];
     const isLast=index===labels.length-1;
-    const nextLabel=isLast?"Coffee & Tea":next.label;
+    const nextLabel=isLast?"Hot & Cold Coffee":next.label;
     const nav=document.createElement("div");
     nav.className="tcc-category-end-nav";
     nav.innerHTML='<div class="tcc-category-end-copy"><small>YOU’VE REACHED THE END</small><strong>Enjoyed '+current.label+'?</strong><span>'+ (isLast?"Take another look from the beginning.":"Continue exploring the TCC menu at your own pace.") +'</span></div><button class="tcc-category-end-button" type="button">'+(isLast?"Back to":"Explore next:")+' '+nextLabel+' <span aria-hidden="true">→</span></button>';
