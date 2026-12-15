@@ -760,12 +760,12 @@ body:not(.menu-text-mode) .menu-group .m-item .tcc-bestseller-badge .tcc-bestsel
   .menu-page .menu-group .m-list{gap:6px!important;row-gap:6px!important;}
 }
 
-/* TEST1: Match mobile category tile borders to the warm-gold product card border. */
+/* TEST1: Make the warm-gold category tile outline clearly visible. */
 @media(max-width:849px){
   .menu-page .menu-tabs .menu-tab{
-    border:1px solid rgba(183,154,90,.3)!important;
+    border:1.5px solid #b79a5a!important;
   }
   .menu-page .menu-tabs .menu-tab.active{
-    border-color:rgba(183,154,90,.55)!important;
+    border:1.5px solid #b79a5a!important;
   }
 }
