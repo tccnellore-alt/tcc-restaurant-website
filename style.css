@@ -744,7 +744,14 @@ body:not(.menu-text-mode) .menu-group .m-item .tcc-bestseller-badge .tcc-bestsel
   }
   .menu-page .food-tabs{margin:2px 0 0!important;padding:0!important;min-height:0!important;}
   .menu-page .food-tabs:empty{display:none!important;}
-  .menu-page .menu-search{margin-top:3px!important;}
+  .menu-page .menu-search{
+    margin-top:2px!important;
+    min-height:54px!important;
+    height:54px!important;
+    padding:10px 16px!important;
+    font-size:14px!important;
+    border-radius:12px!important;
+  }
   .menu-page .menu-search-status{margin:0!important;padding:0!important;min-height:0!important;}
   .menu-page .menu-content{padding-top:1px!important;}
   .menu-page .menu-category-intro{padding-top:1px!important;padding-bottom:3px!important;margin:0 0 1px!important;}
