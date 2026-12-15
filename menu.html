@@ -3172,8 +3172,8 @@ body:not(.menu-text-mode) .menu-section .m-item{
       <button class="menu-tab" data-target="shakes-and-teas" aria-label="Shakes and Teas menu">🥤 Shakes &amp; Teas</button>
       <button class="menu-tab" data-target="refreshers-and-tea" aria-label="Refreshers menu">🧊 Refreshers</button>
       <button class="menu-tab" data-target="signatures" aria-label="Signature drinks menu">✨ Signatures</button>
-      <button class="menu-tab" data-target="light-bites" aria-label="Light Bites and Starters menu">🍟 Light Bites</button>
-      <button class="menu-tab" data-target="mains" aria-label="Mains and Handhelds menu">🍕 Mains</button>
+      <button class="menu-tab" data-target="light-bites" aria-label="Starters and Snacks food menu">🍟 Starters &amp; Snacks</button>
+      <button class="menu-tab" data-target="mains" aria-label="Meals and Main Course food menu">🍕 Meals &amp; Main Course</button>
       <button class="menu-tab" data-target="desserts" aria-label="Ice Creams and Desserts menu">🍨 Ice Creams &amp; Desserts</button>
       <button class="menu-tab" data-target="tcc-combos" aria-label="TCC Combos menu">🎁 TCC Combos</button>
     </div>
@@ -3615,7 +3615,7 @@ body:not(.menu-text-mode) .menu-section .m-item{
 
         
         
-        </div><div class="menu-group" id="light-bites" data-group="Light Bites & Starters">
+        </div><div class="menu-group" id="light-bites" data-group="Starters & Snacks">
 <div class="menu-note food-prep-notice" role="note"><strong>Freshly Prepared to Order</strong><br>All our food is freshly prepared after you order. Please allow 15–20 minutes. Thank you for your understanding!</div>
 <section class="menu-section" data-group="Food">
           <h2>THE MORNING CLUB</h2>
@@ -3741,7 +3741,7 @@ body:not(.menu-text-mode) .menu-section .m-item{
       </div>
         </section>
 </div>
-<div class="menu-group" id="mains" data-group="Mains & Handhelds">
+<div class="menu-group" id="mains" data-group="Meals & Main Course">
 <div class="menu-note food-prep-notice" role="note"><strong>Freshly Prepared to Order</strong><br>All our food is freshly prepared after you order. Please allow 15–20 minutes. Thank you for your understanding!</div>
 <section class="menu-section" data-group="Food">
           <h2>Rice Bowls</h2>
@@ -4764,7 +4764,7 @@ function buildSubTabs(id){
   const all=document.createElement("button");
   all.className="food-tab active";
   all.dataset.foodTarget="all";
-  all.textContent=id==="light-bites"?"All Bites":id==="mains"?"All Mains":"All";
+  all.textContent=id==="light-bites"?"All Starters":id==="mains"?"All Meals":"All";
   foodTabsWrap.appendChild(all);
   if(id==="food"){
     const labels=[
@@ -5357,8 +5357,8 @@ function showGroup(id,scrollToCategory=true){
     "shakes-and-teas":["02 · SHAKES & TEAS","A little something sweet.","Shakes, smoothies and a soothing cup of tea."],
     "refreshers-and-tea":["03 · REFRESHERS","Bright. Cold. Refreshing.","Iced teas, coolers and South Indian favourites."],
     signatures:["04 · SIGNATURES","Made the TCC way.","Matcha, pour-over and house favourites."],
-    "light-bites":["05 · LIGHT BITES & STARTERS","A little bite, a lot of flavour.","Freshly prepared starters and lighter favourites."],
-    mains:["06 · MAINS & HANDHELDS","Made for a satisfying meal.","Rice bowls, pastas, pizzas, burgers and sandwiches."],
+    "light-bites":["05 · STARTERS & SNACKS","Start your meal with something delicious.","Explore our breakfast favourites, veg starters and non-veg starters."],
+    mains:["06 · MEALS & MAIN COURSE","Hearty favourites, from bowls to burgers.","Choose from rice bowls, pastas, pizzas, burgers and sandwiches."],
     desserts:["07 · ICE CREAMS & DESSERTS","A little scoop of joy.","Classic scoops, cakes, dessert tins and sweet treats."],
     "tcc-combos":["08 · TCC COMBOS","Good things go together.","Discover TCC pairings and combo offers."]
   }[id];
