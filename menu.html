@@ -2446,6 +2446,15 @@ body.tcc-ordering-enabled .tcc-order-guide-wrap{display:block!important}
     letter-spacing:.015em!important;
   }
 }
+
+.menu-group#shakes-and-teas .menu-section h2{
+  color:#8d7337!important;font-size:12px!important;letter-spacing:.12em!important;
+  text-transform:uppercase!important;border:0!important;padding:0 0 12px!important;margin:0!important;
+}
+.menu-group#shakes-and-teas .menu-section h2:after{
+  content:""!important;display:block!important;width:34px!important;height:2px!important;
+  background:#b79a5a!important;margin-top:7px!important;
+}
 </style>
 <style id="tcc-category-end-nav-styles">
 /* TCC category-end navigation */
@@ -5584,7 +5593,7 @@ document.addEventListener("DOMContentLoaded", function addTccSpiceLevels(){
     if(!group||group.querySelector(".tcc-category-end-nav"))return;
     const next=labels[(index+1)%labels.length];
     const isLast=index===labels.length-1;
-    const nextLabel=isLast?"Coffee & Tea":next.label;
+    const nextLabel=isLast?"Hot & Cold Coffee":next.label;
     const nav=document.createElement("div");
     nav.className="tcc-category-end-nav";
     nav.innerHTML='<div class="tcc-category-end-copy"><small>YOU’VE REACHED THE END</small><strong>Enjoyed '+current.label+'?</strong><span>'+ (isLast?"Take another look from the beginning.":"Continue exploring the TCC menu at your own pace.") +'</span></div><button class="tcc-category-end-button" type="button">'+(isLast?"Back to":"Explore next:")+' '+nextLabel+' <span aria-hidden="true">→</span></button>';
