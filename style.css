@@ -726,9 +726,9 @@ body:not(.menu-text-mode) .menu-group .m-item .tcc-bestseller-badge .tcc-bestsel
 @media(max-width:849px){
   .menu-page .menu-tools{padding-top:3px!important;padding-bottom:1px!important;}
   .menu-page .menu-tabs{
-    gap:4px!important;
-    column-gap:4px!important;
-    row-gap:4px!important;
+    gap:6px!important;
+    column-gap:6px!important;
+    row-gap:6px!important;
     margin:0 0 1px!important;
     padding:0!important;
   }
