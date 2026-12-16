@@ -814,3 +814,48 @@ body:not(.menu-text-mode) .menu-group .m-item .tcc-bestseller-badge .tcc-bestsel
     letter-spacing:.105em!important;
   }
 }
+
+/* TCC redesign v2 — cleaner, compact and high-contrast section subtitle */
+.menu-section > h2{
+  display:flex!important;
+  align-items:center!important;
+  gap:12px!important;
+  width:100%!important;
+  min-height:48px!important;
+  box-sizing:border-box!important;
+  margin:22px 0 14px!important;
+  padding:11px 16px!important;
+  border:1px solid #d9c99f!important;
+  border-left:4px solid #b79a5a!important;
+  border-radius:9px!important;
+  background:linear-gradient(100deg,#f3ecd9 0%,#fffdf7 100%)!important;
+  color:#183f2e!important;
+  -webkit-text-fill-color:#183f2e!important;
+  opacity:1!important;
+  font:800 12px/1.25 Manrope,Arial,sans-serif!important;
+  letter-spacing:.095em!important;
+  text-transform:uppercase!important;
+  text-shadow:none!important;
+  box-shadow:0 3px 9px rgba(48,57,39,.07)!important;
+}
+.menu-section > h2::after{
+  content:""!important;
+  display:block!important;
+  flex:1 1 auto!important;
+  min-width:22px!important;
+  height:2px!important;
+  margin-left:3px!important;
+  border-radius:2px!important;
+  background:linear-gradient(90deg,#b79a5a,rgba(183,154,90,.22))!important;
+}
+@media(max-width:849px){
+  .menu-section > h2{
+    min-height:46px!important;
+    margin:18px 0 12px!important;
+    padding:10px 13px!important;
+    gap:9px!important;
+    border-radius:9px!important;
+    font-size:11px!important;
+    letter-spacing:.085em!important;
+  }
+}
