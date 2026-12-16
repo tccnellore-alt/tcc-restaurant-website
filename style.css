@@ -769,3 +769,140 @@ body:not(.menu-text-mode) .menu-group .m-item .tcc-bestseller-badge .tcc-bestsel
     border:1.5px solid #b79a5a!important;
   }
 }
+
+/* TCC — unified premium section subtitle bars (all menu categories) */
+.menu-page .menu-section > h2{
+  display:flex!important;
+  align-items:center!important;
+  gap:14px!important;
+  width:100%!important;
+  min-height:58px!important;
+  box-sizing:border-box!important;
+  margin:22px 0 16px!important;
+  padding:13px 18px!important;
+  border:1px solid rgba(199,164,91,.9)!important;
+  border-left:5px solid #c7a45b!important;
+  border-radius:12px!important;
+  background:linear-gradient(105deg,#173c2b 0%,#24543b 52%,#173c2b 100%)!important;
+  color:#fff4d8!important;
+  -webkit-text-fill-color:#fff4d8!important;
+  opacity:1!important;
+  font:800 13px/1.25 Manrope,Arial,sans-serif!important;
+  letter-spacing:.12em!important;
+  text-transform:uppercase!important;
+  text-shadow:0 1px 2px rgba(0,0,0,.24)!important;
+  box-shadow:0 5px 14px rgba(23,60,43,.14),inset 0 1px 0 rgba(255,255,255,.1)!important;
+}
+.menu-page .menu-section > h2::after{
+  content:""!important;
+  display:block!important;
+  flex:1 1 auto!important;
+  min-width:24px!important;
+  height:2px!important;
+  margin-left:4px!important;
+  border-radius:2px!important;
+  background:linear-gradient(90deg,#e4c77f,rgba(228,199,127,.3))!important;
+}
+@media(max-width:849px){
+  .menu-page .menu-section > h2{
+    min-height:54px!important;
+    margin:20px 0 14px!important;
+    padding:12px 14px!important;
+    gap:10px!important;
+    border-radius:11px!important;
+    font-size:12px!important;
+    letter-spacing:.105em!important;
+  }
+}
+
+/* TCC redesign v2 — cleaner, compact and high-contrast section subtitle */
+.menu-section > h2{
+  display:flex!important;
+  align-items:center!important;
+  gap:12px!important;
+  width:100%!important;
+  min-height:48px!important;
+  box-sizing:border-box!important;
+  margin:22px 0 14px!important;
+  padding:11px 16px!important;
+  border:1px solid #d9c99f!important;
+  border-left:4px solid #b79a5a!important;
+  border-radius:9px!important;
+  background:linear-gradient(100deg,#f3ecd9 0%,#fffdf7 100%)!important;
+  color:#183f2e!important;
+  -webkit-text-fill-color:#183f2e!important;
+  opacity:1!important;
+  font:800 12px/1.25 Manrope,Arial,sans-serif!important;
+  letter-spacing:.095em!important;
+  text-transform:uppercase!important;
+  text-shadow:none!important;
+  box-shadow:0 3px 9px rgba(48,57,39,.07)!important;
+}
+.menu-section > h2::after{
+  content:""!important;
+  display:block!important;
+  flex:1 1 auto!important;
+  min-width:22px!important;
+  height:2px!important;
+  margin-left:3px!important;
+  border-radius:2px!important;
+  background:linear-gradient(90deg,#b79a5a,rgba(183,154,90,.22))!important;
+}
+@media(max-width:849px){
+  .menu-section > h2{
+    min-height:46px!important;
+    margin:18px 0 12px!important;
+    padding:10px 13px!important;
+    gap:9px!important;
+    border-radius:9px!important;
+    font-size:11px!important;
+    letter-spacing:.085em!important;
+  }
+}
+
+/* FINAL OVERRIDE — single premium forest-green section bar, readable everywhere */
+body .menu-page .menu-section > h2{
+  display:flex!important;
+  align-items:center!important;
+  gap:14px!important;
+  width:100%!important;
+  min-height:52px!important;
+  box-sizing:border-box!important;
+  margin:22px 0 15px!important;
+  padding:12px 17px!important;
+  border:1px solid #c7a45b!important;
+  border-left:5px solid #c7a45b!important;
+  border-radius:10px!important;
+  background:linear-gradient(100deg,#123d2b 0%,#1d5038 58%,#123d2b 100%)!important;
+  color:#fff6df!important;
+  -webkit-text-fill-color:#fff6df!important;
+  opacity:1!important;
+  font-family:Manrope,Arial,sans-serif!important;
+  font-size:12px!important;
+  font-weight:800!important;
+  line-height:1.25!important;
+  letter-spacing:.09em!important;
+  text-transform:uppercase!important;
+  text-shadow:0 1px 2px rgba(0,0,0,.28)!important;
+  box-shadow:0 4px 11px rgba(18,61,43,.13)!important;
+}
+body .menu-page .menu-section > h2::after{
+  content:""!important;
+  display:block!important;
+  flex:1 1 auto!important;
+  min-width:24px!important;
+  height:2px!important;
+  margin-left:3px!important;
+  border-radius:2px!important;
+  background:#d9bd79!important;
+}
+@media(max-width:849px){
+  body .menu-page .menu-section > h2{
+    min-height:48px!important;
+    margin:18px 0 12px!important;
+    padding:11px 14px!important;
+    gap:10px!important;
+    font-size:11px!important;
+    letter-spacing:.08em!important;
+  }
+}
