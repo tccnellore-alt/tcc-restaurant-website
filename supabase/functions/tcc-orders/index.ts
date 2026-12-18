@@ -57,9 +57,10 @@ if(req.method==="GET"&&action==="menu-availability"){const rows=await cachedConf
 if(!(await session(req)))return json({error:"Please log in again."},401);
 if(req.method==="GET"&&action==="orderdesk-live-poll"){
  const rawSince=String(url.searchParams.get("since")||""),parsedSince=Date.parse(rawSince),since=new Date(Number.isFinite(parsedSince)?parsedSince:Date.now()-30000).toISOString();
+ const includeAssistance=url.searchParams.get("include_assistance")!=="false";
  const [orders,requests]=await Promise.all([
   db("tcc_orders?status=eq.new&archived_at=is.null&created_at=gt."+encodeURIComponent(since)+"&select=id,order_number,customer_name,customer_phone,order_type,table_number,items,subtotal,takeaway_fee,total,customer_note,status,created_at,updated_at,source,parent_order_id&order=created_at.asc&limit=100"),
-  db("tcc_table_assistance_requests?status=eq.pending&select=id,table_number,request_type,status,created_at,attended_at,attended_by&order=created_at.desc&limit=100")
+  includeAssistance?db("tcc_table_assistance_requests?status=eq.pending&select=id,table_number,request_type,status,created_at,attended_at,attended_by&order=created_at.desc&limit=100"):Promise.resolve([])
  ]);
  return json({orders:orders||[],requests:requests||[]});
 }
