@@ -55,7 +55,7 @@
   async function apply() {
     const cards = [...document.querySelectorAll(".menu-page .m-item")];
     cards.forEach(card => {
-      const category = clean(card.closest(".menu-group")?.getAttribute("data-group") || "Menu");
+      const category = clean(card.closest(".menu-group[data-group],.menu-section[data-group]")?.getAttribute("data-group") || "Menu");
       card.dataset.productKey = (category + "|" + legacyName(nameOf(card))).toLowerCase();
     });
 
