@@ -37,15 +37,20 @@ document.addEventListener("click",async event=>{
  catch(error){button.disabled=false;button.textContent="Bill Handed Over";alert(error.message||"Unable to update this request.");}
 });
 let livePollBusy=false;
+let lastAssistancePollAt=0;
 async function pollLiveUpdates(){
  if(!token||!ordersInitialized||livePollBusy||viewingTrash)return;
  livePollBusy=true;
  const pollStartedAt=Date.now();
+ const includeAssistance=pollStartedAt-lastAssistancePollAt>=30000;
+ if(includeAssistance)lastAssistancePollAt=pollStartedAt;
  try{
   const since=orderNotificationCursor||new Date(pollStartedAt-30000).toISOString();
-  const data=await request("orderdesk-live-poll",{query:{since}});
-  await Promise.all([pollNewOrders(data),refreshBillRequests(data)]);
+  const data=await request("orderdesk-live-poll",{query:{since,include_assistance:includeAssistance}});
+  await pollNewOrders(data);
+  if(includeAssistance)await refreshBillRequests(data);
  }catch(error){
+  if(includeAssistance)lastAssistancePollAt=0;
   if(/log in/i.test(error.message)){token="";localStorage.removeItem(TOKEN_KEY);showLogin();}
   else console.warn("Unable to refresh live Order Desk data",error);
  }finally{livePollBusy=false;}
