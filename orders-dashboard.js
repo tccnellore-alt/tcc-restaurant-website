@@ -37,20 +37,25 @@ document.addEventListener("click",async event=>{
  catch(error){button.disabled=false;button.textContent="Bill Handed Over";alert(error.message||"Unable to update this request.");}
 });
 let livePollBusy=false;
+let lastAssistancePollAt=0;
 async function pollLiveUpdates(){
  if(!token||!ordersInitialized||livePollBusy||viewingTrash)return;
  livePollBusy=true;
  const pollStartedAt=Date.now();
+ const includeAssistance=pollStartedAt-lastAssistancePollAt>=15000;
+ if(includeAssistance)lastAssistancePollAt=pollStartedAt;
  try{
   const since=orderNotificationCursor||new Date(pollStartedAt-30000).toISOString();
-  const data=await request("orderdesk-live-poll",{query:{since}});
-  await Promise.all([pollNewOrders(data),refreshBillRequests(data)]);
+  const data=await request("orderdesk-live-poll",{query:{since,include_assistance:includeAssistance}});
+  await pollNewOrders(data);
+  if(includeAssistance)await refreshBillRequests(data);
  }catch(error){
+  if(includeAssistance)lastAssistancePollAt=0;
   if(/log in/i.test(error.message)){token="";localStorage.removeItem(TOKEN_KEY);showLogin();}
   else console.warn("Unable to refresh live Order Desk data",error);
  }finally{livePollBusy=false;}
 }
-function showDashboard(){ $("#loginView").hidden=true;$("#dashboardView").hidden=false;loadOrders();clearInterval(refreshTimer);let lastOrderUpdates=Date.now();const startLivePolling=()=>pollLiveUpdates();startLivePolling();refreshTimer=setInterval(()=>{const now=Date.now();pollLiveUpdates();if(now-lastOrderUpdates>=120000){lastOrderUpdates=now;pollOrderUpdates();}},12000);}
+function showDashboard(){ $("#loginView").hidden=true;$("#dashboardView").hidden=false;loadOrders();clearInterval(refreshTimer);let lastOrderUpdates=Date.now();const startLivePolling=()=>pollLiveUpdates();startLivePolling();refreshTimer=setInterval(()=>{const now=Date.now();pollLiveUpdates();if(now-lastOrderUpdates>=120000){lastOrderUpdates=now;pollOrderUpdates();}},15000);}
 function showLogin(){clearInterval(refreshTimer);$("#dashboardView").hidden=true;$("#loginView").hidden=false;$("#password").value="";}
 $("#loginForm").addEventListener("submit",async e=>{e.preventDefault();if(alertSoundEnabled){unlockAlertAudio();requestDesktopNotificationPermission();}const errorBox=$("#loginError");errorBox.textContent="";errorBox.classList.remove("error-success");const username=$("#username").value.trim(),password=$("#password").value;if(!username||!password){errorBox.textContent="Enter both your username and password.";return;}const button=e.currentTarget.querySelector("button");button.disabled=true;button.textContent="Signing in…";try{const data=await request("login",{method:"POST",body:{username,password},auth:false});if(!data.token)throw new Error("The server responded but did not create a login session. Please try again.");token=data.token;localStorage.setItem(TOKEN_KEY,token);showDashboard();}catch(error){errorBox.textContent=error.message||"Sign-in failed for an unknown reason. Please try again.";console.error("TCC Order Desk sign-in failed:",error);}finally{button.disabled=false;button.textContent="Sign in";}});
 $("#logoutButton").addEventListener("click",async()=>{try{await request("logout",{method:"POST"});}catch{}token="";localStorage.removeItem(TOKEN_KEY);showLogin();});
