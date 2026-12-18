@@ -27,11 +27,11 @@
 <section class="simple-kpis" aria-label="Sales summary">
 <article><span>Sales in period</span><strong id="rSales">₹0</strong><small>Valid online orders</small></article>
 <article><span>Orders in period</span><strong id="rOrders">0</strong><small>Excludes cancelled/rejected</small></article>
-<article><span>Total customers</span><strong id="rCustomers">0</strong><small>Recorded customer directory</small></article>
+<article><span>Customers in period</span><strong id="rCustomers">0</strong><small>Unique customers with orders in selected period</small></article>
 </section>
 <section class="simple-panel">
-<div class="simple-panel-head"><div><h2>Customer data</h2><p id="customerSummary">All recorded customers</p></div><div class="simple-actions"><input class="customer-search" id="customerSearch" type="search" placeholder="Search name or mobile" aria-label="Search customer name or mobile"><button id="exportCustomers" type="button">Export customers</button></div></div>
-<div class="simple-table-wrap"><table class="simple-table"><thead><tr><th>Customer</th><th>Mobile</th><th class="numeric">Orders</th><th class="numeric">Total spend</th><th>First order</th><th>Last order</th></tr></thead><tbody id="customerRows"><tr><td class="empty-row" colspan="6">Loading customer data…</td></tr></tbody></table></div>
+<div class="simple-panel-head"><div><h2>Customer data</h2><p id="customerSummary">All recorded customers</p></div><div class="simple-actions"><input class="customer-search" id="customerSearch" type="search" placeholder="Search name or mobile" aria-label="Search customer name or mobile" disabled><button id="loadCustomerData" type="button">Load customer data</button><button id="exportCustomers" type="button" disabled>Export customers</button></div></div>
+<div class="simple-table-wrap"><table class="simple-table"><thead><tr><th>Customer</th><th>Mobile</th><th class="numeric">Orders</th><th class="numeric">Total spend</th><th>First order</th><th>Last order</th></tr></thead><tbody id="customerRows"><tr><td class="empty-row" colspan="6">Customer data is loaded only when you open it using “Load customer data”.</td></tr></tbody></table></div>
 <p class="report-footnote">Customer records are preserved. Use the Customer Directory for full customer details and individual order history.</p>
 </section>
 <section class="simple-panel">

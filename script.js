@@ -31,6 +31,8 @@ const body=document.body,toggle=document.querySelector('[data-toggle]'),close=do
     }else if(group?.id==='coffee'&&typeof tccCoffeeAddonsByDrink!=='undefined'&&tccCoffeeAddonsByDrink[data.name]){
       const price=typeof tccCoffeeAddonPrice!=='undefined'?Number(String(tccCoffeeAddonPrice).replace(/[^\d.]/g,''))||50:50;
       source=tccCoffeeAddonsByDrink[data.name].map(name=>({name,price}));
+    }else if(data.name==='Fried Chicken Strips'){
+      source=[{name:'Peri Peri Seasoning',price:10}];
     }else if(section.includes('rice bowls')&&data.name==='Emadazi'){
       source=[
         {name:'Grilled Chicken',price:40},

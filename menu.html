@@ -3480,6 +3480,24 @@ body:not(.menu-text-mode) .menu-section .m-item{
 </div>
 <div class="menu-group" id="shakes-and-teas" data-group="Shakes & Teas">
 <section class="menu-section" data-group="Shakes & Teas">
+          <h2>South Indian Favourites</h2>
+          <div class="m-list">
+<article class="m-item">
+        <div>
+          <h3>Maska Bun<span class="tcc-bestseller-badge" role="img" aria-label="Best Seller"><span class="tcc-bestseller-crown" aria-hidden="true">♛</span><span class="tcc-bestseller-label">Best Seller</span></span></h3>
+          <p class="food-serving-note">Bun maska only · Chai not included.</p>
+        </div>
+        <strong>105</strong>
+      </article>
+      <article class="m-item">
+        <div>
+          <h3>Bun Maska with TCC Chai</h3>
+        </div>
+        <strong>143</strong>
+      </article>
+          </div>
+        </section>
+<section class="menu-section" data-group="Shakes & Teas">
           <h2>Teas</h2>
           <div class="m-list">
       <article class="m-item">
@@ -3675,8 +3693,8 @@ body:not(.menu-text-mode) .menu-section .m-item{
           <div class="m-list">
       <article class="m-item">
         <div>
-          <h3><span class="food-badge veg" role="img" aria-label="Vegetarian"></span>Roasted Broccoli AOP<span class="tcc-new-arrival-badge" role="img" aria-label="New Launch"><span aria-hidden="true">✦</span><span>FRESH BLENDS</span></span></h3>
-          <p>Roasted broccoli tossed in Aglio, Olio e Peperoncino – a classic Italian blend of garlic, olive oil and chilli.</p>
+          <h3><span class="food-badge veg" role="img" aria-label="Vegetarian"></span>Broccoli AOP<span class="tcc-new-arrival-badge" role="img" aria-label="New Launch"><span aria-hidden="true">✦</span><span>FRESH BLENDS</span></span></h3>
+          <p>Broccoli pan-tossed in Aglio, Olio e Peperoncino – a classic Italian blend of garlic, olive oil and chilli.</p>
         </div>
         <strong>179</strong>
       </article>
@@ -4029,24 +4047,7 @@ body:not(.menu-text-mode) .menu-section .m-item{
         </section>
 </div>
 <div class="menu-group" id="desserts" data-group="Desserts">
-        <section class="menu-section" data-group="Desserts">
-          <h2>South Indian Favourites</h2>
-          <div class="m-list">
-<article class="m-item">
-        <div>
-          <h3>Maska Bun<span class="tcc-bestseller-badge" role="img" aria-label="Best Seller"><span class="tcc-bestseller-crown" aria-hidden="true">♛</span><span class="tcc-bestseller-label">Best Seller</span></span></h3>
-          <p class="food-serving-note">Bun maska only · Chai not included.</p>
-        </div>
-        <strong>105</strong>
-      </article>
-      <article class="m-item">
-        <div>
-          <h3>Bun Maska with TCC Chai</h3>
-        </div>
-        <strong>143</strong>
-      </article>
-          </div>
-        </section>
+        
         <section class="menu-section" data-group="Desserts">
           <h2>Desserts</h2>
           <div class="m-list">
@@ -4288,7 +4289,7 @@ body:not(.menu-text-mode) .menu-section .m-item{
   </div>
 </footer>
 <nav class="mobile-bar" aria-label="Quick actions"><a href="tel:+919059059553" aria-label="Call TCC">☎ Call</a><a class="accent" href="menu.html">☕ Menu</a><button type="button" class="tcc-mobile-history" aria-label="Order History">▤ Order History</button><a href="https://maps.app.goo.gl/LTdYTXNZPJU4qetv6?g_st=ac" target="_blank" rel="noopener" aria-label="Open TCC Map">⌖ Map</a><a href="https://search.google.com/local/writereview?placeid=ChIJRY3c3XnzTDoRMsXmWvt_FMg" target="_blank" rel="noopener" aria-label="Rate TCC on Google">★ Rate</a></nav>
-<script src="menu-availability.js?v=coleslaw-name-compat-1"></script>
+<script src="menu-availability.js?v=availability-recovery-2"></script>
 <script src="script.js?v=menu-availability-visibility-1"></script>
 <script src="table-assistance-menu.js?v=request-bill-image-2"></script>
 <script src="table-assistance-menu-layout.js?v=1"></script>\n
@@ -4433,7 +4434,7 @@ const TCC_VERIFIED_PHOTOS = {
   "Malai Masti": {url:"images/menu/optimized/malai-mishti-400.webp",large:"images/menu/optimized/malai-mishti-800.webp"},
   "Oreo Cookies": {url:"images/menu/optimized/oreo-cookies-400.webp",large:"images/menu/optimized/oreo-cookies-800.webp"},
   "Creamy Mushroom Soup": {url:"images/menu/optimized/creamy-mushroom-soup-400.webp",large:"images/menu/optimized/creamy-mushroom-soup-800.webp"},
-  "Roasted Broccoli AOP": {url:"images/menu/optimized/roasted-broccoli-aop-400.webp",large:"images/menu/optimized/roasted-broccoli-aop-800.webp"},
+  "Broccoli AOP": {url:"images/menu/optimized/roasted-broccoli-aop-400.webp",large:"images/menu/optimized/roasted-broccoli-aop-800.webp"},
 
   "Grilled Chicken Burger": {url:"images/menu/optimized/grilled-chicken-burger-400.webp",large:"images/menu/optimized/grilled-chicken-burger-800.webp"},
   "Grilled Paneer Burger": {url:"images/menu/optimized/grilled-paneer-burger-400.webp",large:"images/menu/optimized/grilled-paneer-burger-800.webp"},
@@ -5595,7 +5596,7 @@ document.addEventListener("DOMContentLoaded", function addTccSpiceLevels(){
     const heading=item.querySelector("h3");
     if(!heading || item.querySelector(".spice-level")) return;
     const cleanHeading=heading.cloneNode(true);
-    cleanHeading.querySelectorAll(".tcc-bestseller-badge,.tcc-new-arrival-badge,.food-badge,.availability-status").forEach(el=>el.remove());
+    cleanHeading.querySelectorAll(".tcc-bestseller-badge,.tcc-new-arrival-badge,.tcc-special-badge,.food-badge,.availability-status").forEach(el=>el.remove());
     const name=cleanHeading.textContent.replace(/\s+/g," ").trim();
     if(!Object.prototype.hasOwnProperty.call(spiceRatings,name)) return;
     const level=spiceRatings[name];

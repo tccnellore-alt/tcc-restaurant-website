@@ -2,7 +2,7 @@
 const API="https://pcxsdypqlavtulidpydn.supabase.co/functions/v1/tcc-orders";
 const PUBLIC_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBjeHNkeXBxbGF2dHVsaWRweWRuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQ2NzM3MjcsImV4cCI6MjExMDI0OTcyN30.RJ6Q8gcGbC-cfX93oG-6Y7-YGpNkUCDzkrDioTHgM_A";
 const TOKEN_KEY="tccOrderDeskSessionV1",token=localStorage.getItem(TOKEN_KEY)||"";
-let customerDirectory=[],salesSummary={sales:0,orders:0,customers:0,products:[]};
+let customerDirectory=[],customerDirectoryLoaded=false,customerDirectoryBusy=false,salesSummary={sales:0,orders:0,customers:0,products:[]};
 const $=id=>document.getElementById(id);
 const money=v=>"₹"+Number(v||0).toLocaleString("en-IN",{maximumFractionDigits:0});
 const key=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
@@ -24,9 +24,10 @@ async function load(){
  const refresh=$("reportRefresh");refresh.disabled=true;refresh.textContent="Loading…";
  try{
   if(!token)throw new Error("Please sign in from the Order Desk first.");
-  const data=await request("reports-dashboard",periodParams());
-  customerDirectory=data.customers||[];salesSummary=data.sales||{sales:0,orders:0,customers:0,products:[]};
+  const data=await request("report-sales-summary",periodParams());
+  salesSummary=data||{sales:0,orders:0,customers:0,products:[]};
   $("reportError").textContent="";render();$("reportUpdated").textContent="Updated "+new Date().toLocaleString("en-IN");
+  if(customerDirectoryLoaded)await loadCustomerDirectory();
  }catch(error){$("reportError").textContent=error.message||"Could not load reports.";if(/sign in|session|login/i.test(error.message||""))localStorage.removeItem(TOKEN_KEY);}
  finally{refresh.disabled=false;refresh.textContent="Refresh";}
 }
@@ -36,7 +37,14 @@ async function loadSalesSummary(){
  catch(error){$("reportError").textContent=error.message||"Could not load sales summary.";}
  finally{controls.disabled=false;}
 }
+async function loadCustomerDirectory(){
+ if(customerDirectoryBusy)return;customerDirectoryBusy=true;const button=$("loadCustomerData");if(button){button.disabled=true;button.textContent="Loading…";}
+ try{const data=await request("customer-directory");customerDirectory=data.customers||[];customerDirectoryLoaded=true;$("customerRows").dataset.loaded="true";$("customerSearch").disabled=false;$("exportCustomers").disabled=false;$("customerSummary").textContent=customerDirectory.length+" recorded customers";renderCustomers();if(button)button.hidden=true;}
+ catch(error){$("customerRows").innerHTML='<tr><td class="empty-row" colspan="6">'+esc(error.message||"Unable to load customer data.")+'</td></tr>';if(button){button.disabled=false;button.textContent="Retry customer data";}}
+ finally{customerDirectoryBusy=false;}
+}
 function renderCustomers(){
+ if(!customerDirectoryLoaded)return;
  const q=$("customerSearch").value.trim().toLowerCase(),qPhone=q.replace(/\D/g,"");
  const customers=[...customerDirectory].sort((a,b)=>Number(b.spend||0)-Number(a.spend||0));
  const filtered=customers.filter(c=>String(c.name||"").toLowerCase().includes(q)||(qPhone&&phone(c).includes(qPhone)));
@@ -48,7 +56,7 @@ function renderProducts(){
  $("productRows").innerHTML=products.map(p=>'<tr><td><strong>'+esc(p.name||"Unnamed product")+'</strong></td><td class="numeric">'+Number(p.quantity||0).toLocaleString("en-IN")+'</td><td class="numeric">'+Number(p.orders||0).toLocaleString("en-IN")+'</td><td class="numeric">'+money(p.sales)+'</td><td class="numeric">'+money(Number(p.quantity||0)?Number(p.sales||0)/Number(p.quantity||0):0)+'</td></tr>').join("")||'<tr><td class="empty-row" colspan="5">No product sales in this period.</td></tr>';
 }
 function renderSales(){
- $("rSales").textContent=money(salesSummary.sales);$("rOrders").textContent=Number(salesSummary.orders||0).toLocaleString("en-IN");$("rCustomers").textContent=customerDirectory.length.toLocaleString("en-IN");
+ $("rSales").textContent=money(salesSummary.sales);$("rOrders").textContent=Number(salesSummary.orders||0).toLocaleString("en-IN");$("rCustomers").textContent=Number(salesSummary.customers||0).toLocaleString("en-IN");
  renderProducts();renderCustomers();
 }
 function render(){renderSales();}
@@ -58,6 +66,8 @@ function csvDownload(filename,rows){
 }
 $("reportPeriod").addEventListener("change",()=>{const custom=$("reportPeriod").value==="custom";$("fromWrap").hidden=!custom;$("toWrap").hidden=!custom;loadSalesSummary();});
 ["reportFrom","reportTo"].forEach(id=>$(id).addEventListener("change",loadSalesSummary));
+$("loadCustomerData").addEventListener("click",loadCustomerDirectory);
+$("customerSearch").disabled=true;$("exportCustomers").disabled=true;
 $("customerSearch").addEventListener("input",renderCustomers);
 $("reportRefresh").addEventListener("click",load);
 $("reportLogout").addEventListener("click",()=>{localStorage.removeItem(TOKEN_KEY);location.href="orders.html";});
