@@ -43,7 +43,7 @@ async function pollLiveUpdates(){
  if(!token||!ordersInitialized||livePollBusy||viewingTrash||isScheduledOrderPause())return;
  livePollBusy=true;
  const pollStartedAt=Date.now();
- const includeAssistance=pollStartedAt-lastAssistancePollAt>=20000;
+ const includeAssistance=pollStartedAt-lastAssistancePollAt>=15000;
  if(includeAssistance)lastAssistancePollAt=pollStartedAt;
  try{
   const since=orderNotificationCursor||new Date(pollStartedAt-30000).toISOString();
