@@ -112,6 +112,7 @@ function csvDownload(filename,rows){
  const csv=rows.map(row=>row.map(value=>'"'+String(value??"").replace(/"/g,'""')+'"').join(",")).join("\r\n");
  const blob=new Blob(["\ufeff"+csv],{type:"text/csv;charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=filename;document.body.append(a);a.click();a.remove();URL.revokeObjectURL(url);
 }
+document.querySelectorAll(".report-jump-nav a").forEach(link=>link.addEventListener("click",event=>{const target=document.querySelector(link.getAttribute("href"));if(target&&target.tagName==="DETAILS"){target.open=true;setTimeout(()=>target.scrollIntoView({behavior:"smooth",block:"start"}),0);}}));
 $("reportPeriod").addEventListener("change",()=>{const custom=$("reportPeriod").value==="custom";$("fromWrap").hidden=!custom;$("toWrap").hidden=!custom;});
 
 $("loadCustomerData").addEventListener("click",loadCustomerDirectory);
