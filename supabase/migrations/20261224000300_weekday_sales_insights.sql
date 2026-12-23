@@ -18,11 +18,11 @@ with ranged as (
  from ranged r cross join lateral jsonb_array_elements(coalesce(r.items,'[]'::jsonb)) x(value)
  where lower(coalesce(x.value->>'item_status',''))<>'cancelled'
 ), day_totals as (
- select dow,day,count(*)::bigint orders,sum(total)::numeric sales,
+ select dow,weekday_name,count(*)::bigint orders,sum(total)::numeric sales,
  count(distinct nullif(phone,''))::bigint customers,
  round(avg(total)::numeric,2) aov,
  min(local_ts) first_order,max(local_ts) last_order
- from ranged group by dow,day
+ from ranged group by dow,weekday_name
 ), hours as (
  select dow,extract(hour from local_ts)::int hour_num,count(*)::bigint orders,sum(total)::numeric sales
  from ranged group by dow,2
