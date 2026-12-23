@@ -21,7 +21,7 @@ with ranged as (
 ), by_day as (
  select name,extract(isodow from local_ts)::int dow,to_char(local_ts,'FMDay') weekday_name,sum(qty) units,
  count(distinct id)::bigint orders,sum(qty*unit_price)::numeric sales
- from item_rows group by name,1,2
+ from item_rows group by name,1,2,3
 ), by_hour as (
  select name,extract(hour from local_ts)::int hour_num,sum(qty) units,count(distinct id)::bigint orders,
  sum(qty*unit_price)::numeric sales from item_rows group by name,1
