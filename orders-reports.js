@@ -53,8 +53,23 @@ function renderCustomers(){
  $("customerSummary").textContent=customers.length+" recorded customers · "+Number(salesSummary.customers||0)+" customers ordered in this period";
 }
 function renderProducts(){
- const products=[...(salesSummary.products||[])].sort((a,b)=>Number(b.sales||0)-Number(a.sales||0)||Number(b.quantity||0)-Number(a.quantity||0));
- $("productRows").innerHTML=products.map(p=>'<tr><td data-sort-value="'+esc(p.name||"Unnamed product")+'"><strong>'+esc(p.name||"Unnamed product")+'</strong></td><td class="numeric" data-sort-value="'+Number(p.quantity||0)+'">'+Number(p.quantity||0).toLocaleString("en-IN")+'</td><td class="numeric" data-sort-value="'+Number(p.orders||0)+'">'+Number(p.orders||0).toLocaleString("en-IN")+'</td><td class="numeric" data-sort-value="'+Number(p.sales||0)+'">'+money(p.sales)+'</td><td class="numeric" data-sort-value="'+(Number(p.quantity||0)?Number(p.sales||0)/Number(p.quantity||0):0)+'">'+money(Number(p.quantity||0)?Number(p.sales||0)/Number(p.quantity||0):0)+'</td></tr>').join("")||'<tr><td class="empty-row" colspan="5">No product sales in this period.</td></tr>';
+ const products=[...(salesSummary.products||[])].sort((a,b)=>Number(b.quantity||0)-Number(a.quantity||0)||Number(b.sales||0)-Number(a.sales||0));
+ const maxUnits=Math.max(0,...products.map(p=>Number(p.quantity||0)));
+ const winners=products.filter(p=>Number(p.quantity||0)===maxUnits&&maxUnits>0);
+ const fmtHour=h=>String(Number(h||0)).padStart(2,"0")+":00";
+ const dayRows=p=>(p.weekday_sales||[]).slice().sort((a,b)=>Number(b.units||0)-Number(a.units||0));
+ const hourlyRows=p=>(p.hourly_sales||[]).slice().sort((a,b)=>Number(b.units||0)-Number(a.units||0));
+ const cards=products.map((p,i)=>{
+  const best=dayRows(p),hours=hourlyRows(p),peak=p.peak_hour||hours[0],top=best[0];
+  const weekday=best.slice().sort((a,b)=>Number(a.dow)-Number(b.dow));
+  const hourBars=hours.slice().sort((a,b)=>Number(a.hour)-Number(b.hour));
+  const maxDay=Math.max(1,...weekday.map(d=>Number(d.units||0))),maxHour=Math.max(1,...hourBars.map(d=>Number(d.units||0)));
+  const bestDays=(p.best_days||best.slice(0,3)).map(d=>esc(d.day)+" · "+Number(d.units||0)+" units").join("  |  ");
+  const isTop=winners.includes(p);
+  return '<details class="product-performance-card"'+(i===0?'':'')+'><summary><span class="product-rank">'+String(i+1).padStart(2,"0")+'</span><span class="product-main"><strong>'+esc(p.name||"Unnamed product")+'</strong><small>'+Number(p.orders||0).toLocaleString("en-IN")+' orders · '+Number(p.quantity||0).toLocaleString("en-IN")+' units</small></span><span class="product-revenue"><strong>'+money(p.sales)+'</strong><small>Sales</small></span><span class="product-expand" aria-hidden="true">⌄</span></summary><div class="product-insight-body"><div class="product-mini-kpis"><div><small>Units sold</small><strong>'+Number(p.quantity||0).toLocaleString("en-IN")+'</strong></div><div><small>Orders</small><strong>'+Number(p.orders||0).toLocaleString("en-IN")+'</strong></div><div><small>Avg. units / order</small><strong>'+Number(p.avg_units_per_order||0).toFixed(1)+'</strong></div><div><small>Avg. price / unit</small><strong>'+money(p.avg_unit_price)+'</strong></div></div><div class="product-insight-highlights">'+(isTop?'<span class="product-insight-tag">Top seller · '+maxUnits+' units</span>':'')+(top?'<span class="product-insight-tag">Best day · '+esc(top.day)+' ('+Number(top.units||0)+' units)</span>':'')+(peak?'<span class="product-insight-tag">Peak hour · '+fmtHour(peak.hour)+' ('+Number(peak.units||0)+' units)</span>':'')+'</div><div class="product-insight-grid"><section><h3>Performance by day</h3><div class="product-bars">'+weekday.map(d=>'<div class="product-bar-row"><span>'+esc(d.day)+'</span><div class="product-bar-track"><i style="width:'+Math.max(0,Math.min(100,100*Number(d.units||0)/maxDay))+'%"></i></div><b>'+Number(d.units||0)+'</b></div>').join("")+'</div></section><section><h3>Performance by hour</h3><div class="product-bars">'+hourBars.map(d=>'<div class="product-bar-row"><span>'+fmtHour(d.hour)+'</span><div class="product-bar-track"><i style="width:'+Math.max(0,Math.min(100,100*Number(d.units||0)/maxHour))+'%"></i></div><b>'+Number(d.units||0)+'</b></div>').join("")+'</div></section></div><p class="product-best-days">Strongest days: '+(bestDays||"Not enough data")+'</p></div></details>';
+ }).join("");
+ $("productCards").innerHTML=cards||'<div class="empty-row">No product sales in this period.</div>';
+ $("productTopSellers").innerHTML=winners.length?'<strong>Best-selling'+(winners.length>1?' products':' product')+' this period:</strong> '+winners.map(p=>esc(p.name)).join(" · ")+' <span>('+maxUnits+' units each)</span>':'No product sales in this period.';
 }
 function renderSales(){
  $("rSales").textContent=money(salesSummary.sales);$("rOrders").textContent=Number(salesSummary.orders||0).toLocaleString("en-IN");$("rCustomers").textContent=Number(salesSummary.customers||0).toLocaleString("en-IN");
