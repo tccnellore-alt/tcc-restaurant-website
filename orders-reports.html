@@ -15,8 +15,8 @@
 <body>
 <main class="report-shell" id="reportTop">
 <header class="report-header">
-<div><p class="eyebrow">THE COFFEE CLUB · NELLORE</p><h1>Customers &amp; Sales</h1><p class="muted" id="reportUpdated">Loading report data…</p></div>
-<div class="header-actions"><a class="button secondary" href="orders.html">← Order Desk</a><button class="button secondary" id="reportRefresh" type="button">Refresh</button><button class="button secondary" id="reportLogout" type="button">Log out</button></div>
+<div><p class="eyebrow">THE COFFEE CLUB · NELLORE</p><h1>Customers &amp; Sales</h1><p class="muted" id="reportUpdated">Report data has not been loaded.</p></div>
+<div class="header-actions"><a class="button secondary" href="orders.html">← Order Desk</a><button class="button secondary" id="reportRefresh" type="button">Fetch Latest Data</button><button class="button secondary" id="reportLogout" type="button">Log out</button></div>
 </header>
 <nav class="secondary-nav" aria-label="Order Desk sections"><a href="orders.html">← New Orders</a><a class="active" href="orders-reports.html">Customers &amp; Sales</a><a href="customers.html">Customer Directory</a><a href="table-qr-admin.html">Table QR Codes</a></nav>
 <section class="report-controls">
@@ -36,7 +36,7 @@
 </section>
 <section class="simple-panel">
 <div class="simple-panel-head"><div><h2>Product-wise sales</h2><p>Sales value and units for the selected period</p></div><div class="simple-actions"><button id="exportProducts" type="button">Export product sales</button></div></div>
-<div class="simple-table-wrap"><table class="simple-table"><thead><tr><th>Product</th><th class="numeric">Units sold</th><th class="numeric">Orders</th><th class="numeric">Sales</th><th class="numeric">Avg. per unit</th></tr></thead><tbody id="productRows"><tr><td class="empty-row" colspan="5">Loading product sales…</td></tr></tbody></table></div>
+<div class="simple-table-wrap"><table class="simple-table"><thead><tr><th>Product</th><th class="numeric">Units sold</th><th class="numeric">Orders</th><th class="numeric">Sales</th><th class="numeric">Avg. per unit</th></tr></thead><tbody id="productRows"><tr><td class="empty-row" colspan="5">Click Fetch Latest Data to load product sales.</td></tr></tbody></table></div>
 <p class="report-footnote">Cancelled items are excluded. Product sales include item prices and add-ons; takeaway service charges are not included in product revenue.</p>
 </section>
 <footer class="report-footnote">TCC · Customers and online sales</footer>
