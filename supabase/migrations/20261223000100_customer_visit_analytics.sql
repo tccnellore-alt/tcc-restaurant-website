@@ -62,7 +62,7 @@ select jsonb_build_object(
  'returning_customers_in_period',(select count(distinct r.phone) from ranged r where r.phone ~ '^[0-9]{10}$' and exists(select 1 from identified old where old.phone=r.phone and (p_from_date is null or old.local_ts::date<p_from_date))),
  'products',coalesce((select jsonb_agg(jsonb_build_object('name',name,'quantity',quantity,'orders',orders,'sales',sales) order by sales desc) from prod),'[]'::jsonb),
  'weekday_sales',coalesce((select jsonb_agg(jsonb_build_object('dow',dow,'day',weekday_name,'orders',orders,'sales',sales) order by dow) from weekday),'[]'::jsonb),
- 'weekday_hours',coalesce((select jsonb_agg(jsonb_build_object('dow',dow,'day',weekday_name,'hour',hour_num,'orders',orders,'sales',sales) order by dow,hour) from hourly),'[]'::jsonb),
- 'peak_hour',(select jsonb_build_object('hour',hour,'orders',orders,'sales',sales) from (select hour_num,sum(orders)::bigint orders,sum(sales)::numeric sales from hourly group by hour_num order by sum(orders) desc,hour_num limit 1) p)
+ 'weekday_hours',coalesce((select jsonb_agg(jsonb_build_object('dow',dow,'day',weekday_name,'hour',hour_num,'orders',orders,'sales',sales) order by dow,hour_num) from hourly),'[]'::jsonb),
+ 'peak_hour',(select jsonb_build_object('hour',hour_num,'orders',orders,'sales',sales) from (select hour_num,sum(orders)::bigint orders,sum(sales)::numeric sales from hourly group by hour_num order by sum(orders) desc,hour_num limit 1) p)
 );
 $$;
