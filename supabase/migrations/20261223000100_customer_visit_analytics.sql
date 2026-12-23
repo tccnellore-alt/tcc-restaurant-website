@@ -44,7 +44,7 @@ visit as (
  from ranged r cross join lateral jsonb_array_elements(coalesce(r.items,'[]'::jsonb)) x(value)
  where lower(coalesce(x.value->>'item_status',''))<>'cancelled' group by 1
 ), weekday as (
- select extract(isodow from local_ts)::int dow,to_char(local_ts,'FMDay') day,count(*)::bigint orders,sum(total)::numeric sales
+ select extract(isodow from local_ts)::int dow,to_char(local_ts,'FMDay') as weekday_name,count(*)::bigint orders,sum(total)::numeric sales
  from ranged group by 1,2
 ), hourly as (
  select extract(isodow from local_ts)::int dow,to_char(local_ts,'FMDay') day,extract(hour from local_ts)::int hour,
@@ -61,7 +61,7 @@ select jsonb_build_object(
  'new_customers_in_period',(select count(*) from customers c where (p_from_date is null or c.first_order at time zone 'Asia/Kolkata' >= p_from_date) and (p_to_date is null or c.first_order at time zone 'Asia/Kolkata' < p_to_date+1)),
  'returning_customers_in_period',(select count(distinct r.phone) from ranged r where r.phone ~ '^[0-9]{10}$' and exists(select 1 from identified old where old.phone=r.phone and (p_from_date is null or old.local_ts::date<p_from_date))),
  'products',coalesce((select jsonb_agg(jsonb_build_object('name',name,'quantity',quantity,'orders',orders,'sales',sales) order by sales desc) from prod),'[]'::jsonb),
- 'weekday_sales',coalesce((select jsonb_agg(jsonb_build_object('dow',dow,'day',day,'orders',orders,'sales',sales) order by dow) from weekday),'[]'::jsonb),
+ 'weekday_sales',coalesce((select jsonb_agg(jsonb_build_object('dow',dow,'day',weekday_name,'orders',orders,'sales',sales) order by dow) from weekday),'[]'::jsonb),
  'weekday_hours',coalesce((select jsonb_agg(jsonb_build_object('dow',dow,'day',day,'hour',hour,'orders',orders,'sales',sales) order by dow,hour) from hourly),'[]'::jsonb),
  'peak_hour',(select jsonb_build_object('hour',hour,'orders',orders,'sales',sales) from (select hour,sum(orders)::bigint orders,sum(sales)::numeric sales from hourly group by hour order by sum(orders) desc,hour limit 1) p)
 );
