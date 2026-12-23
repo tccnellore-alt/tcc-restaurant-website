@@ -2,7 +2,7 @@
 const API="https://pcxsdypqlavtulidpydn.supabase.co/functions/v1/tcc-orders";
 const PUBLIC_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBjeHNkeXBxbGF2dHVsaWRweWRuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQ2NzM3MjcsImV4cCI6MjExMDI0OTcyN30.RJ6Q8gcGbC-cfX93oG-6Y7-YGpNkUCDzkrDioTHgM_A";
 const TOKEN_KEY="tccOrderDeskSessionV1",token=localStorage.getItem(TOKEN_KEY)||"";
-let customerDirectory=[],customerDirectoryLoaded=false,customerDirectoryBusy=false,salesSummary={sales:0,orders:0,customers:0,products:[]};
+let analyticsData=null,customerDirectory=[],customerDirectoryLoaded=false,customerDirectoryBusy=false,salesSummary={sales:0,orders:0,customers:0,products:[]};
 const $=id=>document.getElementById(id);
 const money=v=>"₹"+Number(v||0).toLocaleString("en-IN",{maximumFractionDigits:0});
 const key=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
@@ -24,12 +24,11 @@ async function load(){
  const refresh=$("reportRefresh");refresh.disabled=true;refresh.textContent="Loading…";
  try{
   if(!token)throw new Error("Please sign in from the Order Desk first.");
-  const data=await request("report-sales-summary",periodParams());
-  salesSummary=data||{sales:0,orders:0,customers:0,products:[]};
+  const data=await request("report-analytics",periodParams());
+  analyticsData=data||{};salesSummary={sales:data.sales||0,orders:data.orders||0,customers:data.unique_customers||0,products:data.products||[]};
   $("reportError").textContent="";render();$("reportUpdated").textContent="Updated "+new Date().toLocaleString("en-IN");
-
  }catch(error){$("reportError").textContent=error.message||"Could not load reports.";if(/sign in|session|login/i.test(error.message||""))localStorage.removeItem(TOKEN_KEY);}
- finally{refresh.disabled=false;refresh.textContent="Refresh";}
+ finally{refresh.disabled=false;refresh.textContent="Fetch Latest Data";}
 }
 async function loadSalesSummary(){
  const controls=$("reportPeriod");controls.disabled=true;
@@ -59,7 +58,21 @@ function renderSales(){
  $("rSales").textContent=money(salesSummary.sales);$("rOrders").textContent=Number(salesSummary.orders||0).toLocaleString("en-IN");$("rCustomers").textContent=Number(salesSummary.customers||0).toLocaleString("en-IN");
  renderProducts();renderCustomers();
 }
-function render(){renderSales();}
+function render(){renderSales();renderAnalytics();renderCustomers();}
+function renderAnalytics(){
+ if(!analyticsData)return;
+ const a=analyticsData;
+ $("aUnique").textContent=Number(a.unique_customers||0).toLocaleString("en-IN");
+ $("aRepeat").textContent=Number(a.repeat_customers||0).toLocaleString("en-IN");
+ $("aOneTime").textContent=Number(a.one_time_customers||0).toLocaleString("en-IN");
+ $("aVisits").textContent=Number(a.total_visits||0).toLocaleString("en-IN");
+ $("aNew").textContent=Number(a.new_customers_in_period||0).toLocaleString("en-IN");
+ const peak=a.peak_hour;$("aPeak").textContent=peak?String(peak.hour).padStart(2,"0")+":00":"—";$("aPeakMeta").textContent=peak?Number(peak.orders||0)+" orders · "+money(peak.sales):"No orders in this period";
+ const days=a.weekday_sales||[],max=Math.max(1,...days.map(d=>Number(d.orders||0)));
+ $("weekdayChart").innerHTML=days.map(d=>'<div class="bar-row"><strong>'+esc(d.day)+'</strong><div class="bar-track"><div class="bar-fill" style="width:'+Math.max(0,Math.min(100,100*Number(d.orders||0)/max))+'%"></div></div><span class="bar-value">'+Number(d.orders||0)+' orders</span></div>').join("")||'<p class="empty-row">No weekday data.</p>';
+ $("weekdayHourRows").innerHTML=(a.weekday_hours||[]).map(d=>'<tr><td>'+esc(d.day)+'</td><td>'+String(d.hour).padStart(2,"0")+':00–'+String((Number(d.hour)+1)%24).padStart(2,"0")+':00</td><td class="numeric">'+Number(d.orders||0)+'</td><td class="numeric">'+money(d.sales)+'</td></tr>').join("")||'<tr><td class="empty-row" colspan="4">No hourly data.</td></tr>';
+ $("analyticsCustomerRows").innerHTML=(a.customers||[]).slice(0,250).map(c=>'<tr><td><strong>'+esc(c.name||"Customer")+'</strong></td><td>'+esc(c.phone)+'</td><td class="numeric">'+Number(c.visit_count||0)+'</td><td class="numeric">'+Number(c.orders||0)+'</td><td class="numeric">'+money(c.spend)+'</td><td class="numeric">'+money(c.aov)+'</td><td>'+esc(c.last_order?new Date(c.last_order).toLocaleDateString("en-IN"):"—")+'</td></tr>').join("")||'<tr><td class="empty-row" colspan="7">No customer data.</td></tr>';
+}
 function csvDownload(filename,rows){
  const csv=rows.map(row=>row.map(value=>'"'+String(value??"").replace(/"/g,'""')+'"').join(",")).join("\r\n");
  const blob=new Blob(["\ufeff"+csv],{type:"text/csv;charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=filename;document.body.append(a);a.click();a.remove();URL.revokeObjectURL(url);
