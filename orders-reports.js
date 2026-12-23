@@ -65,9 +65,9 @@ function renderAnalytics(){
  if(!analyticsData)return;
  const a=analyticsData;
  $("aUnique").textContent=Number(a.unique_customers||0).toLocaleString("en-IN");
- $("aRepeat").textContent=Number(a.repeat_customers||0).toLocaleString("en-IN");
- $("aOneTime").textContent=Number(a.one_time_customers||0).toLocaleString("en-IN");
- $("aVisits").textContent=Number(a.total_visits||0).toLocaleString("en-IN");
+ $("aRepeat").textContent=Number(a.repeat_customers_in_period||0).toLocaleString("en-IN");
+ $("aOneTime").textContent=Number(a.one_time_customers_in_period||0).toLocaleString("en-IN");
+ $("aVisits").textContent=Number(a.total_visits_in_period||0).toLocaleString("en-IN");
  $("aNew").textContent=Number(a.new_customers_in_period||0).toLocaleString("en-IN");
  const peak=a.peak_hour;$("aPeak").textContent=peak?String(peak.hour).padStart(2,"0")+":00":"—";$("aPeakMeta").textContent=peak?Number(peak.orders||0)+" orders · "+money(peak.sales):"No orders in this period";
  const days=a.weekday_sales||[],max=Math.max(1,...days.map(d=>Number(d.orders||0)));
