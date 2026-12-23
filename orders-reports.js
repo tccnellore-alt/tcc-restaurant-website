@@ -27,7 +27,7 @@ async function load(){
   const data=await request("report-sales-summary",periodParams());
   salesSummary=data||{sales:0,orders:0,customers:0,products:[]};
   $("reportError").textContent="";render();$("reportUpdated").textContent="Updated "+new Date().toLocaleString("en-IN");
-  if(customerDirectoryLoaded)await loadCustomerDirectory();
+
  }catch(error){$("reportError").textContent=error.message||"Could not load reports.";if(/sign in|session|login/i.test(error.message||""))localStorage.removeItem(TOKEN_KEY);}
  finally{refresh.disabled=false;refresh.textContent="Refresh";}
 }
@@ -64,8 +64,8 @@ function csvDownload(filename,rows){
  const csv=rows.map(row=>row.map(value=>'"'+String(value??"").replace(/"/g,'""')+'"').join(",")).join("\r\n");
  const blob=new Blob(["\ufeff"+csv],{type:"text/csv;charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=filename;document.body.append(a);a.click();a.remove();URL.revokeObjectURL(url);
 }
-$("reportPeriod").addEventListener("change",()=>{const custom=$("reportPeriod").value==="custom";$("fromWrap").hidden=!custom;$("toWrap").hidden=!custom;loadSalesSummary();});
-["reportFrom","reportTo"].forEach(id=>$(id).addEventListener("change",loadSalesSummary));
+$("reportPeriod").addEventListener("change",()=>{const custom=$("reportPeriod").value==="custom";$("fromWrap").hidden=!custom;$("toWrap").hidden=!custom;});
+
 $("loadCustomerData").addEventListener("click",loadCustomerDirectory);
 $("customerSearch").disabled=true;$("exportCustomers").disabled=true;
 $("customerSearch").addEventListener("input",renderCustomers);
@@ -73,4 +73,4 @@ $("reportRefresh").addEventListener("click",load);
 $("reportLogout").addEventListener("click",()=>{localStorage.removeItem(TOKEN_KEY);location.href="orders.html";});
 $("exportCustomers").addEventListener("click",()=>csvDownload("TCC-customer-data.csv",[["Name","Mobile","Orders","Total spend","First order","Last order"],...customerDirectory.map(c=>[c.name,phone(c),c.orders,c.spend,c.first_order,c.last_order])]));
 $("exportProducts").addEventListener("click",()=>csvDownload("TCC-product-wise-sales.csv",[["Product","Units sold","Orders","Sales","Average per unit"],...(salesSummary.products||[]).map(p=>[p.name,p.quantity,p.orders,p.sales,Number(p.quantity||0)?Number(p.sales||0)/Number(p.quantity||0):0])]));
-load();
+$("reportUpdated").textContent="Reports not loaded yet. Select a period and click Fetch Latest Data.";$("productRows").innerHTML="<tr><td class=\"empty-row\" colspan=\"5\">Click Fetch Latest Data to load product sales.</td></tr>";$("exportProducts").disabled=true;
