@@ -21,10 +21,10 @@ with ranged as (
 ), by_day as (
  select name,extract(isodow from local_ts)::int dow,to_char(local_ts,'FMDay') weekday_name,sum(qty) units,
  count(distinct id)::bigint orders,sum(qty*unit_price)::numeric sales
- from item_rows group by name,1,2,3
+ from item_rows group by name,2,3
 ), by_hour as (
  select name,extract(hour from local_ts)::int hour_num,sum(qty) units,count(distinct id)::bigint orders,
- sum(qty*unit_price)::numeric sales from item_rows group by name,1
+ sum(qty*unit_price)::numeric sales from item_rows group by name,2
 ), products as (
  select t.*,
  (select jsonb_agg(jsonb_build_object('dow',d.dow,'day',d.weekday_name,'units',d.units,'orders',d.orders,'sales',d.sales) order by d.dow) from by_day d where d.name=t.name) weekday_sales,
