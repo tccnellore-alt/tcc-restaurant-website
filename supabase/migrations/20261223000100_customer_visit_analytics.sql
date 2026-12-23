@@ -54,8 +54,9 @@ select jsonb_build_object(
  'sales',coalesce((select sum(total) from ranged),0),
  'orders',(select count(*) from ranged),
  'unique_customers',(select count(distinct phone) from ranged where phone ~ '^[0-9]{10}$'),
- 'customers',coalesce((select jsonb_agg(jsonb_build_object('phone',c.phone,'name',c.name,'orders',c.orders,'spend',c.spend,'aov',round(c.spend/nullif(c.orders,0),2),'first_order',c.first_order,'last_order',c.last_order,'visit_count',c.visit_count,'favourite_products',c.favourites,'visits',c.visits) order by c.spend desc) from customers c),'[]'::jsonb),
+ 'customers',coalesce((select jsonb_agg(jsonb_build_object('phone',c.phone,'name',c.name,'orders',c.orders,'spend',c.spend,'average_visit_value',round(c.spend/nullif(c.visit_count,0),2),'first_order',c.first_order,'last_order',c.last_order,'visit_count',c.visit_count,'favourite_products',c.favourites,'visits',c.visits) order by c.spend desc) from customers c),'[]'::jsonb),
  'total_visits',(select count(*) from visit),
+ 'average_visit_value',round((select coalesce(sum(spend),0) from visit)/nullif((select count(*) from visit),0),2),
  'one_time_customers',(select count(*) from counts where visits=1),
  'repeat_customers',(select count(*) from counts where visits>1),
  'new_customers_in_period',(select count(*) from customers c where (p_from_date is null or c.first_order at time zone 'Asia/Kolkata' >= p_from_date) and (p_to_date is null or c.first_order at time zone 'Asia/Kolkata' < p_to_date+1)),
@@ -65,7 +66,9 @@ select jsonb_build_object(
  'weekday_hours',coalesce((select jsonb_agg(jsonb_build_object('dow',dow,'day',weekday_name,'hour',hour_num,'orders',orders,'sales',sales) order by dow,hour_num) from hourly),'[]'::jsonb),
  'peak_hour',(select jsonb_build_object('hour',hour_num,'orders',orders,'sales',sales) from (select hour_num,sum(orders)::bigint orders,sum(sales)::numeric sales from hourly group by hour_num order by sum(orders) desc,hour_num limit 1) p)
 );
-$$;
+$;
+revoke all on function public.tcc_reports_analytics(date,date) from public, anon, authenticated;
+grant execute on function public.tcc_reports_analytics(date,date) to service_role;
  and exists(select 1 from identified old where old.phone=r.phone and old.local_ts::date<p_from_date)) end,
  'products',coalesce((select jsonb_agg(jsonb_build_object('name',name,'quantity',quantity,'orders',orders,'sales',sales) order by sales desc) from prod),'[]'::jsonb),
  'weekday_sales',coalesce((select jsonb_agg(jsonb_build_object('dow',dow,'day',weekday_name,'orders',orders,'sales',sales) order by dow) from weekday),'[]'::jsonb),
