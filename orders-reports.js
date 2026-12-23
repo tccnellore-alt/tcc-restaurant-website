@@ -1,7 +1,7 @@
 "use strict";
 const API="https://pcxsdypqlavtulidpydn.supabase.co/functions/v1/tcc-orders";
 const PUBLIC_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBjeHNkeXBxbGF2dHVsaWRweWRuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQ2NzM3MjcsImV4cCI6MjExMDI0OTcyN30.RJ6Q8gcGbC-cfX93oG-6Y7-YGpNkUCDzkrDioTHgM_A";
-const TOKEN_KEY="tccOrderDeskSessionV1",token=localStorage.getItem(TOKEN_KEY)||"";
+const TOKEN_KEY="tccOrderDeskSessionV1",REPORT_CACHE_KEY="tccReportsCacheV1",token=localStorage.getItem(TOKEN_KEY)||"";
 let analyticsData=null,customerDirectory=[],customerDirectoryLoaded=false,customerDirectoryBusy=false,salesSummary={sales:0,orders:0,customers:0,products:[]};
 const $=id=>document.getElementById(id);
 const money=v=>"₹"+Number(v||0).toLocaleString("en-IN",{maximumFractionDigits:0});
@@ -20,12 +20,14 @@ function periodParams(){
  else if(p==="custom"){from=$("reportFrom").value||null;to=$("reportTo").value||today;}
  return {from,to};
 }
+function saveReportCache(){try{sessionStorage.setItem(REPORT_CACHE_KEY,JSON.stringify({savedAt:new Date().toISOString(),period:$("reportPeriod").value,from:$("reportFrom").value,to:$("reportTo").value,analyticsData,salesSummary}));}catch(error){console.warn("Could not save report cache",error);}}
+function restoreReportCache(){try{const raw=sessionStorage.getItem(REPORT_CACHE_KEY);if(!raw)return false;const cached=JSON.parse(raw);if(!cached||!cached.analyticsData||!cached.salesSummary)return false;if(cached.period){$("reportPeriod").value=cached.period;const custom=cached.period==="custom";$("fromWrap").hidden=!custom;$("toWrap").hidden=!custom;$("reportFrom").value=cached.from||"";$("reportTo").value=cached.to||"";}analyticsData=cached.analyticsData;salesSummary=cached.salesSummary;$("reportError").textContent="";render();$("reportUpdated").textContent="Showing last fetched data · "+(cached.savedAt?new Date(cached.savedAt).toLocaleString("en-IN"):"previous session")+" · Click Fetch Latest Data to refresh.";$("exportProducts").disabled=false;return true;}catch(error){sessionStorage.removeItem(REPORT_CACHE_KEY);return false;}}
 async function load(){
  const refresh=$("reportRefresh");refresh.disabled=true;refresh.textContent="Loading…";
  try{
   if(!token)throw new Error("Please sign in from the Order Desk first.");
   const data=await request("report-analytics",periodParams());
-  analyticsData=data||{};salesSummary={sales:data.sales||0,orders:data.orders||0,customers:data.unique_customers||0,products:data.products||[]};
+  analyticsData=data||{};salesSummary={sales:data.sales||0,orders:data.orders||0,customers:data.unique_customers||0,products:data.products||[]};saveReportCache();$("exportProducts").disabled=false;
   $("reportError").textContent="";render();$("reportUpdated").textContent="Updated "+new Date().toLocaleString("en-IN");
  }catch(error){$("reportError").textContent=error.message||"Could not load reports.";if(/sign in|session|login/i.test(error.message||""))localStorage.removeItem(TOKEN_KEY);}
  finally{refresh.disabled=false;refresh.textContent="Fetch Latest Data";}
@@ -96,7 +98,7 @@ $("loadCustomerData").addEventListener("click",loadCustomerDirectory);
 $("customerSearch").disabled=true;$("exportCustomers").disabled=true;
 $("customerSearch").addEventListener("input",renderCustomers);
 $("reportRefresh").addEventListener("click",load);
-$("reportLogout").addEventListener("click",()=>{localStorage.removeItem(TOKEN_KEY);location.href="orders.html";});
+$("reportLogout").addEventListener("click",()=>{localStorage.removeItem(TOKEN_KEY);sessionStorage.removeItem(REPORT_CACHE_KEY);location.href="orders.html";});
 $("exportCustomers").addEventListener("click",()=>csvDownload("TCC-customer-data.csv",[["Name","Mobile","Orders","Total spend","First order","Last order"],...customerDirectory.map(c=>[c.name,phone(c),c.orders,c.spend,c.first_order,c.last_order])]));
 $("exportProducts").addEventListener("click",()=>csvDownload("TCC-product-wise-sales.csv",[["Product","Units sold","Orders","Sales","Average per unit"],...(salesSummary.products||[]).map(p=>[p.name,p.quantity,p.orders,p.sales,Number(p.quantity||0)?Number(p.sales||0)/Number(p.quantity||0):0])]));
-$("reportUpdated").textContent="Reports not loaded yet. Select a period and click Fetch Latest Data.";$("productRows").innerHTML="<tr><td class=\"empty-row\" colspan=\"5\">Click Fetch Latest Data to load product sales.</td></tr>";$("exportProducts").disabled=true;
+$("reportUpdated").textContent="Reports not loaded yet. Select a period and click Fetch Latest Data.";restoreReportCache();$("productRows").innerHTML="<tr><td class=\"empty-row\" colspan=\"5\">Click Fetch Latest Data to load product sales.</td></tr>";$("exportProducts").disabled=true;
