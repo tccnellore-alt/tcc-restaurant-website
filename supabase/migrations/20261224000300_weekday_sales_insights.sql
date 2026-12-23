@@ -31,6 +31,18 @@ with ranged as (
  from item_rows group by dow,product
 ), day_json as (
  select d.*,
+ (select round(avg(v.visit_spend),2) from (select sum(r.total)::numeric visit_spend from ranged r where r.dow=d.dow and r.phone ~ '^[0-9]{10}
+ (select jsonb_agg(jsonb_build_object('hour',h.hour_num,'orders',h.orders,'sales',h.sales) order by h.hour_num) from hours h where h.dow=d.dow) hourly,
+ (select jsonb_build_object('hour',h.hour_num,'orders',h.orders,'sales',h.sales) from hours h where h.dow=d.dow order by h.orders desc,h.hour_num limit 1) peak_hour,
+ (select jsonb_agg(jsonb_build_object('name',p.product,'units',p.units,'orders',p.orders,'sales',p.sales) order by p.units desc,p.sales desc) from (select * from products where dow=d.dow order by units desc,sales desc limit 5) p) top_products,
+ (select jsonb_agg(jsonb_build_object('name',p.product,'units',p.units,'orders',p.orders,'sales',p.sales) order by p.units desc,p.sales desc) from products p where p.dow=d.dow) all_products
+ from day_totals d
+)
+select jsonb_build_object('days',coalesce((select jsonb_agg(jsonb_build_object('dow',dow,'day',weekday_name,'orders',orders,'sales',sales,'customers',customers,'average_visit_value',avg_visit_value,'first_order',first_order,'last_order',last_order,'hourly',hourly,'peak_hour',peak_hour,'top_products',top_products,'products',all_products) order by dow) from day_json),'[]'::jsonb));
+$function$;
+revoke all on function public.tcc_reports_weekday_insights(date,date) from public, anon, authenticated;
+grant execute on function public.tcc_reports_weekday_insights(date,date) to service_role;
+ group by r.phone,(r.local_ts)::date) v) avg_visit_value,
  (select jsonb_agg(jsonb_build_object('hour',h.hour_num,'orders',h.orders,'sales',h.sales) order by h.hour_num) from hours h where h.dow=d.dow) hourly,
  (select jsonb_build_object('hour',h.hour_num,'orders',h.orders,'sales',h.sales) from hours h where h.dow=d.dow order by h.orders desc,h.hour_num limit 1) peak_hour,
  (select jsonb_agg(jsonb_build_object('name',p.product,'units',p.units,'orders',p.orders,'sales',p.sales) order by p.units desc,p.sales desc) from (select * from products where dow=d.dow order by units desc,sales desc limit 5) p) top_products,
