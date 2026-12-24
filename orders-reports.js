@@ -61,7 +61,30 @@ function renderSales(){
  $("rSales").textContent=money(salesSummary.sales);$("rOrders").textContent=Number(salesSummary.orders||0).toLocaleString("en-IN");$("rCustomers").textContent=Number(salesSummary.customers||0).toLocaleString("en-IN");
  renderProducts();
 }
-function render(){renderSales();renderAnalytics();}
+
+function renderMenuIntelligence(){
+ const m=analyticsData?.menu_intelligence;
+ if(!m)return;
+ const products=m.products||[],categories=m.categories||[],summary=m.summary||{};
+ const fmtDate=v=>v?new Date(v+"T12:00:00+05:30").toLocaleDateString("en-IN"):"—";
+ const pct=v=>v===null||v===undefined?"—":(Number(v)>0?"+":"")+Number(v).toFixed(1)+"%";
+ const statusLabel={inactive:"Previously selling · now idle",declining:"Declining",growing:"Growing",new:"New product",emerging:"Emerging",steady:"Steady",no_comparison:"No comparison"};
+ const statusTag=s=>'<span class="mi-status '+esc(s)+'">'+esc(statusLabel[s]||s)+'</span>';
+ const comparison=m.comparison;
+ $("menuComparisonLabel").textContent=comparison?"Comparing "+fmtDate(comparison.from)+"–"+fmtDate(comparison.to)+" with the immediately preceding equal-length period.":"All available history selected. Choose a bounded date period to see growth and decline comparisons.";
+ $("miGrowing").textContent=comparison?Number(summary.growing||0):"—";
+ $("miDeclining").textContent=comparison?Number(summary.declining||0):"—";
+ $("miInactive").textContent=comparison?Number(summary.inactive||0):"—";
+ $("miNew").textContent=comparison?Number(summary.new||0):"—";
+ $("miCategoryRows").innerHTML=categories.map(x=>'<tr><td><strong>'+esc(x.category)+'</strong></td><td class="numeric">'+Number(x.units||0).toLocaleString("en-IN")+'</td><td class="numeric">'+Number(x.orders||0).toLocaleString("en-IN")+'</td><td class="numeric">'+money(x.sales)+'</td><td class="numeric">'+Number(x.sales_share||0).toFixed(1)+'%</td><td class="numeric">'+Number(x.previous_units||0).toLocaleString("en-IN")+'</td><td class="numeric">'+pct(x.sales_change_percent)+'</td></tr>').join("")||'<tr><td class="empty-row" colspan="7">No category sales found.</td></tr>';
+ const attention=products.filter(x=>["inactive","declining","new","emerging"].includes(x.movement)).sort((a,b)=>({inactive:0,declining:1,new:2,emerging:3}[a.movement]-({inactive:0,declining:1,new:2,emerging:3}[b.movement]))||Number(b.previous_units||0)-Number(a.previous_units||0));
+ const actions={inactive:"Check availability, visibility and pricing; consider pausing",declining:"Review price, quality and placement; test an enhancement",new:"Monitor launch performance and collect feedback",emerging:"Promote carefully and monitor repeat demand"};
+ $("miAttentionRows").innerHTML=attention.map(x=>'<tr><td><strong>'+esc(x.name)+'</strong></td><td>'+esc(x.category)+'</td><td>'+statusTag(x.movement)+'</td><td>'+esc(actions[x.movement]||"Review")+'</td><td class="numeric">'+Number(x.units||0)+'</td><td class="numeric">'+Number(x.previous_units||0)+'</td><td class="numeric">'+pct(x.change_percent)+'</td><td>'+fmtDate(x.last_sale)+'</td></tr>').join("")||'<tr><td class="empty-row" colspan="8">No products currently need attention in this comparison.</td></tr>';
+ const best=products.filter(x=>Number(x.units||0)>0).sort((a,b)=>Number(b.units||0)-Number(a.units||0)||Number(b.sales||0)-Number(a.sales||0)).slice(0,30);
+ $("miBestRows").innerHTML=best.map(x=>'<tr><td><strong>'+esc(x.name)+'</strong></td><td>'+esc(x.category)+'</td><td class="numeric">'+Number(x.units||0)+'</td><td class="numeric">'+Number(x.orders||0)+'</td><td class="numeric">'+money(x.sales)+'</td><td>'+fmtDate(x.first_sale)+'</td></tr>').join("")||'<tr><td class="empty-row" colspan="6">No product sales found.</td></tr>';
+ $("exportMenuIntelligence").disabled=false;
+}
+function render(){renderSales();renderAnalytics();renderMenuIntelligence();}
 function renderAnalytics(){
  if(!analyticsData)return;
  const a=analyticsData;
@@ -104,4 +127,12 @@ $("reportPeriod").addEventListener("change",()=>{const custom=$("reportPeriod").
 $("reportRefresh").addEventListener("click",load);
 $("reportLogout").addEventListener("click",()=>{localStorage.removeItem(TOKEN_KEY);sessionStorage.removeItem(REPORT_CACHE_KEY);location.href="orders.html";});
 $("exportProducts").addEventListener("click",()=>csvDownload("TCC-product-wise-sales.csv",[["Product","Units sold","Orders","Sales","Average per unit"],...(salesSummary.products||[]).map(p=>[p.name,p.quantity,p.orders,p.sales,Number(p.quantity||0)?Number(p.sales||0)/Number(p.quantity||0):0])]));
+
+$("exportMenuIntelligence").addEventListener("click",()=>{
+ const m=analyticsData?.menu_intelligence;if(!m)return;
+ const rows=[["Category","Product","Units current","Orders current","Sales current","Units previous","Orders previous","Sales previous","Change %","Movement","First sale","Last sale"],
+ ...(m.products||[]).map(x=>[x.category,x.name,x.units,x.orders,x.sales,x.previous_units,x.previous_orders,x.previous_sales,x.change_percent,x.movement,x.first_sale,x.last_sale])];
+ csvDownload("TCC-product-menu-intelligence.csv",rows);
+});
+
 $("reportUpdated").textContent="Reports not loaded yet. Select a period and click Fetch Latest Data.";restoreReportCache();$("productRows").innerHTML="<tr><td class=\"empty-row\" colspan=\"5\">Click Fetch Latest Data to load product sales.</td></tr>";$("exportProducts").disabled=true;
