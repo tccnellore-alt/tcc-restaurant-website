@@ -1,8 +1,8 @@
 "use strict";
 const API="https://pcxsdypqlavtulidpydn.supabase.co/functions/v1/tcc-orders";
 const PUBLIC_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBjeHNkeXBxbGF2dHVsaWRweWRuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQ2NzM3MjcsImV4cCI6MjExMDI0OTcyN30.RJ6Q8gcGbC-cfX93oG-6Y7-YGpNkUCDzkrDioTHgM_A";
-const TOKEN_KEY="tccOrderDeskSessionV1",token=localStorage.getItem(TOKEN_KEY)||"";
-let customerDirectory=[],customerDirectoryLoaded=false,customerDirectoryBusy=false,salesSummary={sales:0,orders:0,customers:0,products:[]};
+const TOKEN_KEY="tccOrderDeskSessionV1",REPORT_CACHE_KEY="tccReportsCacheV1",token=localStorage.getItem(TOKEN_KEY)||"";
+let analyticsData=null,salesSummary={sales:0,orders:0,customers:0,products:[]};
 const $=id=>document.getElementById(id);
 const money=v=>"₹"+Number(v||0).toLocaleString("en-IN",{maximumFractionDigits:0});
 const key=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
@@ -20,16 +20,17 @@ function periodParams(){
  else if(p==="custom"){from=$("reportFrom").value||null;to=$("reportTo").value||today;}
  return {from,to};
 }
+function saveReportCache(){try{sessionStorage.setItem(REPORT_CACHE_KEY,JSON.stringify({savedAt:new Date().toISOString(),period:$("reportPeriod").value,from:$("reportFrom").value,to:$("reportTo").value,analyticsData,salesSummary}));}catch(error){console.warn("Could not save report cache",error);}}
+function restoreReportCache(){try{const raw=sessionStorage.getItem(REPORT_CACHE_KEY);if(!raw)return false;const cached=JSON.parse(raw);if(!cached||!cached.analyticsData||!cached.salesSummary)return false;if(cached.period){$("reportPeriod").value=cached.period;const custom=cached.period==="custom";$("fromWrap").hidden=!custom;$("toWrap").hidden=!custom;$("reportFrom").value=cached.from||"";$("reportTo").value=cached.to||"";}analyticsData=cached.analyticsData;salesSummary=cached.salesSummary;$("reportError").textContent="";render();$("reportUpdated").textContent="Showing last fetched data · "+(cached.savedAt?new Date(cached.savedAt).toLocaleString("en-IN"):"previous session")+" · Click Fetch Latest Data to refresh.";$("exportProducts").disabled=false;return true;}catch(error){sessionStorage.removeItem(REPORT_CACHE_KEY);return false;}}
 async function load(){
  const refresh=$("reportRefresh");refresh.disabled=true;refresh.textContent="Loading…";
  try{
   if(!token)throw new Error("Please sign in from the Order Desk first.");
-  const data=await request("report-sales-summary",periodParams());
-  salesSummary=data||{sales:0,orders:0,customers:0,products:[]};
+  const data=await request("report-analytics",periodParams());
+  analyticsData=data||{};salesSummary={sales:data.sales||0,orders:data.orders||0,customers:data.unique_customers||0,products:data.products||[]};saveReportCache();$("exportProducts").disabled=false;
   $("reportError").textContent="";render();$("reportUpdated").textContent="Updated "+new Date().toLocaleString("en-IN");
-  if(customerDirectoryLoaded)await loadCustomerDirectory();
  }catch(error){$("reportError").textContent=error.message||"Could not load reports.";if(/sign in|session|login/i.test(error.message||""))localStorage.removeItem(TOKEN_KEY);}
- finally{refresh.disabled=false;refresh.textContent="Refresh";}
+ finally{refresh.disabled=false;refresh.textContent="Fetch Latest Data";}
 }
 async function loadSalesSummary(){
  const controls=$("reportPeriod");controls.disabled=true;
@@ -37,40 +38,105 @@ async function loadSalesSummary(){
  catch(error){$("reportError").textContent=error.message||"Could not load sales summary.";}
  finally{controls.disabled=false;}
 }
-async function loadCustomerDirectory(){
- if(customerDirectoryBusy)return;customerDirectoryBusy=true;const button=$("loadCustomerData");if(button){button.disabled=true;button.textContent="Loading…";}
- try{const data=await request("customer-directory");customerDirectory=data.customers||[];customerDirectoryLoaded=true;$("customerRows").dataset.loaded="true";$("customerSearch").disabled=false;$("exportCustomers").disabled=false;$("customerSummary").textContent=customerDirectory.length+" recorded customers";renderCustomers();if(button)button.hidden=true;}
- catch(error){$("customerRows").innerHTML='<tr><td class="empty-row" colspan="6">'+esc(error.message||"Unable to load customer data.")+'</td></tr>';if(button){button.disabled=false;button.textContent="Retry customer data";}}
- finally{customerDirectoryBusy=false;}
-}
-function renderCustomers(){
- if(!customerDirectoryLoaded)return;
- const q=$("customerSearch").value.trim().toLowerCase(),qPhone=q.replace(/\D/g,"");
- const customers=[...customerDirectory].sort((a,b)=>Number(b.spend||0)-Number(a.spend||0));
- const filtered=customers.filter(c=>String(c.name||"").toLowerCase().includes(q)||(qPhone&&phone(c).includes(qPhone)));
- $("customerRows").innerHTML=filtered.map(c=>'<tr><td><strong>'+esc(c.name||"Customer")+'</strong></td><td>'+esc(phone(c)||"—")+'</td><td class="numeric">'+Number(c.orders||0)+'</td><td class="numeric">'+money(c.spend)+'</td><td>'+esc(c.first_order?new Date(c.first_order).toLocaleDateString("en-IN"):"—")+'</td><td>'+esc(c.last_order?new Date(c.last_order).toLocaleDateString("en-IN"):"—")+'</td></tr>').join("")||'<tr><td class="empty-row" colspan="6">No matching customers.</td></tr>';
- $("customerSummary").textContent=customers.length+" recorded customers · "+Number(salesSummary.customers||0)+" customers ordered in this period";
-}
 function renderProducts(){
- const products=[...(salesSummary.products||[])].sort((a,b)=>Number(b.sales||0)-Number(a.sales||0)||Number(b.quantity||0)-Number(a.quantity||0));
- $("productRows").innerHTML=products.map(p=>'<tr><td><strong>'+esc(p.name||"Unnamed product")+'</strong></td><td class="numeric">'+Number(p.quantity||0).toLocaleString("en-IN")+'</td><td class="numeric">'+Number(p.orders||0).toLocaleString("en-IN")+'</td><td class="numeric">'+money(p.sales)+'</td><td class="numeric">'+money(Number(p.quantity||0)?Number(p.sales||0)/Number(p.quantity||0):0)+'</td></tr>').join("")||'<tr><td class="empty-row" colspan="5">No product sales in this period.</td></tr>';
+ const products=[...(salesSummary.products||[])].sort((a,b)=>Number(b.quantity||0)-Number(a.quantity||0)||Number(b.sales||0)-Number(a.sales||0));
+ const maxUnits=Math.max(0,...products.map(p=>Number(p.quantity||0)));
+ const winners=products.filter(p=>Number(p.quantity||0)===maxUnits&&maxUnits>0);
+ const fmtHour=h=>String(Number(h||0)).padStart(2,"0")+":00";
+ const dayRows=p=>(p.weekday_sales||[]).slice().sort((a,b)=>Number(b.units||0)-Number(a.units||0));
+ const hourlyRows=p=>(p.hourly_sales||[]).slice().sort((a,b)=>Number(b.units||0)-Number(a.units||0));
+ const cards=products.map((p,i)=>{
+  const best=dayRows(p),hours=hourlyRows(p),peak=p.peak_hour||hours[0],top=best[0];
+  const weekday=best.slice().sort((a,b)=>Number(a.dow)-Number(b.dow));
+  const hourBars=hours.slice().sort((a,b)=>Number(a.hour)-Number(b.hour));
+  const maxDay=Math.max(1,...weekday.map(d=>Number(d.units||0))),maxHour=Math.max(1,...hourBars.map(d=>Number(d.units||0)));
+  const bestDays=(p.best_days||best.slice(0,3)).map(d=>esc(d.day)+" · "+Number(d.units||0)+" units").join("  |  ");
+  const isTop=winners.includes(p);
+  return '<details class="product-performance-card"'+(i===0?'':'')+'><summary><span class="product-rank">'+String(i+1).padStart(2,"0")+'</span><span class="product-main"><strong>'+esc(p.name||"Unnamed product")+'</strong><small>'+Number(p.orders||0).toLocaleString("en-IN")+' orders · '+Number(p.quantity||0).toLocaleString("en-IN")+' units</small></span><span class="product-revenue"><strong>'+money(p.sales)+'</strong><small>Sales</small></span><span class="product-expand" aria-hidden="true">⌄</span></summary><div class="product-insight-body"><div class="product-mini-kpis"><div><small>Units sold</small><strong>'+Number(p.quantity||0).toLocaleString("en-IN")+'</strong></div><div><small>Orders</small><strong>'+Number(p.orders||0).toLocaleString("en-IN")+'</strong></div><div><small>Avg. units / order</small><strong>'+Number(p.avg_units_per_order||0).toFixed(1)+'</strong></div><div><small>Avg. price / unit</small><strong>'+money(p.avg_unit_price)+'</strong></div></div><div class="product-insight-highlights">'+(isTop?'<span class="product-insight-tag">Top seller · '+maxUnits+' units</span>':'')+(top?'<span class="product-insight-tag">Best day · '+esc(top.day)+' ('+Number(top.units||0)+' units)</span>':'')+(peak?'<span class="product-insight-tag">Peak hour · '+fmtHour(peak.hour)+' ('+Number(peak.units||0)+' units)</span>':'')+'</div><div class="product-insight-grid"><section><h3>Performance by day</h3><div class="product-bars">'+weekday.map(d=>'<div class="product-bar-row"><span>'+esc(d.day)+'</span><div class="product-bar-track"><i style="width:'+Math.max(0,Math.min(100,100*Number(d.units||0)/maxDay))+'%"></i></div><b>'+Number(d.units||0)+'</b></div>').join("")+'</div></section><section><h3>Performance by hour</h3><div class="product-bars">'+hourBars.map(d=>'<div class="product-bar-row"><span>'+fmtHour(d.hour)+'</span><div class="product-bar-track"><i style="width:'+Math.max(0,Math.min(100,100*Number(d.units||0)/maxHour))+'%"></i></div><b>'+Number(d.units||0)+'</b></div>').join("")+'</div></section></div><p class="product-best-days">Strongest days: '+(bestDays||"Not enough data")+'</p></div></details>';
+ }).join("");
+ $("productCards").innerHTML=cards||'<div class="empty-row">No product sales in this period.</div>';
+ $("productTopSellers").innerHTML=winners.length?'<strong>Best-selling'+(winners.length>1?' products':' product')+' this period:</strong> '+winners.map(p=>esc(p.name)).join(" · ")+' <span>('+maxUnits+' units each)</span>':'No product sales in this period.';
 }
 function renderSales(){
  $("rSales").textContent=money(salesSummary.sales);$("rOrders").textContent=Number(salesSummary.orders||0).toLocaleString("en-IN");$("rCustomers").textContent=Number(salesSummary.customers||0).toLocaleString("en-IN");
- renderProducts();renderCustomers();
+ renderProducts();
 }
-function render(){renderSales();}
+
+function renderMenuIntelligence(){
+ const m=analyticsData?.menu_intelligence;
+ if(!m)return;
+ const products=m.products||[],categories=m.categories||[],summary=m.summary||{};
+ const fmtDate=v=>v?new Date(v+"T12:00:00+05:30").toLocaleDateString("en-IN"):"—";
+ const pct=v=>v===null||v===undefined?"—":(Number(v)>0?"+":"")+Number(v).toFixed(1)+"%";
+ const statusLabel={inactive:"Previously selling · now idle",declining:"Declining",growing:"Growing",new:"New product",emerging:"Emerging",steady:"Steady",no_comparison:"No comparison"};
+ const statusTag=s=>'<span class="mi-status '+esc(s)+'">'+esc(statusLabel[s]||s)+'</span>';
+ const comparison=m.comparison;
+ $("menuComparisonLabel").textContent=comparison?"Comparing "+fmtDate(comparison.from)+"–"+fmtDate(comparison.to)+" with the immediately preceding equal-length period. New products have their first recorded sale in the last 14 days.":"Select a bounded period to compare it with the immediately preceding equal-length period. New products have their first recorded sale in the last 14 days.";
+ $("miGrowing").textContent=comparison?Number(summary.growing||0):"—";
+ $("miDeclining").textContent=comparison?Number(summary.declining||0):"—";
+ $("miInactive").textContent=comparison?Number(summary.inactive||0):"—";
+ $("miNew").textContent=Number(summary.new||0);
+ $("miCategoryRows").innerHTML=categories.map(x=>{
+  const items=x.products||[];
+  const productRows=items.map(p=>'<tr><td><strong>'+esc(p.name)+'</strong></td><td class="numeric">'+Number(p.units||0).toLocaleString("en-IN")+'</td><td class="numeric">'+Number(p.orders||0).toLocaleString("en-IN")+'</td><td class="numeric">'+money(p.sales)+'</td><td class="numeric">'+(p.change_percent===null||p.change_percent===undefined?"—":pct(p.change_percent))+'</td><td>'+fmtDate(p.last_sale)+'</td></tr>').join("");
+  return '<tr class="mi-category-row"><td colspan="7"><details class="mi-category-details"><summary><span class="mi-category-summary"><strong>'+esc(x.category)+'</strong><span>'+Number(x.product_count||0)+' products</span><span>'+Number(x.units||0).toLocaleString("en-IN")+' units</span><span>'+Number(x.orders||0).toLocaleString("en-IN")+' orders</span><b>'+money(x.sales)+'</b><span>'+Number(x.sales_share||0).toFixed(1)+'% share</span><span>'+pct(x.sales_change_percent)+'</span></span></summary><div class="mi-category-expanded"><div class="mi-category-metrics"><article><small>Average order value</small><strong>'+money(x.average_order_value)+'</strong></article><article><small>Average selling price / unit</small><strong>'+money(x.average_unit_price)+'</strong></article><article><small>Previous-period units</small><strong>'+Number(x.previous_units||0).toLocaleString("en-IN")+'</strong></article><article><small>Previous-period sales</small><strong>'+money(x.previous_sales)+'</strong></article></div><p class="mi-category-top">'+(x.top_product?'<strong>Top product:</strong> '+esc(x.top_product)+' · '+Number(x.top_product_units||0)+' units':'No top product in this period')+'</p><div class="simple-table-wrap"><table class="simple-table"><thead><tr><th>Product</th><th class="numeric">Units</th><th class="numeric">Orders</th><th class="numeric">Sales</th><th class="numeric">Change</th><th>Last sold</th></tr></thead><tbody>'+ (productRows||'<tr><td colspan="6" class="empty-row">No product sales recorded.</td></tr>')+'</tbody></table></div></div></details></td></tr>';
+ }).join("")||'<tr><td class="empty-row" colspan="7">No category sales found.</td></tr>';
+ const attention=products.filter(x=>["inactive","declining","new","emerging"].includes(x.movement)).sort((a,b)=>({inactive:0,declining:1,new:2,emerging:3}[a.movement]-({inactive:0,declining:1,new:2,emerging:3}[b.movement]))||Number(b.previous_units||0)-Number(a.previous_units||0));
+ const actions={inactive:"Check availability, visibility and pricing; consider pausing",declining:"Review price, quality and placement; test an enhancement",new:"Monitor launch performance and collect feedback",emerging:"Promote carefully and monitor repeat demand"};
+ $("miAttentionRows").innerHTML=attention.map(x=>'<tr><td><strong>'+esc(x.name)+'</strong></td><td>'+esc(x.category)+'</td><td>'+statusTag(x.movement)+'</td><td>'+esc(actions[x.movement]||"Review")+'</td><td class="numeric">'+Number(x.units||0)+'</td><td class="numeric">'+Number(x.previous_units||0)+'</td><td class="numeric">'+pct(x.change_percent)+'</td><td>'+fmtDate(x.last_sale)+'</td></tr>').join("")||'<tr><td class="empty-row" colspan="8">No products currently need attention in this comparison.</td></tr>';
+ const best=products.filter(x=>Number(x.units||0)>0).sort((a,b)=>Number(b.units||0)-Number(a.units||0)||Number(b.sales||0)-Number(a.sales||0)).slice(0,30);
+ $("miBestRows").innerHTML=best.map(x=>'<tr><td><strong>'+esc(x.name)+'</strong></td><td>'+esc(x.category)+'</td><td class="numeric">'+Number(x.units||0)+'</td><td class="numeric">'+Number(x.orders||0)+'</td><td class="numeric">'+money(x.sales)+'</td><td>'+fmtDate(x.first_sale)+'</td></tr>').join("")||'<tr><td class="empty-row" colspan="6">No product sales found.</td></tr>';
+ $("exportMenuIntelligence").disabled=false;
+}
+function render(){renderSales();renderAnalytics();renderMenuIntelligence();}
+function renderAnalytics(){
+ if(!analyticsData)return;
+ const a=analyticsData;
+ $("aUnique").textContent=Number(a.unique_customers||0).toLocaleString("en-IN");
+ $("aAvgVisit").textContent=money(a.average_visit_value||0);
+ $("aRepeat").textContent=Number(a.repeat_customers_in_period||0).toLocaleString("en-IN");
+ $("aOneTime").textContent=Number(a.one_time_customers_in_period||0).toLocaleString("en-IN");
+ $("aVisits").textContent=Number(a.total_visits_in_period||0).toLocaleString("en-IN");
+ $("aNew").textContent=Number(a.new_customers_in_period||0).toLocaleString("en-IN");
+ const peak=a.peak_hour;$("aPeak").textContent=peak?String(peak.hour).padStart(2,"0")+":00":"—";$("aPeakMeta").textContent=peak?Number(peak.orders||0)+" orders · "+money(peak.sales):"No orders in this period";
+ const days=a.weekday_details||[],max=Math.max(1,...days.map(d=>Number(d.orders||0)));
+ const dayCards=days.map(d=>{
+  const hours=d.hourly||[],maxHour=Math.max(1,...hours.map(x=>Number(x.orders||0))),products=d.top_products||[],peak=d.peak_hour;
+  const first=d.first_order?new Date(d.first_order).toLocaleTimeString("en-IN",{hour:"2-digit",minute:"2-digit"}):"—",last=d.last_order?new Date(d.last_order).toLocaleTimeString("en-IN",{hour:"2-digit",minute:"2-digit"}):"—";
+  return '<details class="weekday-insight-card"><summary><span class="weekday-card-name">'+esc(d.day)+'</span><span class="weekday-summary-bar"><i style="width:'+Math.max(0,Math.min(100,100*Number(d.orders||0)/max))+'%"></i></span><span class="weekday-summary-sales">'+money(d.sales)+'</span><span class="weekday-summary-value">'+Number(d.orders||0)+' orders</span><span class="weekday-chevron">⌄</span></summary><div class="weekday-insight-body"><div class="weekday-kpis"><div><small>Sales</small><strong>'+money(d.sales)+'</strong></div><div><small>Orders</small><strong>'+Number(d.orders||0)+'</strong></div><div><small>Avg. spend / visit</small><strong>'+money(d.average_visit_value)+'</strong></div><div><small>Unique customers</small><strong>'+Number(d.customers||0)+'</strong></div></div><div class="weekday-extra"><span>First order · '+first+'</span><span>Last order · '+last+'</span>'+(peak?'<span>Peak hour · '+String(peak.hour).padStart(2,"0")+':00 ('+peak.orders+' orders)</span>':'')+'</div><div class="weekday-detail-grid"><section><h3>Hourly order activity</h3><div class="weekday-hour-bars">'+hours.map(x=>'<div class="weekday-hour-row"><span>'+String(x.hour).padStart(2,"0")+':00</span><div><i style="width:'+Math.max(0,Math.min(100,100*Number(x.orders||0)/maxHour))+'%"></i></div><b>'+Number(x.orders||0)+'</b></div>').join("")+'</div></section><section><h3>Top products</h3><div class="weekday-top-products">'+products.map((p,i)=>'<div><span>'+(i+1)+'. '+esc(p.name)+'</span><b>'+Number(p.units||0)+' units</b><small>'+Number(p.orders||0)+' orders · '+money(p.sales)+'</small></div>').join("")+'</div></section></div></div></details>';
+ }).join("");
+ $("weekdayChart").innerHTML=dayCards||'<p class="empty-row">No weekday data.</p>';
+ $("analyticsCustomerRows").innerHTML=(a.customers||[]).slice(0,250).map(c=>'<tr><td data-sort-value="'+esc(c.name||"Customer")+'"><strong>'+esc(c.name||"Customer")+'</strong></td><td data-sort-value="'+esc(c.phone)+'">'+esc(c.phone)+'</td><td class="numeric" data-sort-value="'+Number(c.visit_count||0)+'">'+Number(c.visit_count||0)+'</td><td class="numeric" data-sort-value="'+Number(c.orders||0)+'">'+Number(c.orders||0)+'</td><td class="numeric" data-sort-value="'+Number(c.spend||0)+'">'+money(c.spend)+'</td><td class="numeric" data-sort-value="'+Number(c.average_visit_value||0)+'">'+money(c.average_visit_value)+'</td><td data-sort-value="'+(c.last_order?Date.parse(c.last_order):0)+'">'+esc(c.last_order?new Date(c.last_order).toLocaleDateString("en-IN"):"—")+'</td></tr>').join("")||'<tr><td class="empty-row" colspan="7">No customer data.</td></tr>';
+}
+
+const tableSortState=new Map();
+function sortReportTable(table,th){
+ const tbody=table.tBodies[0],index=[...th.parentElement.children].indexOf(th),type=th.dataset.sort||"text",key=table.id+":"+index,dir=tableSortState.get(key)==="asc"?"desc":"asc";
+ tableSortState.set(key,dir);
+ const rows=[...tbody.rows].filter(row=>!row.querySelector(".empty-row"));
+ rows.sort((a,b)=>{const av=a.cells[index]?.dataset.sortValue??a.cells[index]?.textContent??"",bv=b.cells[index]?.dataset.sortValue??b.cells[index]?.textContent??"";const cmp=type==="number"||type==="date"?Number(av||0)-Number(bv||0):String(av).localeCompare(String(bv),undefined,{numeric:true,sensitivity:"base"});return dir==="asc"?cmp:-cmp;});
+ rows.forEach(row=>tbody.append(row));
+ table.querySelectorAll("th[data-sort] .sort-indicator").forEach(el=>el.textContent="↕");
+ const indicator=th.querySelector(".sort-indicator");if(indicator)indicator.textContent=dir==="asc"?"↑":"↓";
+}
+document.querySelectorAll(".sortable-table th[data-sort]").forEach(th=>{const button=th.querySelector("button");if(button)button.addEventListener("click",()=>sortReportTable(th.closest("table"),th));else th.addEventListener("click",()=>sortReportTable(th.closest("table"),th));});
+
 function csvDownload(filename,rows){
  const csv=rows.map(row=>row.map(value=>'"'+String(value??"").replace(/"/g,'""')+'"').join(",")).join("\r\n");
  const blob=new Blob(["\ufeff"+csv],{type:"text/csv;charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=filename;document.body.append(a);a.click();a.remove();URL.revokeObjectURL(url);
 }
-$("reportPeriod").addEventListener("change",()=>{const custom=$("reportPeriod").value==="custom";$("fromWrap").hidden=!custom;$("toWrap").hidden=!custom;loadSalesSummary();});
-["reportFrom","reportTo"].forEach(id=>$(id).addEventListener("change",loadSalesSummary));
-$("loadCustomerData").addEventListener("click",loadCustomerDirectory);
-$("customerSearch").disabled=true;$("exportCustomers").disabled=true;
-$("customerSearch").addEventListener("input",renderCustomers);
+document.querySelectorAll(".report-jump-nav a").forEach(link=>link.addEventListener("click",event=>{const target=document.querySelector(link.getAttribute("href"));if(target&&target.tagName==="DETAILS"){target.open=true;setTimeout(()=>target.scrollIntoView({behavior:"smooth",block:"start"}),0);}}));
+$("reportPeriod").addEventListener("change",()=>{const custom=$("reportPeriod").value==="custom";$("fromWrap").hidden=!custom;$("toWrap").hidden=!custom;});
+
 $("reportRefresh").addEventListener("click",load);
-$("reportLogout").addEventListener("click",()=>{localStorage.removeItem(TOKEN_KEY);location.href="orders.html";});
-$("exportCustomers").addEventListener("click",()=>csvDownload("TCC-customer-data.csv",[["Name","Mobile","Orders","Total spend","First order","Last order"],...customerDirectory.map(c=>[c.name,phone(c),c.orders,c.spend,c.first_order,c.last_order])]));
+$("reportLogout").addEventListener("click",()=>{localStorage.removeItem(TOKEN_KEY);sessionStorage.removeItem(REPORT_CACHE_KEY);location.href="orders.html";});
 $("exportProducts").addEventListener("click",()=>csvDownload("TCC-product-wise-sales.csv",[["Product","Units sold","Orders","Sales","Average per unit"],...(salesSummary.products||[]).map(p=>[p.name,p.quantity,p.orders,p.sales,Number(p.quantity||0)?Number(p.sales||0)/Number(p.quantity||0):0])]));
-load();
+
+$("exportMenuIntelligence").addEventListener("click",()=>{
+ const m=analyticsData?.menu_intelligence;if(!m)return;
+ const rows=[["Category","Product","Units current","Orders current","Sales current","Units previous","Orders previous","Sales previous","Change %","Movement","First sale","Last sale"],
+ ...(m.products||[]).map(x=>[x.category,x.name,x.units,x.orders,x.sales,x.previous_units,x.previous_orders,x.previous_sales,x.change_percent,x.movement,x.first_sale,x.last_sale])];
+ csvDownload("TCC-product-menu-intelligence.csv",rows);
+});
+
+$("reportUpdated").textContent="Reports not loaded yet. Select a period and click Fetch Latest Data.";restoreReportCache();$("productRows").innerHTML="<tr><td class=\"empty-row\" colspan=\"5\">Click Fetch Latest Data to load product sales.</td></tr>";$("exportProducts").disabled=true;
