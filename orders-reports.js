@@ -125,7 +125,8 @@ $("reportPeriod").addEventListener("change",()=>{const custom=$("reportPeriod").
 
 $("reportRefresh").addEventListener("click",load);
 $("reportLogout").addEventListener("click",()=>{localStorage.removeItem(TOKEN_KEY);sessionStorage.removeItem(REPORT_CACHE_KEY);location.href="orders.html";});
-$("exportProducts").addEventListener("click",()=>csvDownload("TCC-product-wise-sales.csv",[["Product","Units sold","Orders","Sales","Average per unit"],...(salesSummary.products||[]).map(p=>[p.name,p.quantity,p.orders,p.sales,Number(p.quantity||0)?Number(p.sales||0)/Number(p.quantity||0):0])]));\n
+$("exportProducts").addEventListener("click",()=>csvDownload("TCC-product-wise-sales.csv",[["Product","Units sold","Orders","Sales","Average per unit"],...(salesSummary.products||[]).map(p=>[p.name,p.quantity,p.orders,p.sales,Number(p.quantity||0)?Number(p.sales||0)/Number(p.quantity||0):0])]));
+
 $("exportMenuIntelligence").addEventListener("click",()=>{
  const m=analyticsData?.menu_intelligence;if(!m)return;
  const rows=[["Category","Product","Units current","Orders current","Sales current","Units previous","Orders previous","Sales previous","Change %","Movement","First sale","Last sale"],
