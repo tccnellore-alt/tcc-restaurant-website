@@ -106,9 +106,56 @@ function renderAnalytics(){
   return '<details class="weekday-insight-card"><summary><span class="weekday-card-name">'+esc(d.day)+'</span><span class="weekday-summary-bar"><i style="width:'+Math.max(0,Math.min(100,100*Number(d.orders||0)/max))+'%"></i></span><span class="weekday-summary-sales">'+money(d.sales)+'</span><span class="weekday-summary-value">'+Number(d.orders||0)+' orders</span><span class="weekday-chevron">⌄</span></summary><div class="weekday-insight-body"><div class="weekday-kpis"><div><small>Sales</small><strong>'+money(d.sales)+'</strong></div><div><small>Orders</small><strong>'+Number(d.orders||0)+'</strong></div><div><small>Avg. spend / visit</small><strong>'+money(d.average_visit_value)+'</strong></div><div><small>Unique customers</small><strong>'+Number(d.customers||0)+'</strong></div></div><div class="weekday-extra"><span>First order · '+first+'</span><span>Last order · '+last+'</span>'+(peak?'<span>Peak hour · '+String(peak.hour).padStart(2,"0")+':00 ('+peak.orders+' orders)</span>':'')+'</div><div class="weekday-detail-grid"><section><h3>Hourly order activity</h3><div class="weekday-hour-bars">'+hours.map(x=>'<div class="weekday-hour-row"><span>'+String(x.hour).padStart(2,"0")+':00</span><div><i style="width:'+Math.max(0,Math.min(100,100*Number(x.orders||0)/maxHour))+'%"></i></div><b>'+Number(x.orders||0)+'</b></div>').join("")+'</div></section><section><h3>Top products</h3><div class="weekday-top-products">'+products.map((p,i)=>'<div><span>'+(i+1)+'. '+esc(p.name)+'</span><b>'+Number(p.units||0)+' units</b><small>'+Number(p.orders||0)+' orders · '+money(p.sales)+'</small></div>').join("")+'</div></section></div></div></details>';
  }).join("");
  $("weekdayChart").innerHTML=dayCards||'<p class="empty-row">No weekday data.</p>';
- $("analyticsCustomerRows").innerHTML=(a.customers||[]).slice(0,250).map(c=>'<tr><td data-sort-value="'+esc(c.name||"Customer")+'"><strong>'+esc(c.name||"Customer")+'</strong></td><td data-sort-value="'+esc(c.phone)+'">'+esc(c.phone)+'</td><td class="numeric" data-sort-value="'+Number(c.visit_count||0)+'">'+Number(c.visit_count||0)+'</td><td class="numeric" data-sort-value="'+Number(c.orders||0)+'">'+Number(c.orders||0)+'</td><td class="numeric" data-sort-value="'+Number(c.spend||0)+'">'+money(c.spend)+'</td><td class="numeric" data-sort-value="'+Number(c.average_visit_value||0)+'">'+money(c.average_visit_value)+'</td><td data-sort-value="'+(c.last_order?Date.parse(c.last_order):0)+'">'+esc(c.last_order?new Date(c.last_order).toLocaleDateString("en-IN"):"—")+'</td></tr>').join("")||'<tr><td class="empty-row" colspan="7">No customer data.</td></tr>';
+ $("analyticsCustomerRows").innerHTML=(a.customers||[]).slice(0,250).map(c=>'<tr class="analytics-customer-row" data-phone="'+esc(phone(c))+'" tabindex="0" role="button" aria-expanded="false"><td data-sort-value="'+esc(c.name||"Customer")+'"><strong>'+esc(c.name||"Customer")+'</strong><small class="customer-row-hint"> · View full profile</small></td><td data-sort-value="'+esc(c.phone)+'">'+esc(c.phone)+'</td><td class="numeric" data-sort-value="'+Number(c.visit_count||0)+'">'+Number(c.visit_count||0)+'</td><td class="numeric" data-sort-value="'+Number(c.orders||0)+'">'+Number(c.orders||0)+'</td><td class="numeric" data-sort-value="'+Number(c.spend||0)+'">'+money(c.spend)+'</td><td class="numeric" data-sort-value="'+Number(c.average_visit_value||0)+'">'+money(c.average_visit_value)+'</td><td data-sort-value="'+(c.last_order?Date.parse(c.last_order):0)+'">'+esc(c.last_order?new Date(c.last_order).toLocaleDateString("en-IN"):"—")+'</td></tr>').join("")||'<tr><td class="empty-row" colspan="7">No customer data.</td></tr>';
+ bindCustomerInsightRows(a.customers||[]);
 }
 
+let expandedInsightPhone="";
+function bindCustomerInsightRows(customers){
+ const tbody=$("analyticsCustomerRows");
+ tbody.querySelectorAll(".analytics-customer-row").forEach(row=>{
+  const activate=()=>toggleCustomerInsight(row.dataset.phone,customers);
+  row.addEventListener("click",activate);
+  row.addEventListener("keydown",event=>{if(event.key==="Enter"||event.key===" "){event.preventDefault();activate();}});
+ });
+}
+function toggleCustomerInsight(rawPhone,customers){
+ const normalized=String(rawPhone||"").replace(/\\D/g,"").replace(/^91(?=\\d{10}$)/,"");
+ expandedInsightPhone=expandedInsightPhone===normalized?"":normalized;
+ const tbody=$("analyticsCustomerRows");
+ tbody.querySelectorAll(".customer-insight-detail-row").forEach(row=>row.remove());
+ tbody.querySelectorAll(".analytics-customer-row").forEach(row=>row.setAttribute("aria-expanded",String(row.dataset.phone===expandedInsightPhone)));
+ if(!expandedInsightPhone)return;
+ const customer=customers.find(c=>String(c.phone||"").replace(/\\D/g,"").replace(/^91(?=\\d{10}$)/,"")===normalized);
+ const source=[...tbody.querySelectorAll(".analytics-customer-row")].find(row=>row.dataset.phone===normalized);
+ if(!customer||!source)return;
+ const visits=customer.visits||[];
+ const dates=visits.map(v=>new Date(v.visit_start||v.date+"T12:00:00")).filter(d=>Number.isFinite(d.getTime())).sort((a,b)=>a-b);
+ const gaps=dates.slice(1).map((d,i)=>(d-dates[i])/3600000);
+ const avgGap=gaps.length?(gaps.reduce((a,b)=>a+b,0)/gaps.length).toFixed(1)+" hours":"—";
+ const detail=document.createElement("tr");detail.className="customer-insight-detail-row";
+ const cell=document.createElement("td");cell.colSpan=7;
+ const panel=document.createElement("section");panel.className="customer-insight-panel";
+ const heading=document.createElement("div");heading.className="customer-insight-heading";
+ const identity=document.createElement("div");const name=document.createElement("strong");name.textContent=customer.name||"Guest";const mobile=document.createElement("small");mobile.textContent=customer.phone||"";identity.append(name,mobile);
+ const close=document.createElement("button");close.type="button";close.textContent="Close ×";close.className="customer-insight-close";close.addEventListener("click",()=>{expandedInsightPhone="";detail.remove();source.setAttribute("aria-expanded","false");});
+ heading.append(identity,close);panel.append(heading);
+ const kpis=document.createElement("div");kpis.className="customer-insight-kpis";
+ const fav=(customer.favourite_products||[]).slice(0,3).map(p=>p.name+" ("+p.quantity+")").join(", ")||"Not available";
+ [["Visits",customer.visit_count||0],["Orders",customer.orders||0],["Lifetime spend",money(customer.spend)],["Average spend / visit",money(customer.average_visit_value)],["Average gap",avgGap],["First visit",dates[0]?dates[0].toLocaleDateString("en-IN"):"—"],["Last visit",dates.length?dates[dates.length-1].toLocaleString("en-IN"):"—"],["Favourite products",fav]].forEach(([label,value])=>{const box=document.createElement("div");box.className="customer-insight-stat";const l=document.createElement("small");l.textContent=label;const v=document.createElement("strong");v.textContent=String(value);box.append(l,v);kpis.append(box);});
+ panel.append(kpis);
+ const visitsTitle=document.createElement("h3");visitsTitle.textContent="Complete visit history";panel.append(visitsTitle);
+ visits.slice().sort((a,b)=>Number(b.visit_number||0)-Number(a.visit_number||0)).forEach(v=>{
+  const card=document.createElement("details");card.className="customer-insight-visit";
+  const summary=document.createElement("summary");const label=document.createElement("strong");const date=new Date(v.visit_start||v.date+"T12:00:00");label.textContent="Visit "+Number(v.visit_number||0)+" · "+date.toLocaleString("en-IN",{day:"2-digit",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"});
+  const total=document.createElement("span");total.textContent=money(v.spend)+" · "+Number(v.orders||0)+" order(s)";summary.append(label,total);card.append(summary);
+  const tables=document.createElement("p");tables.textContent="Table(s): "+((v.tables||[]).join(", ")||"Not recorded");card.append(tables);
+  (v.order_details||[]).forEach(o=>{const line=document.createElement("div");line.className="customer-insight-order";const title=document.createElement("strong");title.textContent=(o.order_number||"Order")+" · "+(o.time?new Date(o.time).toLocaleTimeString("en-IN",{hour:"2-digit",minute:"2-digit"}):"")+" · "+money(o.total);const products=document.createElement("p");products.textContent=(o.products||[]).map(p=>(p.quantity||1)+" × "+p.name).join(", ");line.append(title,products);card.append(line);});
+  panel.append(card);
+ });
+ const link=document.createElement("a");link.className="customer-insight-directory-link";link.href="customers.html";link.textContent="Open Customer Directory ↗";panel.append(link);
+ cell.append(panel);detail.append(cell);source.after(detail);
+}
 const tableSortState=new Map();
 function sortReportTable(table,th){
  const tbody=table.tBodies[0],index=[...th.parentElement.children].indexOf(th),type=th.dataset.sort||"text",key=table.id+":"+index,dir=tableSortState.get(key)==="asc"?"desc":"asc";
