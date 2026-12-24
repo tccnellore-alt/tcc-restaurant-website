@@ -149,7 +149,7 @@ with params as (
   when 'Two Cups, One Date' then 'TCC Combos'
   when 'Sweet Heat Sharing Box' then 'TCC Combos'
   else 'Other / Not on current menu' end category,
- case btrim(coalesce(x.value->>'name',''))
+ regexp_replace(case btrim(coalesce(x.value->>'name',''))
   when 'Roasted Broccoli AOP' then 'Broccoli AOP'
   when 'Penne Alfredo ✦ TCC SPECIAL' then 'Penne Alfredo'
   when 'Moist Chocolate Slice ✦ TCC SPECIAL' then 'Moist Chocolate Slice'
@@ -158,7 +158,7 @@ with params as (
   when 'Penne Arrabbiata ✦ TCC SPECIAL' then 'Penne Arrabbiata'
   when 'DAVIDOFF COFFEE' then 'DAVIDOFF Fine Aroma'
   else coalesce(nullif(btrim(x.value->>'name'),''),'Unnamed product')
- end name,
+ end, E'\\\\s*✦\\\\s*TCC SPECIAL$', '') name,
  case when coalesce(x.value->>'quantity','') ~ '^[0-9]+([.][0-9]+)?$' then (x.value->>'quantity')::numeric else 1 end units,
  case when coalesce(x.value->>'unit_price','') ~ '^[0-9]+([.][0-9]+)?$' then (x.value->>'unit_price')::numeric else 0 end unit_price
  from source_orders r cross join lateral jsonb_array_elements(coalesce(r.items,'[]'::jsonb)) x(value)
