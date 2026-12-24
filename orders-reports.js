@@ -71,7 +71,7 @@ function renderMenuIntelligence(){
  const statusLabel={inactive:"Previously selling · now idle",declining:"Declining",growing:"Growing",new:"New product",emerging:"Emerging",steady:"Steady",no_comparison:"No comparison"};
  const statusTag=s=>'<span class="mi-status '+esc(s)+'">'+esc(statusLabel[s]||s)+'</span>';
  const comparison=m.comparison;
- $("menuComparisonLabel").textContent=comparison?"Weekly view: "+fmtDate(comparison.from)+"–"+fmtDate(comparison.to)+" vs the previous 7 days ("+fmtDate(new Date(comparison.from+"T12:00:00+05:30").getTime()-86400000).toISOString().slice(0,10)+" start). New means first recorded sale in the last 7 days.":"Select a 7-day period to compare it with the previous 7 days. New means first recorded sale in the last 7 days.";
+ $("menuComparisonLabel").textContent=comparison?"Comparing "+fmtDate(comparison.from)+"–"+fmtDate(comparison.to)+" with the immediately preceding equal-length period. New products have their first recorded sale in the last 7 days.":"Select a bounded period to compare it with the immediately preceding equal-length period. New products have their first recorded sale in the last 7 days.";
  $("miGrowing").textContent=comparison?Number(summary.growing||0):"—";
  $("miDeclining").textContent=comparison?Number(summary.declining||0):"—";
  $("miInactive").textContent=comparison?Number(summary.inactive||0):"—";
