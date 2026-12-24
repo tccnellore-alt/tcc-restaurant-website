@@ -160,9 +160,9 @@ const tableSortState=new Map();
 function sortReportTable(table,th){
  const tbody=table.tBodies[0],index=[...th.parentElement.children].indexOf(th),type=th.dataset.sort||"text",key=table.id+":"+index,dir=tableSortState.get(key)==="asc"?"desc":"asc";
  tableSortState.set(key,dir);
- const rows=[...tbody.rows].filter(row=>!row.querySelector(".empty-row"));
+ const rows=[...tbody.querySelectorAll(".analytics-customer-row")];
  rows.sort((a,b)=>{const av=a.cells[index]?.dataset.sortValue??a.cells[index]?.textContent??"",bv=b.cells[index]?.dataset.sortValue??b.cells[index]?.textContent??"";const cmp=type==="number"||type==="date"?Number(av||0)-Number(bv||0):String(av).localeCompare(String(bv),undefined,{numeric:true,sensitivity:"base"});return dir==="asc"?cmp:-cmp;});
- rows.forEach(row=>tbody.append(row));
+ const detail=tbody.querySelector(".customer-insight-detail-row");rows.forEach(row=>{tbody.append(row);if(detail&&row.dataset.phone===expandedInsightPhone)row.after(detail);});
  table.querySelectorAll("th[data-sort] .sort-indicator").forEach(el=>el.textContent="↕");
  const indicator=th.querySelector(".sort-indicator");if(indicator)indicator.textContent=dir==="asc"?"↑":"↓";
 }
