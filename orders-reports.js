@@ -75,7 +75,7 @@ function renderMenuIntelligence(){
  $("miGrowing").textContent=comparison?Number(summary.growing||0):"—";
  $("miDeclining").textContent=comparison?Number(summary.declining||0):"—";
  $("miInactive").textContent=comparison?Number(summary.inactive||0):"—";
- $("miNew").textContent=comparison?Number(summary.new||0):"—";
+ $("miNew").textContent=Number(summary.new||0);
  $("miCategoryRows").innerHTML=categories.map(x=>'<tr><td><strong>'+esc(x.category)+'</strong></td><td class="numeric">'+Number(x.units||0).toLocaleString("en-IN")+'</td><td class="numeric">'+Number(x.orders||0).toLocaleString("en-IN")+'</td><td class="numeric">'+money(x.sales)+'</td><td class="numeric">'+Number(x.sales_share||0).toFixed(1)+'%</td><td class="numeric">'+Number(x.previous_units||0).toLocaleString("en-IN")+'</td><td class="numeric">'+pct(x.sales_change_percent)+'</td></tr>').join("")||'<tr><td class="empty-row" colspan="7">No category sales found.</td></tr>';
  const attention=products.filter(x=>["inactive","declining","new","emerging"].includes(x.movement)).sort((a,b)=>({inactive:0,declining:1,new:2,emerging:3}[a.movement]-({inactive:0,declining:1,new:2,emerging:3}[b.movement]))||Number(b.previous_units||0)-Number(a.previous_units||0));
  const actions={inactive:"Check availability, visibility and pricing; consider pausing",declining:"Review price, quality and placement; test an enhancement",new:"Monitor launch performance and collect feedback",emerging:"Promote carefully and monitor repeat demand"};
