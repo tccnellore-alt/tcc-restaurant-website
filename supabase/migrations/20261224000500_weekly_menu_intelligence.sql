@@ -1,4 +1,4 @@
--- Weekly product intelligence: normalize confirmed historical product renames and define new products by first sale in the last 7 India-local days.
+-- Weekly product intelligence: normalize confirmed historical product renames and define new products by first sale in the last 14 India-local days.
 create or replace function public.tcc_reports_menu_intelligence(p_from_date date default null,p_to_date date default null)
 returns jsonb language sql stable security definer set search_path to 'public','pg_temp'
 as $function$
@@ -175,7 +175,7 @@ with params as (
  select h.category,h.name,coalesce(c.units,0)::numeric current_units,coalesce(c.orders,0)::bigint current_orders,coalesce(c.sales,0)::numeric current_sales,
  coalesce(pr.units,0)::numeric previous_units,coalesce(pr.orders,0)::bigint previous_orders,coalesce(pr.sales,0)::numeric previous_sales,
  h.lifetime_units,h.first_sale,h.last_sale,
- case when h.first_sale between p.today_local-6 and p.today_local and coalesce(c.units,0)>0 then 'new'
+ case when h.first_sale between p.today_local-13 and p.today_local and coalesce(c.units,0)>0 then 'new'
  when p.previous_from is null then 'no_comparison'
  when coalesce(c.units,0)=0 and coalesce(pr.units,0)>0 then 'inactive'
  when coalesce(pr.units,0)=0 and coalesce(c.units,0)>0 then 'emerging'
