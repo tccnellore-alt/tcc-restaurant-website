@@ -21,7 +21,7 @@ with params as (
   when 'Penne Arrabbiata ✦ TCC SPECIAL' then 'Penne Arrabbiata'
   when 'DAVIDOFF COFFEE' then 'DAVIDOFF Fine Aroma'
   else coalesce(nullif(btrim(x.value->>'name'),''),'Unnamed product')
- end, E'\\\\s*✦\\\\s*TCC SPECIAL$', '')
+ end, E'\\s*✦\\s*TCC SPECIAL$', '')
   when 'DAVIDOFF Fine Aroma' then 'DAVIDOFF COFFEE'
   when 'DAVIDOFF Rich Aroma' then 'DAVIDOFF COFFEE'
   when 'DAVIDOFF Espresso 57' then 'DAVIDOFF COFFEE'
@@ -158,7 +158,7 @@ with params as (
   when 'Penne Arrabbiata ✦ TCC SPECIAL' then 'Penne Arrabbiata'
   when 'DAVIDOFF COFFEE' then 'DAVIDOFF Fine Aroma'
   else coalesce(nullif(btrim(x.value->>'name'),''),'Unnamed product')
- end, E'\\\\s*✦\\\\s*TCC SPECIAL$', '') name,
+ end, E'\\s*✦\\s*TCC SPECIAL$', '') name,
  case when coalesce(x.value->>'quantity','') ~ '^[0-9]+([.][0-9]+)?$' then (x.value->>'quantity')::numeric else 1 end units,
  case when coalesce(x.value->>'unit_price','') ~ '^[0-9]+([.][0-9]+)?$' then (x.value->>'unit_price')::numeric else 0 end unit_price
  from source_orders r cross join lateral jsonb_array_elements(coalesce(r.items,'[]'::jsonb)) x(value)
