@@ -125,7 +125,7 @@ function renderAnalytics(){
  const a=analyticsData;
  $("aUnique").textContent=Number(a.unique_customers||0).toLocaleString("en-IN");
  $("aAvgVisit").textContent=money(a.average_visit_value||0);
- $("aRepeat").textContent=Number(a.repeat_customers_in_period||0).toLocaleString("en-IN");
+ $("aRepeat").textContent=Number(a.returning_customers_in_period||0).toLocaleString("en-IN");
  $("aOneTime").textContent=Number(a.one_time_customers_in_period||0).toLocaleString("en-IN");
  $("aVisits").textContent=Number(a.total_visits_in_period||0).toLocaleString("en-IN");
  $("aNew").textContent=Number(a.new_customers_in_period||0).toLocaleString("en-IN");
