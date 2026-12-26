@@ -424,18 +424,18 @@
 
 
 /* Cleaner product rows: keep quantity and name together, with price aligned right. */
-.order-item{align-items:flex-start;gap:14px}
+.order-item{align-items:center;gap:14px}
 .order-item-name{flex:1 1 auto;min-width:0}
-.order-item-heading{display:flex;flex-wrap:nowrap;align-items:flex-start;gap:9px;min-width:0}
+.order-item-heading{display:flex;flex-wrap:nowrap;align-items:center;gap:9px;min-width:0}
 .order-item-description{flex:1 1 0;min-width:0;overflow-wrap:anywhere;line-height:1.35}
-.order-item-quantity{margin-top:0;align-self:flex-start}
-.order-item>strong{flex:0 0 auto;min-width:max-content;padding-top:2px;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.order-item-quantity{margin-top:0;align-self:center}
+.order-item>strong{flex:0 0 auto;min-width:max-content;padding-top:0;align-self:center;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 .item-addons{margin-left:0}
 @media(max-width:520px){
- .order-item{gap:9px;padding:9px 1px}
- .order-item-heading{gap:7px}
+ .order-item{align-items:center;gap:9px;padding:9px 1px}
+ .order-item-heading{align-items:center;gap:7px}
  .order-item-description{line-height:1.35}
- .order-item-quantity{min-width:36px;min-height:29px;padding:3px 6px}.order-item-quantity-number{font-size:18px}
+ .order-item-quantity{min-width:0;min-height:0;padding:0}.order-item-quantity-number{width:30px;height:30px;font-size:16px}
  .order-item>strong{font-size:12px}
 }
 
