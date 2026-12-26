@@ -105,7 +105,7 @@ function addReportSearch(){
  });
 }
 function bindProductSearch(){
- const input=document.getElementById('productSearch'),sort=document.getElementById('productSort');if(!input||!sort)return;
+ const input=document.getElementById('productSearch'),sort=document.getElementById('productSort');if(!input||!sort||input.dataset.bound==='1')return;input.dataset.bound='1';
  const apply=()=>{
   const q=input.value.trim().toLocaleLowerCase(),mode=sort.value;
   const products=[...(salesSummary.products||[])];
