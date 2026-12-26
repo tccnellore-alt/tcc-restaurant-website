@@ -16,6 +16,7 @@ async function request(action,params={}){
 function periodParams(){
  const p=$("reportPeriod").value,today=key(new Date());let from=null,to=null;
  if(p==="today")from=today,to=today;
+ else if(p==="yesterday"){const d=new Date();d.setDate(d.getDate()-1);from=key(d);to=from;}
  else if(["7","30","90"].includes(p)){const d=new Date();d.setDate(d.getDate()-Number(p)+1);from=key(d);to=today;}
  else if(p==="custom"){from=$("reportFrom").value||null;to=$("reportTo").value||today;}
  return {from,to};
