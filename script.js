@@ -142,6 +142,11 @@ const body=document.body,toggle=document.querySelector('[data-toggle]'),close=do
     .tcc-wish-table-field{display:grid;gap:6px;margin:14px 0 12px;padding:12px;border:1px solid rgba(23,60,43,.14);border-radius:12px;background:#fff}
     .tcc-wish-table-field label{color:#173c2b;font:700 12px Arial,sans-serif}
     .tcc-wish-customer-field{margin:0 0 10px;padding:10px 12px}.tcc-wish-customer-field label small{color:#788075;font-weight:400}.tcc-wish-customer-field input{ text-transform:none!important}
+    .tcc-remember-customer{display:flex!important;align-items:center;gap:8px;margin-top:5px;color:#355b43!important;font:700 12px Arial,sans-serif!important}
+    .tcc-wish-table-field .tcc-remember-customer input[type="checkbox"]{width:17px!important;min-width:17px;height:17px;min-height:17px;margin:0;accent-color:#173c2b}
+    .tcc-wish-table-field .tcc-remember-customer-note{color:#788075!important;font:11px/1.4 Arial,sans-serif!important}
+    .tcc-forget-customer{justify-self:start;padding:0;border:0;background:transparent;color:#8a5b39;font:700 11px Arial,sans-serif;text-decoration:underline;cursor:pointer}
+
     .tcc-wish-table-field label span{color:#b33b32}
     .tcc-wish-table-field input{width:100%;box-sizing:border-box;min-height:42px;padding:9px 11px;border:1px solid rgba(23,60,43,.22);border-radius:8px;background:#fffaf0;color:#173c2b;font:600 14px Arial,sans-serif;text-transform:uppercase;outline:none}
     .tcc-wish-table-field input:focus{border-color:#8d7337;box-shadow:0 0 0 2px rgba(141,115,55,.12)}
