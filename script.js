@@ -465,7 +465,7 @@ const body=document.body,toggle=document.querySelector('[data-toggle]'),close=do
   const tccRememberKey='tccCustomerDetailsV1';
   const rememberCustomer=backdrop.querySelector('#tccRememberCustomer');
   const forgetCustomer=backdrop.querySelector('#tccForgetCustomer');
-  const readRememberedCustomer=()=>{try{const value=JSON.parse(localStorage.getItem(tccRememberKey)||'null');return value&&typeof value==='object'?{name:String(value.name||'').slice(0,60),phone:String(value.phone||'').replace(/\\D/g,'').slice(-10)}:null;}catch{return null;}};
+  const readRememberedCustomer=()=>{try{const value=JSON.parse(localStorage.getItem(tccRememberKey)||'null');return value&&typeof value==='object'?{name:String(value.name||'').slice(0,60),phone:String(value.phone||'').replace(/\D/g,'').slice(-10)}:null;}catch{return null;}};
   const clearRememberedCustomer=()=>{try{localStorage.removeItem(tccRememberKey);}catch{}};
   const rememberedCustomer=readRememberedCustomer();
   if(rememberedCustomer&&(rememberedCustomer.name||rememberedCustomer.phone)){
