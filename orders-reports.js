@@ -88,7 +88,36 @@ function renderMenuIntelligence(){
  $("miBestRows").innerHTML=best.map(x=>'<tr><td><strong>'+esc(x.name)+'</strong></td><td>'+esc(x.category)+'</td><td class="numeric">'+Number(x.units||0)+'</td><td class="numeric">'+Number(x.orders||0)+'</td><td class="numeric">'+money(x.sales)+'</td><td>'+fmtDate(x.first_sale)+'</td></tr>').join("")||'<tr><td class="empty-row" colspan="6">No product sales found.</td></tr>';
  $("exportMenuIntelligence").disabled=false;
 }
-function render(){renderSales();renderAnalytics();renderMenuIntelligence();}
+function addReportSearch(){
+ document.querySelectorAll('.report-accordion').forEach(section=>{
+  const panel=section.querySelector('.simple-panel');
+  if(!panel||panel.querySelector('.report-search-tools'))return;
+  const tools=document.createElement('div');tools.className='report-search-tools';
+  const input=document.createElement('input');input.type='search';input.placeholder='Search within this report…';input.setAttribute('aria-label','Search '+(section.querySelector('.accordion-title')?.textContent||'report'));
+  const count=document.createElement('span');count.className='report-search-count';count.textContent='Search within this report';
+  tools.append(input,count);panel.insertBefore(tools,panel.firstChild);
+  input.addEventListener('input',()=>{
+   const q=input.value.trim().toLocaleLowerCase();let shown=0;
+   const items=[...panel.querySelectorAll('tbody tr, .product-performance-card, .weekday-insight-card, .bar-row')].filter(el=>!el.closest('.report-search-tools'));
+   items.forEach(el=>{const match=!q||el.textContent.toLocaleLowerCase().includes(q);el.hidden=!match;if(match)shown++;});
+   count.textContent=q?(shown+' matching result'+(shown===1?'':'s')):'Search within this report';
+  });
+ });
+}
+function bindProductSearch(){
+ const input=document.getElementById('productSearch'),sort=document.getElementById('productSort');if(!input||!sort)return;
+ const apply=()=>{
+  const q=input.value.trim().toLocaleLowerCase(),mode=sort.value;
+  const products=[...(salesSummary.products||[])];
+  products.sort((a,b)=>mode==='name'?String(a.name||'').localeCompare(String(b.name||'')):Number(b[mode==='units'?'quantity':mode]||0)-Number(a[mode==='units'?'quantity':mode]||0));
+  const maxUnits=Math.max(0,...products.map(p=>Number(p.quantity||0)));
+  const filtered=products.filter(p=>String(p.name||'').toLocaleLowerCase().includes(q));
+  const original=salesSummary.products;salesSummary.products=filtered;renderProducts();salesSummary.products=original;
+ };
+ input.addEventListener('input',apply);sort.addEventListener('change',apply);
+}
+function render(){
+ bindProductSearch();renderSales();renderAnalytics();renderMenuIntelligence();}
 function renderAnalytics(){
  if(!analyticsData)return;
  const a=analyticsData;
@@ -186,4 +215,5 @@ $("exportMenuIntelligence").addEventListener("click",()=>{
  csvDownload("TCC-product-menu-intelligence.csv",rows);
 });
 
+addReportSearch();bindProductSearch();
 $("reportUpdated").textContent="Reports not loaded yet. Select a period and click Fetch Latest Data.";restoreReportCache();$("productRows").innerHTML="<tr><td class=\"empty-row\" colspan=\"5\">Click Fetch Latest Data to load product sales.</td></tr>";$("exportProducts").disabled=true;
