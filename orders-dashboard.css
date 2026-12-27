@@ -652,3 +652,10 @@
 .order-combo-slot .order-combo-product.is-addon{padding-left:13px;color:#6c756d;font-size:10px}
 .order-combo-card-saving{padding:7px 11px;border-top:1px dashed rgba(23,60,43,.16);background:#fff4dc;color:#806329;font:800 10px/1.2 Arial,sans-serif;letter-spacing:.04em}
 @media(max-width:600px){.order-combo-breakdown{grid-template-columns:minmax(0,1fr);gap:0;padding:7px 10px 5px}.order-combo-card-head{padding:9px 10px}.order-combo-card-price{font-size:15px}.order-item.order-item-has-combo{gap:7px}.order-combo-card{margin-top:8px}}
+
+
+/* Keep each customization visually attached to its own combo product. */
+.order-combo-component-group{display:grid;gap:3px;padding:3px 0 5px}
+.order-combo-component-group+.order-combo-component-group{border-top:1px dashed rgba(23,60,43,.12)}
+.order-combo-component-group .order-combo-product.is-addon{margin-left:15px;padding:3px 6px;border-left:2px solid #b49a5a;border-radius:0 5px 5px 0;background:rgba(244,238,225,.62);color:#6a705f;font-size:10px}
+.order-combo-component-group .order-combo-product.is-addon .order-combo-product-marker{color:#9a7b3d}
