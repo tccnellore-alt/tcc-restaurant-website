@@ -1127,8 +1127,23 @@ const body=document.body,toggle=document.querySelector('[data-toggle]'),close=do
         headers:{'Content-Type':'application/json','apikey':'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBjeHNkeXBxbGF2dHVsaWRweWRuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQ2NzM3MjcsImV4cCI6MjExMDI0OTcyN30.RJ6Q8gcGbC-cfX93oG-6Y7-YGpNkUCDzkrDioTHgM_A','Authorization':'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBjeHNkeXBxbGF2dHVsaWRweWRuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQ2NzM3MjcsImV4cCI6MjExMDI0OTcyN30.RJ6Q8gcGbC-cfX93oG-6Y7-YGpNkUCDzkrDioTHgM_A'},
         body:JSON.stringify({idempotency_key:requestKey,parent_order_number:continuationOrder?.order_number||null,customer_name:customerName.trim(),customer_phone:normalizedPhone,order_type:orderType,table_number:tableNumber,table_qr_token:tableQrToken||null,items:items.map(item=>({name:item.name,product_key:item.key||((item.category||'Menu')+'|'+item.name).toLowerCase(),quantity:item.qty,unit_price:item.price,category:item.category,section:item.section,addons:item.addons||[],note:item.note||'',fulfillment_type:orderType==='takeaway'?'takeaway':(item.fulfillment_type==='takeaway'?'takeaway':'dine-in'),...(item.combo_variant?{combo_id:item.combo_id,combo_variant_id:item.combo_variant_id,combo_variant:item.combo_variant,combo_included:item.combo_included,combo_original_price:item.original_price,combo_savings:item.combo_savings,...(item.combo_components?{combo_components:item.combo_components}:{})}: {})}))})
       });
-      const saved=await apiResponse.json().catch(()=>({}));
-      if(!apiResponse.ok||!saved.order)throw new Error(saved.error||'We could not confirm your order. Your cart is saved; please retry.');
+      let saved=await apiResponse.json().catch(()=>({}));
+      // A recent order can expire between the lookup and checkout. If the server
+      // rejects that continuation, retry once as a fresh order instead of leaving
+      // the customer stuck on the expired parent order.
+      if(apiResponse.status===409&&continuationOrder&&/previous order can no longer be continued/i.test(String(saved.error||''))){
+        continuationOrder=null;
+        continuationBox.hidden=true;
+        continuationBox.replaceChildren();
+        const retryPayload={idempotency_key:requestKey,parent_order_number:null,customer_name:customerName.trim(),customer_phone:normalizedPhone,order_type:orderType,table_number:tableNumber,table_qr_token:tableQrToken||null,items:items.map(item=>({name:item.name,product_key:item.key||((item.category||'Menu')+'|'+item.name).toLowerCase(),quantity:item.qty,unit_price:item.price,category:item.category,section:item.section,addons:item.addons||[],note:item.note||'',fulfillment_type:orderType==='takeaway'?'takeaway':(item.fulfillment_type==='takeaway'?'takeaway':'dine-in'),...(item.combo_variant?{combo_id:item.combo_id,combo_variant_id:item.combo_variant_id,combo_variant:item.combo_variant,combo_included:item.combo_included,combo_original_price:item.original_price,combo_savings:item.combo_savings,...(item.combo_components?{combo_components:item.combo_components}:{})}: {})}))};
+        const retryResponse=await fetch('https://pcxsdypqlavtulidpydn.supabase.co/functions/v1/tcc-orders?action=create-order',{
+          method:'POST',
+          headers:{'Content-Type':'application/json','apikey':'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBjeHNkeXBxbGF2dHVsaWRweWRuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQ2NzM3MjcsImV4cCI6MjExMDI0OTcyN30.RJ6Q8gcGbC-cfX93oG-6Y7-YGpNkUCDzkrDioTHgM_A','Authorization':'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBjeHNkeXBxbGF2dHVsaWRweWRuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQ2NzM3MjcsImV4cCI6MjExMDI0OTcyN30.RJ6Q8gcGbC-cfX93oG-6Y7-YGpNkUCDzkrDioTHgM_A'},
+          body:JSON.stringify(retryPayload)
+        });
+        saved=await retryResponse.json().catch(()=>({}));
+        if(!retryResponse.ok||!saved.order)throw new Error(saved.error||'We could not confirm your order. Your cart is saved; please retry.');
+      }else if(!apiResponse.ok||!saved.order)throw new Error(saved.error||'We could not confirm your order. Your cart is saved; please retry.');
       try{localStorage.setItem(tccRememberKey,JSON.stringify({name:customerName.trim(),phone:normalizedPhone}));}catch{}
       order.ref=saved.order.order_number;order.parentOrderRef=continuationOrder?.order_number||'';order.status=saved.order.status||'new';order.kitchenStatus=saved.order.status||'new';order.total=saved.order.total;
       history.unshift(order);saveHistory(history);
