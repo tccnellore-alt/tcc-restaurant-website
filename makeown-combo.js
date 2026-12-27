@@ -18,8 +18,7 @@ const readProducts=()=>{
   const group=section.closest('.menu-group')?.getAttribute('data-group')||section.getAttribute('data-group')||'Menu';
   section.querySelectorAll('.m-item').forEach(card=>{
    if(card.hidden||card.hasAttribute('hidden')||card.getAttribute('data-temporarily-hidden')==='true'||card.closest('[hidden]')||card.closest('[aria-hidden="true"]'))return;
-   const addonPanel=section.querySelector('.pasta-addon-inline,[data-addon-panel]');
-   const addonNames=addonPanel?[...addonPanel.querySelectorAll('.addons-row > span')].map(x=>clean(x.textContent)).filter(Boolean):[];
+   const addonOptions=typeof window.TCCGetAddonOptions==='function'?window.TCCGetAddonOptions(card):[];
    const titleNode=card.querySelector('h3')?.cloneNode(true);titleNode?.querySelectorAll('.tcc-bestseller-badge,.tcc-new-arrival-badge,.tcc-special-badge,.food-badge,.availability-status,[class*="bestseller"],[class*="best-seller"]').forEach(el=>el.remove());const name=clean(titleNode?.textContent);
    const priceNode=card.querySelector(':scope > strong')||card.querySelector('.m-item-info + strong')||card.querySelector('strong:last-of-type')||card.querySelector('strong');
    const priceText=clean(priceNode?.textContent);
@@ -28,7 +27,7 @@ const readProducts=()=>{
    const img=card.querySelector('img.m-photo,img');
    const unavailable=!!card.querySelector('.availability-status,.sold-out-badge,[data-availability="sold_out"]')||card.classList.contains('sold-out')||card.getAttribute('data-availability')==='sold_out';
    const key=(group+'|'+name).toLowerCase();
-   result[key]={name,price,section:sectionName,category:group,key,image:img?.currentSrc||img?.src||'',addons:addonNames,unavailable};
+   result[key]={name,price,section:sectionName,category:group,key,image:img?.currentSrc||img?.src||'',card,addonOptions,addons:[],unavailable};
   });
  });
  return result;
@@ -39,7 +38,7 @@ modal.innerHTML='<section class="tcc-makeown-panel" role="dialog" aria-modal="tr
 document.body.append(modal);
 const $=s=>modal.querySelector(s);
 const chosen=()=>groups.flatMap(g=>(selected[g.id]||[]).map(product=>({group:g,product})));
-const total=()=>chosen().reduce((s,x)=>s+x.product.price,0);
+const total=()=>chosen().reduce((s,x)=>s+x.product.price+(x.product.addons||[]).reduce((a,b)=>a+b.price,0),0);
 const countFor=g=>(selected[g.id]||[]).length;
 const ready=()=>groups.filter(g=>g.min>0).every(g=>countFor(g)>=g.min);
 const eligible=g=>Object.values(products).filter(p=>g.sections.some(section=>norm(section)===norm(p.section))&&!p.unavailable).sort((a,b)=>a.name.localeCompare(b.name));
@@ -56,12 +55,12 @@ const renderStep=()=>{
  $('.tcc-makeown-step-label').innerHTML='<span>STEP '+(step+1)+' OF 4</span><h3>'+g.title+'</h3><small>'+g.hint+' · '+count+'/'+g.max+' selected</small>';
  $('.tcc-makeown-progress-fill').style.width=((step+1)/4*100)+'%';
  $('.tcc-makeown-back').disabled=step===0;$('.tcc-makeown-next').textContent=step===3?'Review combo ✓':'Continue →';$('.tcc-makeown-next').disabled=count<g.min;
- $('.tcc-makeown-options').innerHTML=(list.length?list.map(p=>'<button type="button" class="tcc-makeown-product '+(selectedList.some(x=>x.key===p.key)?'is-selected':'')+'" data-product-key="'+p.key.replace(/"/g,'&quot;')+'">'+(p.image?'<img src="'+p.image.replace(/"/g,'&quot;')+'" alt="" loading="lazy">':'<span class="tcc-makeown-no-image">TCC</span>')+'<span class="tcc-makeown-product-info"><strong>'+p.name+'</strong><small>'+p.section+'</small>'+(p.addons?.length?'<small class="tcc-makeown-addon-note">Add-ons available: '+p.addons.join(' · ')+'</small>':'')+'</span><b>'+money(p.price)+'</b><i>'+(selectedList.some(x=>x.key===p.key)?'✓':'＋')+'</i></button>').join(''):'<p class="tcc-makeown-empty">No available items found in this category. Please refresh the menu or contact TCC.</p>')+(g.id==='dessert'&&!dessertSkipped?'<button type="button" class="tcc-makeown-skip" data-skip-dessert="true">No dessert, thank you <span>Skip this step</span></button>':(g.id==='dessert'&&dessertSkipped?'<p class="tcc-makeown-skipped">Dessert skipped ✓</p>':''));
+ $('.tcc-makeown-options').innerHTML=(list.length?list.map(p=>{const chosenProduct=selectedList.find(x=>x.key===p.key),isSelected=!!chosenProduct,addonMarkup=isSelected&&p.addonOptions?.length?'<div class="tcc-makeown-addon-picker"><strong>Customize '+p.name+'</strong>'+p.addonOptions.map((a,i)=>'<label><input type="checkbox" data-addon-product="'+p.key.replace(/"/g,'&quot;')+'" data-addon-index="'+i+'" '+((chosenProduct.addons||[]).some(x=>x.name===a.name)?'checked':'')+'><span>'+a.name+'</span><b>'+(a.price?'+'+money(a.price):'Included')+'</b></label>').join('')+'</div>':'';return '<div class="tcc-makeown-product-wrap"><button type="button" class="tcc-makeown-product '+(isSelected?'is-selected':'')+'" data-product-key="'+p.key.replace(/"/g,'&quot;')+'">'+(p.image?'<img src="'+p.image.replace(/"/g,'&quot;')+'" alt="" loading="lazy">':'<span class="tcc-makeown-no-image">TCC</span>')+'<span class="tcc-makeown-product-info"><strong>'+p.name+'</strong><small>'+p.section+'</small>'+(p.addonOptions?.length?'<small class="tcc-makeown-addon-note">'+p.addonOptions.length+' add-on choices · select item to customize</small>':'')+'</span><b>'+money(p.price)+'</b><i>'+(isSelected?'✓':'＋')+'</i></button>'+addonMarkup+'</div>';}).join(''):'<p class="tcc-makeown-empty">No available items found in this category. Please refresh the menu or contact TCC.</p>')+(g.id==='dessert'&&!dessertSkipped?'<button type="button" class="tcc-makeown-skip" data-skip-dessert="true">No dessert, thank you <span>Skip this step</span></button>':(g.id==='dessert'&&dessertSkipped?'<p class="tcc-makeown-skipped">Dessert skipped ✓</p>':''));
  updateSummary();
 };
 const open=(item=null)=>{
  products=readProducts();editing=item;selected={main:[],side:[],drink:[],dessert:[]};dessertSkipped=false;
- if(item?.combo_components){for(const component of item.combo_components){const g=groups.find(x=>x.id===component.slot);const p=Object.values(products).find(x=>x.name===component.name);if(g&&p&&!p.unavailable&&!selected[g.id].some(x=>x.key===p.key))selected[g.id].push(p);}}
+ if(item?.combo_components){for(const component of item.combo_components){const g=groups.find(x=>x.id===component.slot);const p=Object.values(products).find(x=>x.name===component.name);if(g&&p&&!p.unavailable&&!selected[g.id].some(x=>x.key===p.key)){p.addons=Array.isArray(component.addons)?component.addons:[];selected[g.id].push(p);}}}
  step=0;renderStep();modal.classList.add('is-open');modal.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';$('.tcc-makeown-close').focus();
 };
 const close=()=>{modal.classList.remove('is-open');modal.setAttribute('aria-hidden','true');document.body.style.overflow='';editing=null;};
@@ -75,8 +74,8 @@ $('.tcc-makeown-next').addEventListener('click',()=>{if(step<3){if(countFor(grou
 $('.tcc-makeown-add').addEventListener('click',()=>{
  const entries=chosen();if(!ready())return;
  const sum=total(),rate=chosen().length>=5?.10:.05,discount=Math.round(sum*rate),price=sum-discount;
- const components=entries.map(x=>({slot:x.group.id,name:x.product.name,category:x.product.category,section:x.product.section,price:x.product.price,key:x.product.key}));
- const included=components.map(x=>x.name).join(' + ');
+ const components=entries.map(x=>({slot:x.group.id,name:x.product.name,category:x.product.category,section:x.product.section,price:x.product.price,key:x.product.key,addons:(x.product.addons||[]).map(a=>({name:a.name,price:a.price}))}));
+ const included=components.map(x=>x.name+(x.addons.length?' + '+x.addons.map(a=>a.name).join(', '):'')).join(' + ');
  const item={name:'Make Your Own Combo',price,original_price:sum,combo_savings:discount,combo_id:'make-your-own',combo_variant:'Custom selection',combo_variant_id:'custom',combo_included:included,combo_components:components,category:'TCC Combos',section:'TCC Combos',key:'tcc-combo|make-your-own|'+components.map(x=>x.key).join('|'),addons:[],note:'',qty:1,lineId:editing?.lineId||('makeown-'+Date.now()),...(editing?{fulfillment_type:editing.fulfillment_type}: {})};
  if(typeof window.TCCMakeOwnSave!=='function'){alert('Please refresh the menu and try again.');return;}
  window.TCCMakeOwnSave(item,editing);close();
