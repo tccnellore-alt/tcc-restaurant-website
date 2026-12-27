@@ -152,7 +152,7 @@ const customerVisitRow=document.createElement("div");customerVisitRow.className=
  const slotLabels={main:"MAIN",side:"SIDE",drink:"DRINK",dessert:"DESSERT",included:"INCLUDED"};
  const slotOrder=["main","side","drink","dessert","included"];
  const grouped=new Map();
- parts.forEach(part=>{const slot=slotLabels[part.slot]?"":(part.slot||"included");if(!grouped.has(slot))grouped.set(slot,[]);grouped.get(slot).push(part);});
+ parts.forEach(part=>{const slot=slotLabels[part.slot]?part.slot:(part.slot||"included");if(!grouped.has(slot))grouped.set(slot,[]);grouped.get(slot).push(part);});
  const breakdown=document.createElement("div");breakdown.className="order-combo-breakdown";
  slotOrder.filter(slot=>grouped.has(slot)).forEach(slot=>{
   const section=document.createElement("div");section.className="order-combo-slot";
