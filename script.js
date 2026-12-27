@@ -708,6 +708,8 @@ const body=document.body,toggle=document.querySelector('[data-toggle]'),close=do
           includedItems.forEach(name=>productsWrap.append(productLine(name)));
         }else if(item.combo_id==='make-your-own'&&Array.isArray(item.combo_components)){
           item.combo_components.forEach(component=>{const group=document.createElement('div');group.className='tcc-combo-cart-pasta-group';group.append(productLine(component.name));(component.addons||[]).forEach(addon=>{const line=productLine(addon.name,'addon');const price=document.createElement('span');price.className='tcc-combo-cart-addon-price';price.textContent='+'+money(addon.price||0);line.append(price);group.append(line);});productsWrap.append(group);});
+        }else if(item.combo_id==='make-your-own'&&Array.isArray(item.combo_components)){
+          item.combo_components.forEach(component=>{const group=document.createElement('div');group.className='tcc-combo-cart-pasta-group';group.append(productLine(component.name));(component.addons||[]).forEach(addon=>{const line=productLine(addon.name,'addon');const price=document.createElement('span');price.className='tcc-combo-cart-addon-price';price.textContent='+'+money(addon.price||0);line.append(price);group.append(line);});productsWrap.append(group);});
         }else{
           includedItems.forEach(name=>productsWrap.append(productLine(name)));
         }
