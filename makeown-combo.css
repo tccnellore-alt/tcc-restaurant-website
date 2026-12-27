@@ -1,0 +1,17 @@
+.tcc-makeown-card{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:center;gap:12px;overflow:hidden;margin:18px 0 22px;padding:18px;border:1px solid rgba(183,154,90,.4);border-radius:20px;background:radial-gradient(circle at 20% 10%,rgba(205,218,190,.6),transparent 42%),linear-gradient(125deg,#f6f1e4,#fffaf0 55%,#e9efe4);box-shadow:0 12px 30px rgba(23,60,43,.08);color:#173c2b}
+.tcc-makeown-card-art{position:relative;min-height:176px;display:grid;place-items:center;isolation:isolate}
+.tcc-makeown-orbit{position:absolute;width:150px;height:150px;border:1px solid rgba(141,115,55,.35);border-radius:50%;animation:tccMakeOrbit 18s linear infinite}
+.tcc-makeown-orbit.orbit-two{width:118px;height:118px;border-style:dashed;animation-direction:reverse;animation-duration:25s}
+.tcc-makeown-plate{display:grid;place-items:center;width:92px;height:92px;border:8px double #d9c89e;border-radius:50%;background:linear-gradient(145deg,#fffdf6,#e9e1cc);color:#8d7337;font-size:40px;box-shadow:0 12px 28px #173c2b22;animation:tccMakeFloat 3.8s ease-in-out infinite}
+.tcc-makeown-floating{position:absolute;display:grid;place-items:center;width:42px;height:42px;border:1px solid #e2d7bb;border-radius:14px;background:#fffdf6;box-shadow:0 7px 16px #173c2b1c;font-size:22px;animation:tccMakeFloat 3.2s ease-in-out infinite}
+.floating-one{top:8px;left:12%}.floating-two{right:5%;top:28%;animation-delay:.6s}.floating-three{bottom:5px;left:24%;animation-delay:1.1s}
+.tcc-makeown-eyebrow{color:#8d7337;font:850 9px Manrope,Arial,sans-serif;letter-spacing:.17em}
+.tcc-makeown-card h3{margin:7px 0;color:#173c2b;font:700 clamp(19px,3vw,28px)/1.12 Georgia,serif}
+.tcc-makeown-card-copy p{margin:0;color:#69766a;font:500 12px/1.55 Manrope,Arial,sans-serif}
+.tcc-makeown-card-copy p strong{color:#2e7045}
+.tcc-makeown-launch{display:inline-flex;align-items:center;gap:14px;min-height:43px;margin-top:13px;padding:0 17px;border:0;border-radius:999px;background:#173c2b;color:#fffaf0;font:800 12px Manrope,Arial,sans-serif;box-shadow:0 5px 13px #173c2b22;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.tcc-makeown-launch:hover{transform:translateY(-2px);box-shadow:0 9px 20px #173c2b30}.tcc-makeown-launch span{color:#e5cb8d;font-size:17px}
+.tcc-makeown-card-sparkle{position:absolute;right:14px;top:8px;color:#b79a5a;font-size:26px;animation:tccMakeSparkle 3s ease-in-out infinite}
+@keyframes tccMakeOrbit{to{transform:rotate(360deg)}}@keyframes tccMakeFloat{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-8px) rotate(3deg)}}@keyframes tccMakeSparkle{0%,100%{opacity:.45;transform:scale(.8)}50%{opacity:1;transform:scale(1.15)}}
+@media(max-width:600px){.tcc-makeown-card{grid-template-columns:35% minmax(0,1fr);gap:8px;padding:12px;border-radius:16px}.tcc-makeown-card-art{min-height:145px}.tcc-makeown-orbit{width:116px;height:116px}.tcc-makeown-orbit.orbit-two{width:91px;height:91px}.tcc-makeown-plate{width:66px;height:66px;font-size:30px;border-width:6px}.tcc-makeown-floating{width:32px;height:32px;font-size:17px;border-radius:10px}.tcc-makeown-card h3{font-size:19px}.tcc-makeown-card-copy p{font-size:10px}.tcc-makeown-launch{min-height:39px;padding:0 12px;font-size:10px;gap:7px}}
+@media(prefers-reduced-motion:reduce){.tcc-makeown-orbit,.tcc-makeown-plate,.tcc-makeown-floating,.tcc-makeown-card-sparkle{animation:none!important}.tcc-makeown-launch{transition:none!important}}
