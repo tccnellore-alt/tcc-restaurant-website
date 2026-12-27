@@ -14,7 +14,7 @@ const readProducts=()=>{
  const result={};
  document.querySelectorAll('.menu-section').forEach(section=>{
   const sectionName=clean(section.querySelector('h2')?.textContent);
-  if(!heading)return;
+  if(!sectionName)return;
   const group=section.closest('.menu-group')?.getAttribute('data-group')||section.getAttribute('data-group')||'Menu';
   section.querySelectorAll('.m-item').forEach(card=>{
    if(card.hidden||card.hasAttribute('hidden')||card.getAttribute('data-temporarily-hidden')==='true'||card.closest('[hidden]')||card.closest('[aria-hidden="true"]'))return;
