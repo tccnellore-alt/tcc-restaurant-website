@@ -6,7 +6,7 @@ const norm=s=>clean(s).toLocaleLowerCase('en').replace(/\s*·\s*/g,'·');
 // Drink choices are sourced from the live menu DOM, not a manually maintained category list.
 const drinkMenuGroups='.menu-group#coffee,.menu-group#refreshers-and-tea,.menu-group#shakes-and-teas,.menu-group#signatures';
 const excludedDrinkSections=new Set(['south indian favourites','davidoff coffee','packaged water']);
-const drinkSectionsFromMenu=()=>[...document.querySelectorAll(drinkMenuGroups+' .menu-section')]
+const drinkSectionsFromMenu=()=>[...document.querySelectorAll(':is('+drinkMenuGroups+') .menu-section')]
  .filter(section=>!section.hidden&&section.getAttribute('data-temporarily-hidden')!=='true')
  .filter(section=>!excludedDrinkSections.has(norm(section.querySelector('h2')?.textContent)))
  .filter(section=>section.querySelector('.m-item h3')&&section.querySelector('.m-item > strong'))
