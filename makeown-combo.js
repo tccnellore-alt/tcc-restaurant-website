@@ -1,7 +1,8 @@
 (()=>{'use strict';
 const launch=document.getElementById('tccMakeOwnLaunch');if(!launch)return;
 const money=n=>'₹'+Math.round(Number(n)||0).toLocaleString('en-IN');
-const clean=s=>String(s||'').replace(/\s+/g,' ').trim();
+const clean=s=>String(s||'').replace(/\s+/g,' ').replace(/[·•]/g,'·').trim();
+const norm=s=>clean(s).toLocaleLowerCase('en').replace(/\s*·\s*/g,'·');
 const groups=[
  {id:'main',title:'Choose your main',hint:'One main · required',sections:['Rice Bowls','Pastas','Pizzas · Veg','Pizzas · Non-Veg','Burgers · Veg','Burgers · Non-Veg','Sandwiches · Veg','Sandwiches · Non-Veg']},
  {id:'side',title:'Choose a side',hint:'One side · required',sections:['Appetizers · Veg','Appetizers · Non-Veg']},
@@ -11,20 +12,20 @@ const groups=[
 const categoryFor=section=>section.startsWith('Appetizers')?'Starters & Snacks':section;
 const readProducts=()=>{
  const result={};
- document.querySelectorAll('.menu-group .menu-section').forEach(section=>{
-  const heading=clean(section.querySelector('h2')?.textContent);
+ document.querySelectorAll('.menu-section').forEach(section=>{
+  const sectionName=clean(section.querySelector('h2')?.textContent);
   if(!heading)return;
   const group=section.closest('.menu-group')?.getAttribute('data-group')||section.getAttribute('data-group')||'Menu';
   section.querySelectorAll('.m-item').forEach(card=>{
    if(card.hidden||card.hasAttribute('hidden')||card.getAttribute('data-temporarily-hidden')==='true'||card.closest('[hidden]')||card.closest('[aria-hidden="true"]'))return;
-   const heading=card.querySelector('h3')?.cloneNode(true);heading?.querySelectorAll('.tcc-bestseller-badge,.tcc-new-arrival-badge,.tcc-special-badge,.food-badge,.availability-status,[class*="bestseller"],[class*="best-seller"]').forEach(el=>el.remove());const name=clean(heading?.textContent);
+   const titleNode=card.querySelector('h3')?.cloneNode(true);titleNode?.querySelectorAll('.tcc-bestseller-badge,.tcc-new-arrival-badge,.tcc-special-badge,.food-badge,.availability-status,[class*="bestseller"],[class*="best-seller"]').forEach(el=>el.remove());const name=clean(titleNode?.textContent);
    const priceText=clean(card.querySelector('strong')?.textContent);
    const price=Number((priceText.match(/[\d,]+/)||['0'])[0].replace(/,/g,''));
    if(!name||!price)return;
    const img=card.querySelector('img.m-photo,img');
    const unavailable=!!card.querySelector('.availability-status,.sold-out-badge,[data-availability="sold_out"]')||card.classList.contains('sold-out')||card.getAttribute('data-availability')==='sold_out';
    const key=(group+'|'+name).toLowerCase();
-   result[key]={name,price,section:heading,category:group,key,image:img?.currentSrc||img?.src||'',unavailable};
+   result[key]={name,price,section:sectionName,category:group,key,image:img?.currentSrc||img?.src||'',unavailable};
   });
  });
  return result;
@@ -36,7 +37,7 @@ document.body.append(modal);
 const $=s=>modal.querySelector(s);
 const chosen=()=>groups.map(g=>({group:g,product:selected[g.id]})).filter(x=>x.product);
 const total=()=>chosen().reduce((s,x)=>s+x.product.price,0);
-const eligible=g=>Object.values(products).filter(p=>g.sections.includes(p.section)&&!p.unavailable).sort((a,b)=>a.name.localeCompare(b.name));
+const eligible=g=>Object.values(products).filter(p=>g.sections.some(section=>norm(section)===norm(p.section))&&!p.unavailable).sort((a,b)=>a.name.localeCompare(b.name));
 const updateSummary=()=>{
  const entries=chosen(),sum=total(),discount=Math.round(sum*.10),payable=sum-discount;
  $('.tcc-makeown-slots').innerHTML=groups.map(g=>{const p=selected[g.id];return '<div class="tcc-makeown-slot '+(p?'is-filled':'')+'">'+(p&&p.image?'<img src="'+p.image.replace(/"/g,'&quot;')+'" alt="">':'<span class="tcc-makeown-slot-icon">'+({main:'🍽',side:'🥗',drink:'🥤',dessert:'🍰'}[g.id])+'</span>')+'<span><small>'+g.title.replace('Choose ','')+'</small><strong>'+(p?p.name:(g.id==='dessert'?'Add dessert':'Choose '+g.id))+'</strong></span>'+(p?'<b>✓</b>':'')+'</div>';}).join('');
@@ -50,7 +51,7 @@ const renderStep=()=>{
  $('.tcc-makeown-step-label').innerHTML='<span>STEP '+(step+1)+' OF 4</span><h3>'+g.title+'</h3><small>'+g.hint+'</small>';
  $('.tcc-makeown-progress-fill').style.width=((step+1)/4*100)+'%';
  $('.tcc-makeown-back').disabled=step===0;$('.tcc-makeown-next').textContent=step===3?'Review combo ✓':'Continue →';$('.tcc-makeown-next').disabled=required&&!selected[g.id];
- $('.tcc-makeown-options').innerHTML=list.map(p=>'<button type="button" class="tcc-makeown-product '+(selected[g.id]?.key===p.key?'is-selected':'')+'" data-product-key="'+p.key.replace(/"/g,'&quot;')+'">'+(p.image?'<img src="'+p.image.replace(/"/g,'&quot;')+'" alt="" loading="lazy">':'<span class="tcc-makeown-no-image">TCC</span>')+'<span class="tcc-makeown-product-info"><strong>'+p.name+'</strong><small>'+p.section+'</small></span><b>'+money(p.price)+'</b><i>'+(selected[g.id]?.key===p.key?'✓':'＋')+'</i></button>').join('')+(g.id==='dessert'?'<button type="button" class="tcc-makeown-skip '+(!selected.dessert?'is-selected':'')+'" data-skip-dessert="true">No dessert, thank you <span>Skip this step</span></button>':'');
+ $('.tcc-makeown-options').innerHTML=(list.length?list.map(p=>'<button type="button" class="tcc-makeown-product '+(selected[g.id]?.key===p.key?'is-selected':'')+'" data-product-key="'+p.key.replace(/"/g,'&quot;')+'">'+(p.image?'<img src="'+p.image.replace(/"/g,'&quot;')+'" alt="" loading="lazy">':'<span class="tcc-makeown-no-image">TCC</span>')+'<span class="tcc-makeown-product-info"><strong>'+p.name+'</strong><small>'+p.section+'</small></span><b>'+money(p.price)+'</b><i>'+(selected[g.id]?.key===p.key?'✓':'＋')+'</i></button>').join(''):'<p class="tcc-makeown-empty">No available items found in this category. Please refresh the menu or contact TCC.</p>')+(g.id==='dessert'?'<button type="button" class="tcc-makeown-skip '+(!selected.dessert?'is-selected':'')+'" data-skip-dessert="true">No dessert, thank you <span>Skip this step</span></button>':'');
  updateSummary();
 };
 const open=(item=null)=>{
