@@ -48,7 +48,7 @@ const body=document.body,toggle=document.querySelector('[data-toggle]'),close=do
     }
     return source.filter(x=>x.name);
   };
-  window.TCCGetAddonOptions=card=>addonOptions(card).map(option=>({name:String(option.name||''),price:Number(option.price)||0}));
+  window.TCCGetAddonOptions=card=>{try{return addonOptions(card).map(option=>({name:String(option.name||''),price:Number(option.price)||0}));}catch(error){if(error instanceof ReferenceError)return [];throw error;}};
   const style=document.createElement('style');
   style.textContent=`
     .menu-page .m-item .tcc-wish-add{position:static!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;width:auto!important;min-width:0!important;min-height:42px!important;margin:0!important;padding:0 12px!important;border:1px solid rgba(23,60,43,.18)!important;border-radius:999px!important;background:#f5f0e5!important;color:#365442!important;box-shadow:none!important;font:700 11px/1 Arial,sans-serif!important;cursor:pointer!important;white-space:nowrap!important}
