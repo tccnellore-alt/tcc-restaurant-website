@@ -12,17 +12,17 @@ const categoryFor=section=>section.startsWith('Appetizers')?'Starters & Snacks':
 const readProducts=()=>{
  const result={};
  document.querySelectorAll('.menu-group .menu-section').forEach(section=>{
-  const heading=clean(section.querySelector(':scope > h2')?.textContent);
+  const heading=clean(section.querySelector('h2')?.textContent);
   if(!heading)return;
-  const group=section.getAttribute('data-group')||section.closest('.menu-group')?.getAttribute('data-group')||'Menu';
+  const group=section.closest('.menu-group')?.getAttribute('data-group')||section.getAttribute('data-group')||'Menu';
   section.querySelectorAll('.m-item').forEach(card=>{
-   if(card.hidden||card.hasAttribute('hidden')||card.getAttribute('data-temporarily-hidden')==='true'||card.closest('[hidden]'))return;
+   if(card.hidden||card.hasAttribute('hidden')||card.getAttribute('data-temporarily-hidden')==='true'||card.closest('[hidden]')||card.closest('[aria-hidden="true"]'))return;
    const heading=card.querySelector('h3')?.cloneNode(true);heading?.querySelectorAll('.tcc-bestseller-badge,.tcc-new-arrival-badge,.tcc-special-badge,.food-badge,.availability-status,[class*="bestseller"],[class*="best-seller"]').forEach(el=>el.remove());const name=clean(heading?.textContent);
-   const priceText=clean(card.querySelector(':scope > strong')?.textContent);
+   const priceText=clean(card.querySelector('strong')?.textContent);
    const price=Number((priceText.match(/[\d,]+/)||['0'])[0].replace(/,/g,''));
    if(!name||!price)return;
    const img=card.querySelector('img.m-photo,img');
-   const unavailable=!!card.querySelector('.availability-status')||card.classList.contains('sold-out')||card.getAttribute('data-availability')==='sold_out';
+   const unavailable=!!card.querySelector('.availability-status,.sold-out-badge,[data-availability="sold_out"]')||card.classList.contains('sold-out')||card.getAttribute('data-availability')==='sold_out';
    const key=(group+'|'+name).toLowerCase();
    result[key]={name,price,section:heading,category:group,key,image:img?.currentSrc||img?.src||'',unavailable};
   });
