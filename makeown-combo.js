@@ -6,7 +6,8 @@ const norm=s=>clean(s).toLocaleLowerCase('en').replace(/\s*·\s*/g,'·');
 // Drink choices are sourced from the live menu DOM, not a manually maintained category list.
 const drinkMenuGroups='.menu-group#coffee,.menu-group#refreshers-and-tea,.menu-group#shakes-and-teas,.menu-group#signatures';
 const excludedDrinkSections=new Set(['south indian favourites','davidoff coffee','packaged water']);
-const drinkSectionsFromMenu=()=>[...document.querySelectorAll(':is('+drinkMenuGroups+') .menu-section')]
+const drinkSectionsFromMenu=()=>['coffee','refreshers-and-tea','shakes-and-teas','signatures']
+ .flatMap(id=>[...document.querySelectorAll('.menu-group#'+id+' .menu-section')])
  .filter(section=>!section.hidden&&section.getAttribute('data-temporarily-hidden')!=='true')
  .filter(section=>!excludedDrinkSections.has(norm(section.querySelector('h2')?.textContent)))
  .filter(section=>section.querySelector('.m-item h3')&&section.querySelector('.m-item > strong'))
@@ -55,7 +56,7 @@ const chosen=()=>groups.flatMap(g=>(selected[g.id]||[]).map(product=>({group:g,p
 const total=()=>chosen().reduce((s,x)=>s+x.product.price+(x.product.addons||[]).reduce((a,b)=>a+b.price,0),0);
 const countFor=g=>(selected[g.id]||[]).length;
 const ready=()=>groups.filter(g=>g.min>0).every(g=>countFor(g)>=g.min);
-const eligible=g=>Object.values(products).filter(p=>g.sections.some(section=>norm(section)===norm(p.section))&&(g.id!=='drink'||['coffee','refreshers-and-tea','shakes-and-teas','signatures'].includes(p.menuGroupId))&&!p.unavailable).sort((a,b)=>a.name.localeCompare(b.name));
+const eligible=g=>Object.values(products).filter(p=>(g.id==='drink'?['coffee','refreshers-and-tea','shakes-and-teas','signatures'].includes(p.menuGroupId)&&!excludedDrinkSections.has(norm(p.section)):g.sections.some(section=>norm(section)===norm(p.section)))&&!p.unavailable).sort((a,b)=>a.name.localeCompare(b.name));
 const updateSummary=()=>{
  const entries=chosen(),sum=total(),rate=entries.length>=5?.10:.05,discount=Math.round(sum*rate),payable=sum-discount;
  $('.tcc-makeown-slots').innerHTML=groups.map(g=>{const list=selected[g.id]||[];return '<div class="tcc-makeown-slot '+(list.length?'is-filled':'')+'"><span class="tcc-makeown-slot-icon">'+({main:'🍽',side:'🥗',drink:'🥤',dessert:'🍰'}[g.id])+'</span><span><small>'+g.title+' · '+list.length+'/'+g.max+'</small><strong>'+(list.length?list.map(p=>p.name).join(', '):(g.id==='dessert'?'Optional':'Choose '+g.id))+'</strong></span>'+(list.length?'<b>✓</b>':'')+'</div>';}).join('');
