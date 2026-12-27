@@ -3,19 +3,33 @@ const launch=document.getElementById('tccMakeOwnLaunch');if(!launch)return;
 const money=n=>'₹'+Math.round(Number(n)||0).toLocaleString('en-IN');
 const clean=s=>String(s||'').replace(/\s+/g,' ').replace(/[·•]/g,'·').trim();
 const norm=s=>clean(s).toLocaleLowerCase('en').replace(/\s*·\s*/g,'·');
+// Drink choices are sourced from the live menu DOM, not a manually maintained category list.
+const drinkMenuGroups='.menu-group#coffee,.menu-group#refreshers-and-tea,.menu-group#shakes-and-teas,.menu-group#signatures';
+const excludedDrinkSections=new Set(['south indian favourites','davidoff coffee','packaged water']);
+const drinkSectionsFromMenu=()=>[...document.querySelectorAll(drinkMenuGroups+' .menu-section')]
+ .filter(section=>!section.hidden&&section.getAttribute('data-temporarily-hidden')!=='true')
+ .filter(section=>!excludedDrinkSections.has(norm(section.querySelector('h2')?.textContent)))
+ .filter(section=>section.querySelector('.m-item h3')&&section.querySelector('.m-item > strong'))
+ .map(section=>clean(section.querySelector('h2')?.textContent))
+ .filter((name,index,names)=>name&&names.findIndex(item=>norm(item)===norm(name))===index);
 const groups=[
  {id:'main',title:'Choose your mains',hint:'Select 1–5 mains',min:1,max:5,sections:['Rice Bowls','Pastas','Pizzas · Veg','Pizzas · Non-Veg','Burgers · Veg','Burgers · Non-Veg','Sandwiches · Veg','Sandwiches · Non-Veg']},
  {id:'side',title:'Choose your sides',hint:'Select 1–5 sides',min:1,max:5,sections:['Appetizers · Veg','Appetizers · Non-Veg']},
- {id:'drink',title:'Choose your drinks',hint:'Select 1–5 drinks',min:1,max:5,sections:['Cold Coffee','Cold Brew','TCC Specials','Mojitos','Fizzy','Iced Tea','Shakes','Teas']},
+ {id:'drink',title:'Choose your drinks',hint:'Select 1–5 drinks',min:1,max:5,sections:[]},
  {id:'dessert',title:'Add desserts',hint:'Optional · select up to 5',min:0,max:5,sections:['Desserts']}
 ];
+const syncDrinkSections=()=>{const drink=groups.find(group=>group.id==='drink');if(drink)drink.sections=drinkSectionsFromMenu();};
 const categoryFor=section=>section.startsWith('Appetizers')?'Starters & Snacks':section;
 const readProducts=()=>{
+ syncDrinkSections();
  const result={};
  document.querySelectorAll('.menu-section').forEach(section=>{
+  if(section.hidden||section.getAttribute('data-temporarily-hidden')==='true')return;
   const sectionName=clean(section.querySelector('h2')?.textContent);
   if(!sectionName)return;
-  const group=section.closest('.menu-group')?.getAttribute('data-group')||section.getAttribute('data-group')||'Menu';
+  const menuGroup=section.closest('.menu-group');
+  const menuGroupId=menuGroup?.id||'';
+  const group=menuGroup?.getAttribute('data-group')||section.getAttribute('data-group')||'Menu';
   section.querySelectorAll('.m-item').forEach(card=>{
    if(card.hidden||card.hasAttribute('hidden')||card.getAttribute('data-temporarily-hidden')==='true'||card.closest('[hidden]')||card.closest('[aria-hidden="true"]'))return;
    const addonOptions=typeof window.TCCGetAddonOptions==='function'?window.TCCGetAddonOptions(card):[];
@@ -27,7 +41,7 @@ const readProducts=()=>{
    const img=card.querySelector('img.m-photo,img');
    const unavailable=!!card.querySelector('.availability-status,.sold-out-badge,[data-availability="sold_out"]')||card.classList.contains('sold-out')||card.getAttribute('data-availability')==='sold_out';
    const key=(group+'|'+name).toLowerCase();
-   result[key]={name,price,section:sectionName,category:group,key,image:img?.currentSrc||img?.src||'',card,addonOptions,addons:[],unavailable};
+   result[key]={name,price,section:sectionName,category:group,menuGroupId,key,image:img?.currentSrc||img?.src||'',card,addonOptions,addons:[],unavailable};
   });
  });
  return result;
@@ -41,7 +55,7 @@ const chosen=()=>groups.flatMap(g=>(selected[g.id]||[]).map(product=>({group:g,p
 const total=()=>chosen().reduce((s,x)=>s+x.product.price+(x.product.addons||[]).reduce((a,b)=>a+b.price,0),0);
 const countFor=g=>(selected[g.id]||[]).length;
 const ready=()=>groups.filter(g=>g.min>0).every(g=>countFor(g)>=g.min);
-const eligible=g=>Object.values(products).filter(p=>g.sections.some(section=>norm(section)===norm(p.section))&&!p.unavailable).sort((a,b)=>a.name.localeCompare(b.name));
+const eligible=g=>Object.values(products).filter(p=>g.sections.some(section=>norm(section)===norm(p.section))&&(g.id!=='drink'||['coffee','refreshers-and-tea','shakes-and-teas','signatures'].includes(p.menuGroupId))&&!p.unavailable).sort((a,b)=>a.name.localeCompare(b.name));
 const updateSummary=()=>{
  const entries=chosen(),sum=total(),rate=entries.length>=5?.10:.05,discount=Math.round(sum*rate),payable=sum-discount;
  $('.tcc-makeown-slots').innerHTML=groups.map(g=>{const list=selected[g.id]||[];return '<div class="tcc-makeown-slot '+(list.length?'is-filled':'')+'"><span class="tcc-makeown-slot-icon">'+({main:'🍽',side:'🥗',drink:'🥤',dessert:'🍰'}[g.id])+'</span><span><small>'+g.title+' · '+list.length+'/'+g.max+'</small><strong>'+(list.length?list.map(p=>p.name).join(', '):(g.id==='dessert'?'Optional':'Choose '+g.id))+'</strong></span>'+(list.length?'<b>✓</b>':'')+'</div>';}).join('');
