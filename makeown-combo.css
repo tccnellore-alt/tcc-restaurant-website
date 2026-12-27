@@ -92,3 +92,6 @@ body:has(.tcc-makeown-modal.is-open) #cartFab{display:none!important}
  .tcc-makeown-nav button{min-height:44px}
 }
 @media(prefers-reduced-motion:reduce){.tcc-makeown-modal,.tcc-makeown-progress-fill,.tcc-makeown-product{transition:none!important}}
+
+/* Functional add-on selection inside Make Your Own */
+.tcc-makeown-product-wrap{display:grid;gap:0}.tcc-makeown-addon-picker{margin:-2px 8px 10px;padding:10px 12px;border:1px solid rgba(141,115,55,.3);border-top:0;border-radius:0 0 12px 12px;background:#f4efe3}.tcc-makeown-addon-picker>strong{display:block;margin:0 0 8px;color:#173c2b;font:700 12px Arial,sans-serif}.tcc-makeown-addon-picker label{display:flex;align-items:center;gap:8px;padding:6px 0;color:#405748;font:12px Arial,sans-serif}.tcc-makeown-addon-picker input{width:17px;height:17px;margin:0;accent-color:#173c2b}.tcc-makeown-addon-picker label span{flex:1}.tcc-makeown-addon-picker label b{color:#8d7337;font-size:11px}
