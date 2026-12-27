@@ -159,11 +159,13 @@ const customerVisitRow=document.createElement("div");customerVisitRow.className=
   const slotLabel=document.createElement("small");slotLabel.className="order-combo-slot-label";slotLabel.textContent=slotLabels[slot]||slot.toUpperCase().replace(/[-_]/g," ");
   const products=document.createElement("div");products.className="order-combo-slot-products";
   grouped.get(slot).forEach(part=>{
+   const productGroup=document.createElement("div");productGroup.className="order-combo-component-group";
    const product=document.createElement("div");product.className="order-combo-product";
    const marker=document.createElement("span");marker.className="order-combo-product-marker";marker.textContent="✓";
    const productName=document.createElement("span");productName.className="order-combo-product-text";productName.textContent=part.name||"";
-   product.append(marker,productName);products.append(product);
-   (part.addons||[]).forEach(addon=>{const add=document.createElement("div");add.className="order-combo-product is-addon";const arrow=document.createElement("span");arrow.className="order-combo-product-marker";arrow.textContent="+";const addName=document.createElement("span");addName.className="order-combo-product-text";addName.textContent=addon.name;const addPrice=document.createElement("span");addPrice.className="order-combo-addon-price";addPrice.textContent=Number(addon.price)>0?"+"+money(addon.price):"Included";add.append(arrow,addName,addPrice);products.append(add);});
+   product.append(marker,productName);productGroup.append(product);
+   (part.addons||[]).forEach(addon=>{const add=document.createElement("div");add.className="order-combo-product is-addon";const arrow=document.createElement("span");arrow.className="order-combo-product-marker";arrow.textContent="↳";const addName=document.createElement("span");addName.className="order-combo-product-text";addName.textContent=addon.name+" · ADD-ON FOR "+(part.name||"this item");const addPrice=document.createElement("span");addPrice.className="order-combo-addon-price";addPrice.textContent=Number(addon.price)>0?"+"+money(addon.price):"Included";add.append(arrow,addName,addPrice);productGroup.append(add);});
+   products.append(productGroup);
   });
   section.append(slotLabel,products);breakdown.append(section);
  });
