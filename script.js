@@ -683,7 +683,7 @@ const body=document.body,toggle=document.querySelector('[data-toggle]'),close=do
       const title=document.createElement('strong');title.textContent=item.name;titleLine.append(title);
       info.append(titleLine);
       if(item.combo_variant){
-        const includedItems=String(item.combo_included||'').split(/\s*\+\s*/).filter(Boolean);
+        const includedItems=item.combo_id==='make-your-own'&&Array.isArray(item.combo_components)?item.combo_components.map(part=>part.name):String(item.combo_included||'').split(/\s*\+\s*/).filter(Boolean);
         const productsWrap=document.createElement('div');
         productsWrap.className='tcc-combo-cart-products';
         const productLine=(name,kind='included')=>{
