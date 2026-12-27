@@ -771,7 +771,7 @@ const body=document.body,toggle=document.querySelector('[data-toggle]'),close=do
       minus.addEventListener('click',()=>{item.qty=Math.max(1,(Number(item.qty)||1)-1);save();render()});
       plus.addEventListener('click',()=>{item.qty=(Number(item.qty)||1)+1;save();render()});
       qty.append(minus,qtyValue,plus);
-      if(item.combo_id){const edit=document.createElement('button');edit.type='button';edit.className='tcc-wish-edit';edit.textContent='Edit';edit.setAttribute('aria-label','Edit options for '+item.name);edit.addEventListener('click',()=>{if(item.combo_id==='make-your-own')window.dispatchEvent(new CustomEvent('tcc:makeown-edit',{detail:item}));else openTccComboModal(item.combo_id,item);});price.append(edit);}
+      if(item.combo_id){const edit=document.createElement('button');edit.type='button';edit.className='tcc-wish-edit';edit.textContent='Edit';edit.setAttribute('aria-label','Edit options for '+item.name);edit.addEventListener('click',()=>{openTccComboModal(item.combo_id,item);});price.append(edit);}
       else if((item.addons||[]).length){const edit=document.createElement('button');edit.type='button';edit.className='tcc-wish-edit';edit.textContent='Edit';edit.setAttribute('aria-label','Edit add-ons for '+item.name);edit.addEventListener('click',()=>{const card=[...document.querySelectorAll('.m-item')].find(node=>sameProduct(item,getData(node)));if(card)openChoice(card,getData(card),addonOptions(card),item);});price.append(edit);}
       const remove=document.createElement('button');remove.type='button';remove.className='tcc-wish-remove';remove.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M9 7V4h6v3m3 0-1 13H7L6 7m3 3v7m6-7v7"/></svg>';remove.setAttribute('aria-label','Remove '+item.name);remove.title='Remove '+item.name;remove.addEventListener('click',()=>{items=items.filter(x=>x!==item);save();render()});
       price.append(amount,qty,remove);row.append(info,price,noteEditor);list.append(row);
@@ -796,13 +796,6 @@ const body=document.body,toggle=document.querySelector('[data-toggle]'),close=do
     backdrop.querySelectorAll('[data-table]').forEach(button=>button.classList.toggle('active',button.dataset.table===selectedTable));
     const tableValue=backdrop.querySelector('.tcc-table-picker-value');
     if(tableValue)tableValue.textContent=selectedTable||'Not selected';
-  };
-  // Public bridge for the dedicated Make Your Own Combo builder; cart state stays inside this module.
-  window.TCCMakeOwnSave=(comboItem,existingItem=null)=>{
-    if(!comboItem||comboItem.combo_id!=='make-your-own'||!Array.isArray(comboItem.combo_components))return false;if(!tccCustomerOrderingEnabled){alert('Online ordering is currently paused. Please ask our team for assistance.');return false;}
-    if(existingItem)items=items.map(item=>item===existingItem?{...comboItem,qty:existingItem.qty||1,lineId:existingItem.lineId,fulfillment_type:existingItem.fulfillment_type,note:existingItem.note||''}:item);
-    else items.push(comboItem);
-    save();render();return true;
   };
   const placeWishlistButton=(card,btn)=>{
     const control=btn.closest('.tcc-menu-qty')||btn;
