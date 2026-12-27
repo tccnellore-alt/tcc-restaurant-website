@@ -16,7 +16,7 @@ const readProducts=()=>{
   if(!heading)return;
   const group=section.closest('.menu-group')?.getAttribute('data-group')||'Menu';
   section.querySelectorAll('.m-item').forEach(card=>{
-   const name=clean(card.querySelector('h3')?.textContent);
+   const heading=card.querySelector('h3')?.cloneNode(true);heading?.querySelectorAll('.tcc-bestseller-badge,.tcc-new-arrival-badge,.tcc-special-badge,.food-badge,.availability-status,[class*="bestseller"],[class*="best-seller"]').forEach(el=>el.remove());const name=clean(heading?.textContent);
    const priceText=clean(card.querySelector(':scope > strong')?.textContent);
    const price=Number((priceText.match(/[\\d,]+/)||['0'])[0].replace(/,/g,''));
    if(!name||!price)return;
