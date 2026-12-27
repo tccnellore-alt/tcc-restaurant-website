@@ -766,7 +766,7 @@ const body=document.body,toggle=document.querySelector('[data-toggle]'),close=do
       minus.addEventListener('click',()=>{item.qty=Math.max(1,(Number(item.qty)||1)-1);save();render()});
       plus.addEventListener('click',()=>{item.qty=(Number(item.qty)||1)+1;save();render()});
       qty.append(minus,qtyValue,plus);
-      if(item.combo_id){const edit=document.createElement('button');edit.type='button';edit.className='tcc-wish-edit';edit.textContent='Edit';edit.setAttribute('aria-label','Edit options for '+item.name);edit.addEventListener('click',()=>openTccComboModal(item.combo_id,item));price.append(edit);}
+      if(item.combo_id){const edit=document.createElement('button');edit.type='button';edit.className='tcc-wish-edit';edit.textContent='Edit';edit.setAttribute('aria-label','Edit options for '+item.name);edit.addEventListener('click',()=>{if(item.combo_id==='make-your-own')window.dispatchEvent(new CustomEvent('tcc:makeown-edit',{detail:item}));else openTccComboModal(item.combo_id,item);});price.append(edit);}
       else if((item.addons||[]).length){const edit=document.createElement('button');edit.type='button';edit.className='tcc-wish-edit';edit.textContent='Edit';edit.setAttribute('aria-label','Edit add-ons for '+item.name);edit.addEventListener('click',()=>{const card=[...document.querySelectorAll('.m-item')].find(node=>sameProduct(item,getData(node)));if(card)openChoice(card,getData(card),addonOptions(card),item);});price.append(edit);}
       const remove=document.createElement('button');remove.type='button';remove.className='tcc-wish-remove';remove.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M9 7V4h6v3m3 0-1 13H7L6 7m3 3v7m6-7v7"/></svg>';remove.setAttribute('aria-label','Remove '+item.name);remove.title='Remove '+item.name;remove.addEventListener('click',()=>{items=items.filter(x=>x!==item);save();render()});
       price.append(amount,qty,remove);row.append(info,price,noteEditor);list.append(row);
@@ -791,6 +791,13 @@ const body=document.body,toggle=document.querySelector('[data-toggle]'),close=do
     backdrop.querySelectorAll('[data-table]').forEach(button=>button.classList.toggle('active',button.dataset.table===selectedTable));
     const tableValue=backdrop.querySelector('.tcc-table-picker-value');
     if(tableValue)tableValue.textContent=selectedTable||'Not selected';
+  };
+  // Public bridge for the dedicated Make Your Own Combo builder; cart state stays inside this module.
+  window.TCCMakeOwnSave=(comboItem,existingItem=null)=>{
+    if(!comboItem||comboItem.combo_id!=='make-your-own'||!Array.isArray(comboItem.combo_components))return false;
+    if(existingItem)items=items.map(item=>item===existingItem?{...comboItem,qty:existingItem.qty||1,lineId:existingItem.lineId,fulfillment_type:existingItem.fulfillment_type,note:existingItem.note||''}:item);
+    else items.push(comboItem);
+    save();render();return true;
   };
   const placeWishlistButton=(card,btn)=>{
     const control=btn.closest('.tcc-menu-qty')||btn;
@@ -1113,7 +1120,7 @@ const body=document.body,toggle=document.querySelector('[data-toggle]'),close=do
       const apiResponse=await fetch('https://pcxsdypqlavtulidpydn.supabase.co/functions/v1/tcc-orders?action=create-order',{
         method:'POST',
         headers:{'Content-Type':'application/json','apikey':'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBjeHNkeXBxbGF2dHVsaWRweWRuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQ2NzM3MjcsImV4cCI6MjExMDI0OTcyN30.RJ6Q8gcGbC-cfX93oG-6Y7-YGpNkUCDzkrDioTHgM_A','Authorization':'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBjeHNkeXBxbGF2dHVsaWRweWRuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQ2NzM3MjcsImV4cCI6MjExMDI0OTcyN30.RJ6Q8gcGbC-cfX93oG-6Y7-YGpNkUCDzkrDioTHgM_A'},
-        body:JSON.stringify({idempotency_key:requestKey,parent_order_number:continuationOrder?.order_number||null,customer_name:customerName.trim(),customer_phone:normalizedPhone,order_type:orderType,table_number:tableNumber,table_qr_token:tableQrToken||null,items:items.map(item=>({name:item.name,product_key:item.key||((item.category||'Menu')+'|'+item.name).toLowerCase(),quantity:item.qty,unit_price:item.price,category:item.category,section:item.section,addons:item.addons||[],note:item.note||'',fulfillment_type:orderType==='takeaway'?'takeaway':(item.fulfillment_type==='takeaway'?'takeaway':'dine-in'),...(item.combo_variant?{combo_id:item.combo_id,combo_variant_id:item.combo_variant_id,combo_variant:item.combo_variant,combo_included:item.combo_included,combo_original_price:item.original_price,combo_savings:item.combo_savings}: {})}))})
+        body:JSON.stringify({idempotency_key:requestKey,parent_order_number:continuationOrder?.order_number||null,customer_name:customerName.trim(),customer_phone:normalizedPhone,order_type:orderType,table_number:tableNumber,table_qr_token:tableQrToken||null,items:items.map(item=>({name:item.name,product_key:item.key||((item.category||'Menu')+'|'+item.name).toLowerCase(),quantity:item.qty,unit_price:item.price,category:item.category,section:item.section,addons:item.addons||[],note:item.note||'',fulfillment_type:orderType==='takeaway'?'takeaway':(item.fulfillment_type==='takeaway'?'takeaway':'dine-in'),...(item.combo_variant?{combo_id:item.combo_id,combo_variant_id:item.combo_variant_id,combo_variant:item.combo_variant,combo_included:item.combo_included,combo_original_price:item.original_price,combo_savings:item.combo_savings,...(item.combo_components?{combo_components:item.combo_components}:{})}: {})}))})
       });
       const saved=await apiResponse.json().catch(()=>({}));
       if(!apiResponse.ok||!saved.order)throw new Error(saved.error||'We could not confirm your order. Your cart is saved; please retry.');
