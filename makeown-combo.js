@@ -1,7 +1,7 @@
 (()=>{'use strict';
 const launch=document.getElementById('tccMakeOwnLaunch');if(!launch)return;
 const money=n=>'₹'+Math.round(Number(n)||0).toLocaleString('en-IN');
-const clean=s=>String(s||'').replace(/\\s+/g,' ').trim();
+const clean=s=>String(s||'').replace(/\s+/g,' ').trim();
 const groups=[
  {id:'main',title:'Choose your main',hint:'One main · required',sections:['Rice Bowls','Pastas','Pizzas · Veg','Pizzas · Non-Veg','Burgers · Veg','Burgers · Non-Veg','Sandwiches · Veg','Sandwiches · Non-Veg']},
  {id:'side',title:'Choose a side',hint:'One side · required',sections:['Appetizers · Veg','Appetizers · Non-Veg']},
@@ -18,7 +18,7 @@ const readProducts=()=>{
   section.querySelectorAll('.m-item').forEach(card=>{
    const heading=card.querySelector('h3')?.cloneNode(true);heading?.querySelectorAll('.tcc-bestseller-badge,.tcc-new-arrival-badge,.tcc-special-badge,.food-badge,.availability-status,[class*="bestseller"],[class*="best-seller"]').forEach(el=>el.remove());const name=clean(heading?.textContent);
    const priceText=clean(card.querySelector(':scope > strong')?.textContent);
-   const price=Number((priceText.match(/[\\d,]+/)||['0'])[0].replace(/,/g,''));
+   const price=Number((priceText.match(/[\d,]+/)||['0'])[0].replace(/,/g,''));
    if(!name||!price)return;
    const img=card.querySelector('img.m-photo,img');
    const unavailable=!!card.querySelector('.availability-status')||card.classList.contains('sold-out')||card.getAttribute('data-availability')==='sold_out';
