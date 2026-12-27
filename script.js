@@ -794,7 +794,7 @@ const body=document.body,toggle=document.querySelector('[data-toggle]'),close=do
   };
   // Public bridge for the dedicated Make Your Own Combo builder; cart state stays inside this module.
   window.TCCMakeOwnSave=(comboItem,existingItem=null)=>{
-    if(!comboItem||comboItem.combo_id!=='make-your-own'||!Array.isArray(comboItem.combo_components))return false;
+    if(!comboItem||comboItem.combo_id!=='make-your-own'||!Array.isArray(comboItem.combo_components))return false;if(!tccCustomerOrderingEnabled){alert('Online ordering is currently paused. Please ask our team for assistance.');return false;}
     if(existingItem)items=items.map(item=>item===existingItem?{...comboItem,qty:existingItem.qty||1,lineId:existingItem.lineId,fulfillment_type:existingItem.fulfillment_type,note:existingItem.note||''}:item);
     else items.push(comboItem);
     save();render();return true;
