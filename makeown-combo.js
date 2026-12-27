@@ -4,10 +4,10 @@ const money=n=>'₹'+Math.round(Number(n)||0).toLocaleString('en-IN');
 const clean=s=>String(s||'').replace(/\s+/g,' ').replace(/[·•]/g,'·').trim();
 const norm=s=>clean(s).toLocaleLowerCase('en').replace(/\s*·\s*/g,'·');
 const groups=[
- {id:'main',title:'Choose your main',hint:'One main · required',sections:['Rice Bowls','Pastas','Pizzas · Veg','Pizzas · Non-Veg','Burgers · Veg','Burgers · Non-Veg','Sandwiches · Veg','Sandwiches · Non-Veg']},
- {id:'side',title:'Choose a side',hint:'One side · required',sections:['Appetizers · Veg','Appetizers · Non-Veg']},
- {id:'drink',title:'Choose your drink',hint:'One drink · required',sections:['Cold Coffee','Cold Brew','TCC Specials','Mojitos','Fizzy','Iced Tea','Shakes','Teas']},
- {id:'dessert',title:'Add a dessert',hint:'Optional · one dessert',sections:['Desserts']}
+ {id:'main',title:'Choose your mains',hint:'Select 1–2 mains',min:1,max:2,sections:['Rice Bowls','Pastas','Pizzas · Veg','Pizzas · Non-Veg','Burgers · Veg','Burgers · Non-Veg','Sandwiches · Veg','Sandwiches · Non-Veg']},
+ {id:'side',title:'Choose your sides',hint:'Select 1–3 sides',min:1,max:3,sections:['Appetizers · Veg','Appetizers · Non-Veg']},
+ {id:'drink',title:'Choose your drinks',hint:'Select 1–3 drinks',min:1,max:3,sections:['Cold Coffee','Cold Brew','TCC Specials','Mojitos','Fizzy','Iced Tea','Shakes','Teas']},
+ {id:'dessert',title:'Add desserts',hint:'Optional · select up to 2',min:0,max:2,sections:['Desserts']}
 ];
 const categoryFor=section=>section.startsWith('Appetizers')?'Starters & Snacks':section;
 const readProducts=()=>{
@@ -33,45 +33,47 @@ const readProducts=()=>{
  });
  return result;
 };
-let products=readProducts(),selected={},editing=null,step=0,dessertSkipped=false;
+let products=readProducts(),selected={main:[],side:[],drink:[],dessert:[]},editing=null,step=0,dessertSkipped=false;
 const modal=document.createElement('div');modal.className='tcc-makeown-modal';modal.setAttribute('aria-hidden','true');
 modal.innerHTML='<section class="tcc-makeown-panel" role="dialog" aria-modal="true" aria-labelledby="tccMakeOwnTitle"><header class="tcc-makeown-head"><div><span class="tcc-makeown-eyebrow">THE TCC COMBO STUDIO</span><h2 id="tccMakeOwnTitle">Make it yours.</h2><p>Four simple choices. One delicious combo.</p></div><button type="button" class="tcc-makeown-close" aria-label="Close builder">×</button></header><div class="tcc-makeown-progress"><div class="tcc-makeown-progress-fill"></div></div><div class="tcc-makeown-layout"><main class="tcc-makeown-main"><div class="tcc-makeown-step-label"></div><div class="tcc-makeown-options"></div><div class="tcc-makeown-nav"><button type="button" class="tcc-makeown-back">Back</button><button type="button" class="tcc-makeown-next">Continue →</button></div></main><aside class="tcc-makeown-summary"><div class="tcc-makeown-tray"><span class="tcc-makeown-tray-kicker">YOUR COMBO TRAY</span><div class="tcc-makeown-slots"></div></div><div class="tcc-makeown-price"><div><span>Menu total</span><del class="tcc-makeown-original">₹0</del></div><div><span>Your 10% saving</span><strong class="tcc-makeown-saving">−₹0</strong></div><div class="tcc-makeown-total"><span>Combo price</span><strong class="tcc-makeown-payable">₹0</strong></div><small>Takeaway packing: +₹10 per selected item, as usual.</small></div><button type="button" class="tcc-makeown-add" disabled>Add combo to cart</button></aside></div></section>';
 document.body.append(modal);
 const $=s=>modal.querySelector(s);
-const chosen=()=>groups.map(g=>({group:g,product:selected[g.id]})).filter(x=>x.product);
+const chosen=()=>groups.flatMap(g=>(selected[g.id]||[]).map(product=>({group:g,product})));
 const total=()=>chosen().reduce((s,x)=>s+x.product.price,0);
+const countFor=g=>(selected[g.id]||[]).length;
+const ready=()=>groups.filter(g=>g.min>0).every(g=>countFor(g)>=g.min);
 const eligible=g=>Object.values(products).filter(p=>g.sections.some(section=>norm(section)===norm(p.section))&&!p.unavailable).sort((a,b)=>a.name.localeCompare(b.name));
 const updateSummary=()=>{
  const entries=chosen(),sum=total(),discount=Math.round(sum*.10),payable=sum-discount;
- $('.tcc-makeown-slots').innerHTML=groups.map(g=>{const p=selected[g.id];return '<div class="tcc-makeown-slot '+(p?'is-filled':'')+'">'+(p&&p.image?'<img src="'+p.image.replace(/"/g,'&quot;')+'" alt="">':'<span class="tcc-makeown-slot-icon">'+({main:'🍽',side:'🥗',drink:'🥤',dessert:'🍰'}[g.id])+'</span>')+'<span><small>'+g.title.replace('Choose ','')+'</small><strong>'+(p?p.name:(g.id==='dessert'?'Add dessert':'Choose '+g.id))+'</strong></span>'+(p?'<b>✓</b>':'')+'</div>';}).join('');
+ $('.tcc-makeown-slots').innerHTML=groups.map(g=>{const list=selected[g.id]||[];return '<div class="tcc-makeown-slot '+(list.length?'is-filled':'')+'"><span class="tcc-makeown-slot-icon">'+({main:'🍽',side:'🥗',drink:'🥤',dessert:'🍰'}[g.id])+'</span><span><small>'+g.title+' · '+list.length+'/'+g.max+'</small><strong>'+(list.length?list.map(p=>p.name).join(', '):(g.id==='dessert'?'Optional':'Choose '+g.id))+'</strong></span>'+(list.length?'<b>✓</b>':'')+'</div>';}).join('');
  $('.tcc-makeown-original').textContent=money(sum);$('.tcc-makeown-saving').textContent='−'+money(discount);$('.tcc-makeown-payable').textContent=money(payable);
- const ready=!!selected.main&&!!selected.side&&!!selected.drink;
- $('.tcc-makeown-add').disabled=!ready;
- $('.tcc-makeown-add').textContent=ready?'Add combo · '+money(payable):'Complete main, side & drink';
+ const canAdd=ready();
+ $('.tcc-makeown-add').disabled=!canAdd;
+ $('.tcc-makeown-add').textContent=canAdd?'Add combo · '+money(payable):'Choose at least 1 main, side & drink';
 };
 const renderStep=()=>{
- const g=groups[step],list=eligible(g),required=g.id!=='dessert';
+ const g=groups[step],list=eligible(g),selectedList=selected[g.id]||[],count=selectedList.length;
  $('.tcc-makeown-step-label').innerHTML='<span>STEP '+(step+1)+' OF 4</span><h3>'+g.title+'</h3><small>'+g.hint+'</small>';
  $('.tcc-makeown-progress-fill').style.width=((step+1)/4*100)+'%';
- $('.tcc-makeown-back').disabled=step===0;$('.tcc-makeown-next').textContent=step===3?'Review combo ✓':'Continue →';$('.tcc-makeown-next').disabled=required&&!selected[g.id];
- $('.tcc-makeown-options').innerHTML=(list.length?list.map(p=>'<button type="button" class="tcc-makeown-product '+(selected[g.id]?.key===p.key?'is-selected':'')+'" data-product-key="'+p.key.replace(/"/g,'&quot;')+'">'+(p.image?'<img src="'+p.image.replace(/"/g,'&quot;')+'" alt="" loading="lazy">':'<span class="tcc-makeown-no-image">TCC</span>')+'<span class="tcc-makeown-product-info"><strong>'+p.name+'</strong><small>'+p.section+'</small>'+(p.addons?.length?'<small class="tcc-makeown-addon-note">Add-ons available: '+p.addons.join(' · ')+'</small>':'')+'</span><b>'+money(p.price)+'</b><i>'+(selected[g.id]?.key===p.key?'✓':'＋')+'</i></button>').join(''):'<p class="tcc-makeown-empty">No available items found in this category. Please refresh the menu or contact TCC.</p>')+(g.id==='dessert'&&!dessertSkipped?'<button type="button" class="tcc-makeown-skip" data-skip-dessert="true">No dessert, thank you <span>Skip this step</span></button>':(g.id==='dessert'&&dessertSkipped?'<p class="tcc-makeown-skipped">Dessert skipped ✓</p>':''));
+ $('.tcc-makeown-back').disabled=step===0;$('.tcc-makeown-next').textContent=step===3?'Review combo ✓':'Continue →';$('.tcc-makeown-next').disabled=count<g.min;
+ $('.tcc-makeown-options').innerHTML=(list.length?list.map(p=>'<button type="button" class="tcc-makeown-product '+(selectedList.some(x=>x.key===p.key)?'is-selected':'')+'" data-product-key="'+p.key.replace(/"/g,'&quot;')+'">'+(p.image?'<img src="'+p.image.replace(/"/g,'&quot;')+'" alt="" loading="lazy">':'<span class="tcc-makeown-no-image">TCC</span>')+'<span class="tcc-makeown-product-info"><strong>'+p.name+'</strong><small>'+p.section+'</small>'+(p.addons?.length?'<small class="tcc-makeown-addon-note">Add-ons available: '+p.addons.join(' · ')+'</small>':'')+'</span><b>'+money(p.price)+'</b><i>'+(selectedList.some(x=>x.key===p.key)?'✓':'＋')+'</i></button>').join(''):'<p class="tcc-makeown-empty">No available items found in this category. Please refresh the menu or contact TCC.</p>')+(g.id==='dessert'&&!dessertSkipped?'<button type="button" class="tcc-makeown-skip" data-skip-dessert="true">No dessert, thank you <span>Skip this step</span></button>':(g.id==='dessert'&&dessertSkipped?'<p class="tcc-makeown-skipped">Dessert skipped ✓</p>':''));
  updateSummary();
 };
 const open=(item=null)=>{
- products=readProducts();editing=item;selected={};dessertSkipped=false;
- if(item?.combo_components){for(const component of item.combo_components){const g=groups.find(x=>x.id===component.slot);const p=Object.values(products).find(x=>x.name===component.name);if(g&&p&&!p.unavailable)selected[g.id]=p;}}
+ products=readProducts();editing=item;selected={main:[],side:[],drink:[],dessert:[]};dessertSkipped=false;
+ if(item?.combo_components){for(const component of item.combo_components){const g=groups.find(x=>x.id===component.slot);const p=Object.values(products).find(x=>x.name===component.name);if(g&&p&&!p.unavailable&&!selected[g.id].some(x=>x.key===p.key))selected[g.id].push(p);}}
  step=0;renderStep();modal.classList.add('is-open');modal.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';$('.tcc-makeown-close').focus();
 };
 const close=()=>{modal.classList.remove('is-open');modal.setAttribute('aria-hidden','true');document.body.style.overflow='';editing=null;};
 launch.addEventListener('click',()=>open());
 $('.tcc-makeown-close').addEventListener('click',close);modal.addEventListener('click',e=>{if(e.target===modal)close();});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modal.classList.contains('is-open'))close();});
-$('.tcc-makeown-options').addEventListener('click',e=>{const btn=e.target.closest('[data-product-key]');if(!btn)return;const p=products[btn.dataset.productKey];if(!p||p.unavailable)return;selected[groups[step].id]=p;renderStep();});
-$('.tcc-makeown-options').addEventListener('click',e=>{if(e.target.closest('[data-skip-dessert]')){delete selected.dessert;dessertSkipped=true;renderStep();}});
+$('.tcc-makeown-options').addEventListener('click',e=>{const btn=e.target.closest('[data-product-key]');if(!btn)return;const p=products[btn.dataset.productKey],g=groups[step];if(!p||p.unavailable)return;const list=selected[g.id]||(selected[g.id]=[]),at=list.findIndex(x=>x.key===p.key);if(at>=0)list.splice(at,1);else if(list.length<g.max)list.push(p);else{const note=$('.tcc-makeown-step-label small');if(note)note.textContent='Maximum '+g.max+' selections reached. Remove one to choose another.';return;}if(g.id==='dessert'&&list.length)dessertSkipped=false;renderStep();});
+$('.tcc-makeown-options').addEventListener('click',e=>{if(e.target.closest('[data-skip-dessert]')){selected.dessert=[];dessertSkipped=true;renderStep();}});
 $('.tcc-makeown-back').addEventListener('click',()=>{if(step>0){step--;renderStep();}});
-$('.tcc-makeown-next').addEventListener('click',()=>{if(step<3){if(groups[step].id==='dessert'||selected[groups[step].id]){step++;renderStep();}}else{$('.tcc-makeown-add').focus();}});
+$('.tcc-makeown-next').addEventListener('click',()=>{if(step<3){if(countFor(groups[step])>=groups[step].min){step++;renderStep();}}else{$('.tcc-makeown-add').focus();}});
 $('.tcc-makeown-add').addEventListener('click',()=>{
- const entries=chosen();if(!selected.main||!selected.side||!selected.drink)return;
+ const entries=chosen();if(!ready())return;
  const sum=total(),discount=Math.round(sum*.10),price=sum-discount;
  const components=entries.map(x=>({slot:x.group.id,name:x.product.name,category:x.product.category,section:x.product.section,price:x.product.price,key:x.product.key}));
  const included=components.map(x=>x.name).join(' + ');
