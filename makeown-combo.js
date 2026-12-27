@@ -4,10 +4,10 @@ const money=n=>'₹'+Math.round(Number(n)||0).toLocaleString('en-IN');
 const clean=s=>String(s||'').replace(/\s+/g,' ').replace(/[·•]/g,'·').trim();
 const norm=s=>clean(s).toLocaleLowerCase('en').replace(/\s*·\s*/g,'·');
 const groups=[
- {id:'main',title:'Choose your mains',hint:'Select 1–2 mains',min:1,max:2,sections:['Rice Bowls','Pastas','Pizzas · Veg','Pizzas · Non-Veg','Burgers · Veg','Burgers · Non-Veg','Sandwiches · Veg','Sandwiches · Non-Veg']},
- {id:'side',title:'Choose your sides',hint:'Select 1–3 sides',min:1,max:3,sections:['Appetizers · Veg','Appetizers · Non-Veg']},
- {id:'drink',title:'Choose your drinks',hint:'Select 1–3 drinks',min:1,max:3,sections:['Cold Coffee','Cold Brew','TCC Specials','Mojitos','Fizzy','Iced Tea','Shakes','Teas']},
- {id:'dessert',title:'Add desserts',hint:'Optional · select up to 2',min:0,max:2,sections:['Desserts']}
+ {id:'main',title:'Choose your mains',hint:'Select 1–5 mains',min:1,max:5,sections:['Rice Bowls','Pastas','Pizzas · Veg','Pizzas · Non-Veg','Burgers · Veg','Burgers · Non-Veg','Sandwiches · Veg','Sandwiches · Non-Veg']},
+ {id:'side',title:'Choose your sides',hint:'Select 1–5 sides',min:1,max:5,sections:['Appetizers · Veg','Appetizers · Non-Veg']},
+ {id:'drink',title:'Choose your drinks',hint:'Select 1–5 drinks',min:1,max:5,sections:['Cold Coffee','Cold Brew','TCC Specials','Mojitos','Fizzy','Iced Tea','Shakes','Teas']},
+ {id:'dessert',title:'Add desserts',hint:'Optional · select up to 5',min:0,max:5,sections:['Desserts']}
 ];
 const categoryFor=section=>section.startsWith('Appetizers')?'Starters & Snacks':section;
 const readProducts=()=>{
@@ -35,7 +35,7 @@ const readProducts=()=>{
 };
 let products=readProducts(),selected={main:[],side:[],drink:[],dessert:[]},editing=null,step=0,dessertSkipped=false;
 const modal=document.createElement('div');modal.className='tcc-makeown-modal';modal.setAttribute('aria-hidden','true');
-modal.innerHTML='<section class="tcc-makeown-panel" role="dialog" aria-modal="true" aria-labelledby="tccMakeOwnTitle"><header class="tcc-makeown-head"><div><span class="tcc-makeown-eyebrow">THE TCC COMBO STUDIO</span><h2 id="tccMakeOwnTitle">Make it yours.</h2><p>Four simple choices. One delicious combo.</p></div><button type="button" class="tcc-makeown-close" aria-label="Close builder">×</button></header><div class="tcc-makeown-progress"><div class="tcc-makeown-progress-fill"></div></div><div class="tcc-makeown-layout"><main class="tcc-makeown-main"><div class="tcc-makeown-step-label"></div><div class="tcc-makeown-options"></div><div class="tcc-makeown-nav"><button type="button" class="tcc-makeown-back">Back</button><button type="button" class="tcc-makeown-next">Continue →</button></div></main><aside class="tcc-makeown-summary"><div class="tcc-makeown-tray"><span class="tcc-makeown-tray-kicker">YOUR COMBO TRAY</span><div class="tcc-makeown-slots"></div></div><div class="tcc-makeown-price"><div><span>Menu total</span><del class="tcc-makeown-original">₹0</del></div><div><span>Your 10% saving</span><strong class="tcc-makeown-saving">−₹0</strong></div><div class="tcc-makeown-total"><span>Combo price</span><strong class="tcc-makeown-payable">₹0</strong></div><small>Takeaway packing: +₹10 per selected item, as usual.</small></div><button type="button" class="tcc-makeown-add" disabled>Add combo to cart</button></aside></div></section>';
+modal.innerHTML='<section class="tcc-makeown-panel" role="dialog" aria-modal="true" aria-labelledby="tccMakeOwnTitle"><header class="tcc-makeown-head"><div><span class="tcc-makeown-eyebrow">THE TCC COMBO STUDIO</span><h2 id="tccMakeOwnTitle">Make it yours.</h2><p>Four simple choices. One delicious combo.</p></div><button type="button" class="tcc-makeown-close" aria-label="Close builder">×</button></header><div class="tcc-makeown-progress"><div class="tcc-makeown-progress-fill"></div></div><div class="tcc-makeown-layout"><main class="tcc-makeown-main"><div class="tcc-makeown-step-label"></div><div class="tcc-makeown-options"></div><div class="tcc-makeown-nav"><button type="button" class="tcc-makeown-back">Back</button><button type="button" class="tcc-makeown-next">Continue →</button></div></main><aside class="tcc-makeown-summary"><div class="tcc-makeown-tray"><span class="tcc-makeown-tray-kicker">YOUR COMBO TRAY</span><div class="tcc-makeown-slots"></div></div><div class="tcc-makeown-price"><div><span>Menu total</span><del class="tcc-makeown-original">₹0</del></div><div><span class="tcc-makeown-discount-label">Your combo saving</span><strong class="tcc-makeown-saving">−₹0</strong></div><div class="tcc-makeown-total"><span>Combo price</span><strong class="tcc-makeown-payable">₹0</strong></div><small>Takeaway packing: +₹10 per selected item, as usual.</small></div><button type="button" class="tcc-makeown-add" disabled>Add combo to cart</button></aside></div></section>';
 document.body.append(modal);
 const $=s=>modal.querySelector(s);
 const chosen=()=>groups.flatMap(g=>(selected[g.id]||[]).map(product=>({group:g,product})));
@@ -44,9 +44,9 @@ const countFor=g=>(selected[g.id]||[]).length;
 const ready=()=>groups.filter(g=>g.min>0).every(g=>countFor(g)>=g.min);
 const eligible=g=>Object.values(products).filter(p=>g.sections.some(section=>norm(section)===norm(p.section))&&!p.unavailable).sort((a,b)=>a.name.localeCompare(b.name));
 const updateSummary=()=>{
- const entries=chosen(),sum=total(),discount=Math.round(sum*.10),payable=sum-discount;
+ const entries=chosen(),sum=total(),rate=entries.length>=5?.10:.05,discount=Math.round(sum*rate),payable=sum-discount;
  $('.tcc-makeown-slots').innerHTML=groups.map(g=>{const list=selected[g.id]||[];return '<div class="tcc-makeown-slot '+(list.length?'is-filled':'')+'"><span class="tcc-makeown-slot-icon">'+({main:'🍽',side:'🥗',drink:'🥤',dessert:'🍰'}[g.id])+'</span><span><small>'+g.title+' · '+list.length+'/'+g.max+'</small><strong>'+(list.length?list.map(p=>p.name).join(', '):(g.id==='dessert'?'Optional':'Choose '+g.id))+'</strong></span>'+(list.length?'<b>✓</b>':'')+'</div>';}).join('');
- $('.tcc-makeown-original').textContent=money(sum);$('.tcc-makeown-saving').textContent='−'+money(discount);$('.tcc-makeown-payable').textContent=money(payable);
+ $('.tcc-makeown-original').textContent=money(sum);$('.tcc-makeown-discount-label').textContent=(rate*100)+'% combo saving';$('.tcc-makeown-saving').textContent='−'+money(discount);$('.tcc-makeown-payable').textContent=money(payable);
  const canAdd=ready();
  $('.tcc-makeown-add').disabled=!canAdd;
  $('.tcc-makeown-add').textContent=canAdd?'Add combo · '+money(payable):'Choose at least 1 main, side & drink';
@@ -74,7 +74,7 @@ $('.tcc-makeown-back').addEventListener('click',()=>{if(step>0){step--;renderSte
 $('.tcc-makeown-next').addEventListener('click',()=>{if(step<3){if(countFor(groups[step])>=groups[step].min){step++;renderStep();}}else{$('.tcc-makeown-add').focus();}});
 $('.tcc-makeown-add').addEventListener('click',()=>{
  const entries=chosen();if(!ready())return;
- const sum=total(),discount=Math.round(sum*.10),price=sum-discount;
+ const sum=total(),rate=chosen().length>=5?.10:.05,discount=Math.round(sum*rate),price=sum-discount;
  const components=entries.map(x=>({slot:x.group.id,name:x.product.name,category:x.product.category,section:x.product.section,price:x.product.price,key:x.product.key}));
  const included=components.map(x=>x.name).join(' + ');
  const item={name:'Make Your Own Combo',price,original_price:sum,combo_savings:discount,combo_id:'make-your-own',combo_variant:'Custom selection',combo_variant_id:'custom',combo_included:included,combo_components:components,category:'TCC Combos',section:'TCC Combos',key:'tcc-combo|make-your-own|'+components.map(x=>x.key).join('|'),addons:[],note:'',qty:1,lineId:editing?.lineId||('makeown-'+Date.now()),...(editing?{fulfillment_type:editing.fulfillment_type}: {})};
