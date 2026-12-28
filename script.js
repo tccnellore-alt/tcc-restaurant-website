@@ -807,18 +807,20 @@ const body=document.body,toggle=document.querySelector('[data-toggle]'),close=do
         return;
       }
     }
-    const price=card.querySelector(':scope > strong');
+    const price=card.querySelector(':scope > strong, :scope > .tcc-price-action-row > strong');
+    const info=card.querySelector('.m-item-info')||card;
     if(price){
-      let row=card.querySelector(':scope > .tcc-price-action-row');
+      let row=card.querySelector(':scope > .tcc-price-action-row, .m-item-info > .tcc-price-action-row');
       if(!row){
         row=document.createElement('div');
         row.className='tcc-price-action-row';
-        price.parentElement.insertBefore(row,price);
+        info.appendChild(row);
+      }else if(row.parentElement!==info){
+        info.appendChild(row);
       }
       if(price.parentElement!==row)row.appendChild(price);
       if(control.parentElement!==row)row.appendChild(control);
     }else{
-      const info=card.querySelector('.m-item-info')||card;
       if(control.parentElement!==info)info.appendChild(control);
     }
   };
