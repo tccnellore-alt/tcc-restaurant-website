@@ -45,7 +45,7 @@ with params as (
   when 'Iced Latte' then 'Cold Coffee'
   when 'Iced Mocha' then 'Cold Coffee'
   when 'Spanish Iced Latte' then 'Cold Coffee'
-  when 'Orea Spanish Latte' then 'Cold Coffee'
+  when 'Oreo Spanish Latte' then 'Cold Coffee'
   when 'Biscoff Spanish Latte' then 'Cold Coffee'
   when 'Orange Espresso' then 'Cold Coffee'
   when 'Mont Blanc' then 'Cold Brew'
