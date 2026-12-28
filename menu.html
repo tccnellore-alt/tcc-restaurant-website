@@ -6043,3 +6043,40 @@ body:not(.menu-text-mode) .menu-group .m-item.tcc-best-seller-gold-card p::after
   box-shadow:none!important;
 }
 </style>
+
+<style id="tcc-best-seller-flat-gold-cleanup-v3">
+/* Best Seller cards: one consistent gold tone from description through price footer. */
+body:not(.menu-text-mode) .menu-section .m-item.tcc-best-seller-gold-card,
+body:not(.menu-text-mode) .menu-group .m-item.tcc-best-seller-gold-card{
+  background:#f0d894!important;
+  background-image:none!important;
+}
+body:not(.menu-text-mode) .menu-section .m-item.tcc-best-seller-gold-card .m-item-info,
+body:not(.menu-text-mode) .menu-group .m-item.tcc-best-seller-gold-card .m-item-info{
+  background:#f0d894!important;
+  background-image:none!important;
+  border:0!important;
+  box-shadow:none!important;
+}
+body:not(.menu-text-mode) .menu-section .m-item.tcc-best-seller-gold-card > strong,
+body:not(.menu-text-mode) .menu-group .m-item.tcc-best-seller-gold-card > strong{
+  background:#f0d894!important;
+  background-image:none!important;
+  border:0!important;
+  box-shadow:none!important;
+  color:#80632c!important;
+}
+/* Remove the unexplained empty white capsule; keep actual labelled cart controls intact. */
+body:not(.menu-text-mode) .menu-section .m-item.tcc-best-seller-gold-card input[type="checkbox"],
+body:not(.menu-text-mode) .menu-section .m-item.tcc-best-seller-gold-card input[type="radio"],
+body:not(.menu-text-mode) .menu-section .m-item.tcc-best-seller-gold-card label:empty,
+body:not(.menu-text-mode) .menu-section .m-item.tcc-best-seller-gold-card button:empty,
+body:not(.menu-text-mode) .menu-group .m-item.tcc-best-seller-gold-card input[type="checkbox"],
+body:not(.menu-text-mode) .menu-group .m-item.tcc-best-seller-gold-card input[type="radio"],
+body:not(.menu-text-mode) .menu-group .m-item.tcc-best-seller-gold-card label:empty,
+body:not(.menu-text-mode) .menu-group .m-item.tcc-best-seller-gold-card button:empty{
+  display:none!important;
+  appearance:none!important;
+  -webkit-appearance:none!important;
+}
+</style>
