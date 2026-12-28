@@ -6186,4 +6186,188 @@ body:not(.menu-text-mode) .menu-group .m-item.tcc-special-card .tcc-special-badg
     font-size:8px!important;
   }
 }
+
+/* TESTNEWV1 — horizontal mobile product cards, matching the approved reference. */
+@media(max-width:699px){
+  body:not(.menu-text-mode) .menu-page .menu-section .m-list,
+  body:not(.menu-text-mode) .menu-page .menu-group .m-list{
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr)!important;
+    gap:12px!important;
+    align-items:stretch!important;
+  }
+  body:not(.menu-text-mode) .menu-page .menu-section .m-item,
+  body:not(.menu-text-mode) .menu-page .menu-group .m-item{
+    position:relative!important;
+    display:flex!important;
+    flex-direction:row!important;
+    align-items:stretch!important;
+    width:100%!important;
+    min-width:0!important;
+    min-height:174px!important;
+    height:auto!important;
+    overflow:hidden!important;
+    border:1.5px solid #b79a5a!important;
+    border-radius:16px!important;
+    background:#fffdf7!important;
+    box-shadow:0 3px 12px rgba(23,61,49,.08)!important;
+  }
+  body:not(.menu-text-mode) .menu-page .menu-section .m-item .m-photo-wrap,
+  body:not(.menu-text-mode) .menu-page .menu-group .m-item .m-photo-wrap{
+    display:block!important;
+    position:relative!important;
+    flex:0 0 38%!important;
+    width:38%!important;
+    max-width:38%!important;
+    min-width:0!important;
+    height:auto!important;
+    min-height:174px!important;
+    aspect-ratio:4/5!important;
+    align-self:stretch!important;
+    overflow:hidden!important;
+    border-radius:0!important;
+    background:#eee8d9!important;
+  }
+  body:not(.menu-text-mode) .menu-page .menu-section .m-item .m-photo-wrap .m-photo,
+  body:not(.menu-text-mode) .menu-page .menu-group .m-item .m-photo-wrap .m-photo{
+    display:block!important;
+    width:100%!important;
+    height:100%!important;
+    min-height:174px!important;
+    object-fit:cover!important;
+    object-position:center!important;
+  }
+  body:not(.menu-text-mode) .menu-page .menu-section .m-item .m-item-info,
+  body:not(.menu-text-mode) .menu-page .menu-group .m-item .m-item-info{
+    display:flex!important;
+    flex:1 1 0!important;
+    flex-direction:column!important;
+    justify-content:flex-start!important;
+    align-items:stretch!important;
+    width:62%!important;
+    min-width:0!important;
+    padding:13px 12px 12px!important;
+    gap:7px!important;
+    box-sizing:border-box!important;
+  }
+  body:not(.menu-text-mode) .menu-page .menu-section .m-item .m-item-info h3,
+  body:not(.menu-text-mode) .menu-page .menu-group .m-item .m-item-info h3{
+    margin:0!important;
+    color:#173d31!important;
+    font:800 15px/1.25 Manrope,Arial,sans-serif!important;
+    overflow-wrap:anywhere!important;
+  }
+  body:not(.menu-text-mode) .menu-page .menu-section .m-item .m-item-info p,
+  body:not(.menu-text-mode) .menu-page .menu-group .m-item .m-item-info p{
+    margin:0!important;
+    color:#68716b!important;
+    font:500 12px/1.5 Manrope,Arial,sans-serif!important;
+    overflow-wrap:anywhere!important;
+  }
+  body:not(.menu-text-mode) .menu-page .menu-section .m-item .tcc-price-action-row,
+  body:not(.menu-text-mode) .menu-page .menu-group .m-item .tcc-price-action-row{
+    display:flex!important;
+    flex:0 0 auto!important;
+    flex-direction:column!important;
+    align-items:stretch!important;
+    justify-content:flex-end!important;
+    gap:8px!important;
+    width:100%!important;
+    min-width:0!important;
+    min-height:0!important;
+    margin:auto 0 0!important;
+    padding:4px 0 0!important;
+    box-sizing:border-box!important;
+  }
+  body:not(.menu-text-mode) .menu-page .menu-section .m-item .tcc-price-action-row>strong,
+  body:not(.menu-text-mode) .menu-page .menu-group .m-item .tcc-price-action-row>strong{
+    display:block!important;
+    flex:none!important;
+    width:auto!important;
+    height:auto!important;
+    min-height:0!important;
+    align-self:flex-start!important;
+    margin:0!important;
+    padding:0!important;
+    border:0!important;
+    border-radius:0!important;
+    background:transparent!important;
+    color:#92753c!important;
+    font:800 20px/1.2 Manrope,Arial,sans-serif!important;
+    text-align:left!important;
+  }
+  body:not(.menu-text-mode) .menu-page .menu-section .m-item .tcc-price-action-row .tcc-menu-qty,
+  body:not(.menu-text-mode) .menu-page .menu-group .m-item .tcc-price-action-row .tcc-menu-qty{
+    display:flex!important;
+    flex:0 0 auto!important;
+    align-items:center!important;
+    justify-content:stretch!important;
+    width:100%!important;
+    min-width:0!important;
+    min-height:40px!important;
+    height:auto!important;
+    margin:0!important;
+    padding:0!important;
+    gap:0!important;
+    border:0!important;
+    border-radius:999px!important;
+    background:transparent!important;
+    box-sizing:border-box!important;
+  }
+  body:not(.menu-text-mode) .menu-page .menu-section .m-item .tcc-price-action-row .tcc-wish-add,
+  body:not(.menu-text-mode) .menu-page .menu-group .m-item .tcc-price-action-row .tcc-wish-add{
+    display:flex!important;
+    flex:1 1 auto!important;
+    align-items:center!important;
+    justify-content:center!important;
+    width:100%!important;
+    min-width:0!important;
+    max-width:100%!important;
+    min-height:40px!important;
+    margin:0!important;
+    padding:0 8px!important;
+    border:0!important;
+    border-radius:999px!important;
+    background:#173d31!important;
+    color:#fffaf0!important;
+    font:800 12px/1 Manrope,Arial,sans-serif!important;
+    white-space:nowrap!important;
+  }
+  body:not(.menu-text-mode) .menu-page .menu-section .m-item .tcc-price-action-row .tcc-menu-qty button,
+  body:not(.menu-text-mode) .menu-page .menu-group .m-item .tcc-price-action-row .tcc-menu-qty button{
+    width:32px!important;height:32px!important;min-width:32px!important;min-height:32px!important;
+  }
+  body:not(.menu-text-mode) .menu-page .menu-section .m-item .tcc-price-action-row .tcc-menu-qty span,
+  body:not(.menu-text-mode) .menu-page .menu-group .m-item .tcc-price-action-row .tcc-menu-qty span{
+    flex:1 1 auto!important;font-size:14px!important;
+  }
+  body:not(.menu-text-mode) .menu-page .menu-section .m-item .tcc-special-badge,
+  body:not(.menu-text-mode) .menu-page .menu-group .m-item .tcc-special-badge{
+    font-size:8px!important;
+  }
+  /* Keep the floating cart usable and visually balanced, without shrinking it. */
+  .tcc-wish-float{
+    right:12px!important;
+    bottom:calc(92px + env(safe-area-inset-bottom,0px))!important;
+    width:48px!important;min-width:48px!important;
+    height:48px!important;min-height:48px!important;
+    padding:0!important;border-radius:50%!important;
+  }
+  .tcc-wish-float>span:not(.tcc-wish-count){display:none!important}
+  .tcc-wish-float .tcc-cart-icon{width:21px!important;height:21px!important}
+}
+@media(max-width:380px){
+  body:not(.menu-text-mode) .menu-page .menu-section .m-item .m-photo-wrap,
+  body:not(.menu-text-mode) .menu-page .menu-group .m-item .m-photo-wrap{
+    flex-basis:36%!important;width:36%!important;max-width:36%!important;
+  }
+  body:not(.menu-text-mode) .menu-page .menu-section .m-item .m-item-info,
+  body:not(.menu-text-mode) .menu-page .menu-group .m-item .m-item-info{
+    padding:11px 10px!important;gap:6px!important;
+  }
+  body:not(.menu-text-mode) .menu-page .menu-section .m-item .m-item-info h3,
+  body:not(.menu-text-mode) .menu-page .menu-group .m-item .m-item-info h3{font-size:14px!important}
+  body:not(.menu-text-mode) .menu-page .menu-section .m-item .m-item-info p,
+  body:not(.menu-text-mode) .menu-page .menu-group .m-item .m-item-info p{font-size:11px!important}
+}
 </style>
