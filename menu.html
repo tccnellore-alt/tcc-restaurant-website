@@ -5984,3 +5984,27 @@ body.menu-text-mode .tcc-best-seller-gold-card{
   background:#f0d894!important;border-color:#b79a5a!important;
 }
 </style>
+
+<style id="tcc-best-seller-gold-card-artifact-fix">
+/* Remove the stray short divider/white dash appearing inside the gold Best Seller panel. */
+body:not(.menu-text-mode) .menu-section .m-item.tcc-best-seller-gold-card .m-item-info::before,
+body:not(.menu-text-mode) .menu-section .m-item.tcc-best-seller-gold-card .m-item-info::after,
+body:not(.menu-text-mode) .menu-section .m-item.tcc-best-seller-gold-card h3::before,
+body:not(.menu-text-mode) .menu-section .m-item.tcc-best-seller-gold-card h3::after,
+body:not(.menu-text-mode) .menu-section .m-item.tcc-best-seller-gold-card p::before,
+body:not(.menu-text-mode) .menu-section .m-item.tcc-best-seller-gold-card p::after,
+body:not(.menu-text-mode) .menu-group .m-item.tcc-best-seller-gold-card .m-item-info::before,
+body:not(.menu-text-mode) .menu-group .m-item.tcc-best-seller-gold-card .m-item-info::after,
+body:not(.menu-text-mode) .menu-group .m-item.tcc-best-seller-gold-card h3::before,
+body:not(.menu-text-mode) .menu-group .m-item.tcc-best-seller-gold-card h3::after,
+body:not(.menu-text-mode) .menu-group .m-item.tcc-best-seller-gold-card p::before,
+body:not(.menu-text-mode) .menu-group .m-item.tcc-best-seller-gold-card p::after{
+  content:none!important;display:none!important;
+}
+body:not(.menu-text-mode) .menu-section .m-item.tcc-best-seller-gold-card hr,
+body:not(.menu-text-mode) .menu-group .m-item.tcc-best-seller-gold-card hr,
+body:not(.menu-text-mode) .menu-section .m-item.tcc-best-seller-gold-card .m-item-info > :empty,
+body:not(.menu-text-mode) .menu-group .m-item.tcc-best-seller-gold-card .m-item-info > :empty{
+  display:none!important;border:0!important;
+}
+</style>
