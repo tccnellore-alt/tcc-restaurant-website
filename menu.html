@@ -6159,4 +6159,31 @@ body:not(.menu-text-mode) .menu-group .m-item.tcc-special-card .tcc-special-badg
   body:not(.menu-text-mode) .menu-page .m-item .tcc-price-action-row{padding-inline:5px!important}
   body:not(.menu-text-mode) .menu-page .m-item .tcc-price-action-row .tcc-wish-add{font-size:9px!important}
 }
+
+/* TESTNEWV1 — reduce the floating cart footprint so it clears card actions. */
+@media(max-width:849px){
+  .tcc-wish-float{
+    right:4px!important;
+    bottom:calc(92px + env(safe-area-inset-bottom,0px))!important;
+    width:36px!important;
+    min-width:36px!important;
+    height:36px!important;
+    min-height:36px!important;
+    padding:0!important;
+    border-radius:50%!important;
+    z-index:2100!important;
+  }
+  .tcc-wish-float .tcc-cart-icon{
+    width:17px!important;
+    height:17px!important;
+  }
+  .tcc-wish-float .tcc-wish-count{
+    top:-5px!important;
+    right:-4px!important;
+    min-width:17px!important;
+    height:17px!important;
+    padding:0 3px!important;
+    font-size:8px!important;
+  }
+}
 </style>
