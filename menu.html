@@ -6040,4 +6040,35 @@ body:not(.menu-text-mode) .menu-group .m-item.tcc-special-card .tcc-special-badg
   .menu-page .menu-section .m-item h3{font-size:10px!important}
   .menu-page .menu-section .m-item>strong{margin:4px 5px 6px!important;padding:4px 6px!important;font-size:9px!important}
 }
+
+/* TESTNEWV1 FIX — override the legacy two-column mobile photo grid. */
+@media(max-width:849px){
+  body:not(.menu-text-mode) .menu-page .menu-section .m-list,
+  body:not(.menu-text-mode) .menu-page .menu-group .m-list{
+    display:grid!important;
+    grid-template-columns:repeat(3,minmax(0,1fr))!important;
+    column-gap:7px!important;
+    row-gap:10px!important;
+    align-items:start!important;
+    grid-auto-rows:auto!important;
+  }
+  body:not(.menu-text-mode) .menu-page .menu-section .m-item,
+  body:not(.menu-text-mode) .menu-page .menu-group .m-item{
+    min-width:0!important;
+    width:100%!important;
+  }
+  .menu-page .menu-content{
+    padding-bottom:calc(172px + env(safe-area-inset-bottom,0px))!important;
+  }
+}
+@media(max-width:380px){
+  body:not(.menu-text-mode) .menu-page .menu-section .m-list,
+  body:not(.menu-text-mode) .menu-page .menu-group .m-list{
+    column-gap:5px!important;
+    row-gap:8px!important;
+  }
+  .menu-page .menu-content{
+    padding-bottom:calc(172px + env(safe-area-inset-bottom,0px))!important;
+  }
+}
 </style>
