@@ -179,7 +179,7 @@ async function loadDashboardCustomers(){
 }
 function getFoodBeverageDessertMix(){
  const categoryRows=analyticsData?.menu_intelligence?.categories||[],map=new Map();
- const normalizeName=value=>String(value||"").toLowerCase().replace(/&#x27;|&#39;|&apos;/g,"'").replace(/[🍈🌶️]/gu,"").replace(/\s*\([^)]*\)/g,"").replace(/\s+/g," ").trim();
+ const normalizeName=value=>String(value||"").toLowerCase().replace(/&#x27;|&#39;|&apos;/g,"'").replace(/[’‘]/g,"'").replace(/[🍈🌶️]/gu,"").replace(/\s*\([^)]*\)/g,"").replace(/\s+/g," ").trim();
  const classify=(category,name)=>{
   const c=String(category||"").toLowerCase().trim(),n=normalizeName(name),v=c+" "+n;
   if(/tcc\s*specials?/.test(c))return "Beverages";
