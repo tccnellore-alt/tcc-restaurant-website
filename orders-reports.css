@@ -117,3 +117,31 @@ html,body{max-width:100%;overflow-x:hidden}
  .dash-weekday .dash-day-expanded,.dash-weekday .weekday-expanded,.dash-weekday .dash-weekday-detail{display:grid;grid-template-columns:minmax(0,1fr)!important}
  .dash-weekday svg{max-width:100%}
 }
+
+/* Expanded weekday analytics and action-plan drilldowns */
+.weekday-insight-card,.weekday-insight-card[open]{background:#142c1e!important;border-color:#3a5540!important;color:#e6efe5!important}
+.weekday-insight-card>summary{color:#eaf2e7!important;background:linear-gradient(110deg,#1d3928,#142b1d)!important}
+.weekday-kpis article,.weekday-kpis>div{background:#203a2a!important;border:1px solid #35513d!important}
+.weekday-kpis small{color:#b6c6b7!important}.weekday-kpis strong{color:#f0dfb2!important}
+.weekday-extra span{color:#e5d5a9!important;background:#294332!important;border:1px solid #3b5841}
+.weekday-detail-grid h3{color:#e7eee3!important}
+.weekday-hour-row{width:100%;padding:5px 0;border:0;background:transparent!important;color:#d7e4d5!important;text-align:left;cursor:pointer;transition:background .18s,transform .18s}
+.weekday-hour-row:hover,.weekday-hour-row:focus-visible{background:#274431!important;outline:1px solid #c6a967;border-radius:7px}
+.weekday-hour-row>div{background:#344b38!important}.weekday-hour-row i{background:linear-gradient(90deg,#5c9b70,#d5b66f)!important}
+.weekday-hour-row b{color:#f0dba7!important}
+.weekday-top-products>div{color:#e0eadf!important;border-bottom-color:#354e3b!important}
+.weekday-top-products small{color:#aebfae!important}
+.actionable-insight{cursor:pointer;transition:transform .2s,border-color .2s,background .2s}
+.actionable-insight:hover,.actionable-insight:focus-visible{transform:translateY(-3px);border-color:#c8aa6a;background:rgba(255,255,255,.09);outline:none}
+.actionable-insight:after{content:"Open details ↗";display:block;margin-top:9px;color:#e0c98f;font-size:10px;font-weight:800}
+.report-accordion .simple-panel{min-width:0;max-width:100%}
+.report-accordion table{display:table;table-layout:auto}
+.report-accordion .simple-panel>div{min-width:0;max-width:100%}
+@media(max-width:760px){
+ .weekday-detail-grid{grid-template-columns:minmax(0,1fr)!important}
+ .weekday-kpis{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .weekday-insight-card>summary{grid-template-columns:minmax(0,1fr) auto!important}
+ .weekday-summary-sales,.weekday-summary-value{white-space:nowrap}
+ .report-accordion .simple-panel{padding:12px!important}
+ .report-accordion table{min-width:560px}
+}
