@@ -179,27 +179,27 @@ async function loadDashboardCustomers(){
 }
 function renderInteractivePies(){
  const a=analyticsData||{},cats=(a.menu_intelligence?.categories||[]).slice().sort((x,y)=>Number(y.sales||0)-Number(x.sales||0));
- const catSegments=cats.map(x=>({label:x.category,value:Number(x.sales||0),rows:(x.products||[]).map(p=>[p.name,p.units,p.orders,money(p.sales)])}));
+ const catSegments=cats.map(x=>({label:x.category,value:Number(x.sales||0),headers:["Product","Units","Orders","Revenue"],rows:(x.products||[]).map(p=>[p.name,p.units,p.orders,money(p.sales)])}));
  const n=Number(a.new_customers_in_period||0),r=Number(a.returning_customers_in_period||0),customerTotal=n+r;
  const products=[...(salesSummary.products||[])].sort((x,y)=>Number(y.sales||0)-Number(x.sales||0)),top=products.slice(0,5),rest=products.slice(5);
- const productSegments=top.map(x=>({label:x.name,value:Number(x.sales||0),display:money(x.sales),rows:[[x.name,x.quantity,x.orders,money(x.sales)]]}));
- if(rest.length)productSegments.push({label:"All other products",value:rest.reduce((s,x)=>s+Number(x.sales||0),0),display:money(rest.reduce((s,x)=>s+Number(x.sales||0),0)),rows:rest.map(x=>[x.name,x.quantity,x.orders,money(x.sales)])});
+ const productSegments=top.map(x=>({label:x.name,value:Number(x.sales||0),display:money(x.sales),headers:["Product","Units","Orders","Revenue"],rows:[[x.name,x.quantity,x.orders,money(x.sales)]]}));
+ if(rest.length)productSegments.push({label:"All other products",value:rest.reduce((s,x)=>s+Number(x.sales||0),0),display:money(rest.reduce((s,x)=>s+Number(x.sales||0),0)),headers:["Product","Units","Orders","Revenue"],rows:rest.map(x=>[x.name,x.quantity,x.orders,money(x.sales)])});
  const movements=a.menu_intelligence?.products||[],counts={};movements.forEach(x=>{const key=x.movement||"unclassified";counts[key]=(counts[key]||0)+1;});
- const movementSegments=Object.entries(counts).map(([label,value])=>({label:({inactive:"Previously selling · idle",declining:"Declining",growing:"Growing",new:"New",emerging:"Emerging",steady:"Steady",no_comparison:"No comparison"}[label]||label),value,display:value+" products",rows:movements.filter(x=>(x.movement||"unclassified")===label).map(x=>[x.name,x.category,x.units+" units",x.movement])}));
+ const movementSegments=Object.entries(counts).map(([label,value])=>({label:({inactive:"Previously selling · idle",declining:"Declining",growing:"Growing",new:"New",emerging:"Emerging",steady:"Steady",no_comparison:"No comparison"}[label]||label),value,display:value+" products",headers:["Product","Category","Current units","Movement"],rows:movements.filter(x=>(x.movement||"unclassified")===label).map(x=>[x.name,x.category,x.units+" units",x.movement])}));
  const categoryShare=cats.map(x=>({...x,percent:Number(salesSummary.sales||0)?100*Number(x.sales||0)/Number(salesSummary.sales||0):0}));
  renderPie("dashCategoryPie","category",categoryShare.map(x=>({label:x.category,value:x.sales,percent:x.percent,rows:catSegments.find(s=>s.label===x.category)?.rows||[]})),"Categories");
- renderPie("dashCustomerPie","customerMix",[{label:"First-time customers",value:n,percent:customerTotal?100*n/customerTotal:0,display:n+" customers",rows:[["First-time customers",n,"—","—"]]},{label:"Returning customers",value:r,percent:customerTotal?100*r/customerTotal:0,display:r+" customers",rows:[["Returning customers",r,"—","—"]]}],"Customers");
+ renderPie("dashCustomerPie","customerMix",[{label:"First-time customers",value:n,percent:customerTotal?100*n/customerTotal:0,display:n+" customers",headers:["Segment","Customers","Visits","Notes"],rows:[["First-time customers",n,"—","—"]]},{label:"Returning customers",value:r,percent:customerTotal?100*r/customerTotal:0,display:r+" customers",headers:["Segment","Customers","Visits","Notes"],rows:[["Returning customers",r,"—","—"]]}],"Customers");
  renderPie("dashProductPie","products",productSegments,"Products");
  renderPie("dashMovementPie","movement",movementSegments,"Signals");
  window.tccPieData=window.tccPieData||{};
- window.tccPieData.category=categoryShare.map(x=>({label:x.category,value:x.sales,rows:(x.products||[]).map(p=>[p.name,p.units,p.orders,money(p.sales)])}));
- window.tccPieData.customerMix=[{label:"First-time customers",value:n,display:n+" customers",rows:[["First-time customers",n,"—","—"]]},{label:"Returning customers",value:r,display:r+" customers",rows:[["Returning customers",r,"—","—"]]}];
+ window.tccPieData.category=categoryShare.map(x=>({label:x.category,value:x.sales,headers:["Product","Units","Orders","Revenue"],rows:(x.products||[]).map(p=>[p.name,p.units,p.orders,money(p.sales)])}));
+ window.tccPieData.customerMix=[{label:"First-time customers",value:n,display:n+" customers",headers:["Segment","Customers","Visits","Notes"],rows:[["First-time customers",n,"—","—"]]},{label:"Returning customers",value:r,display:r+" customers",headers:["Segment","Customers","Visits","Notes"],rows:[["Returning customers",r,"—","—"]]}];
  window.tccPieData.products=productSegments;window.tccPieData.movement=movementSegments;
 }
 function dashboardClickHandler(event){
  const el=event.target.closest("[data-insight]");if(!el)return;
  const kind=el.dataset.insight,key=el.dataset.key||"",index=Number(el.dataset.index||0);
- if(kind==="pie"){const s=(window.tccPieData?.[el.dataset.chart]||[])[index];if(s)openDashModal(s.label,detailTable(s.rows||[[s.label,money(s.value)]],["Item","Units","Orders","Sales"]));return;}
+ if(kind==="pie"){const s=(window.tccPieData?.[el.dataset.chart]||[])[index];if(s)openDashModal(s.label,detailTable(s.rows||[[s.label,money(s.value)]],s.headers||["Item","Value","Orders","Revenue"]));return;}
  if(kind==="weekdayList"){const rows=(analyticsData?.weekday_details||[]).map(d=>[d.day,money(d.sales),d.orders]);openDashModal("Revenue by weekday",detailTable(rows,["Day","Revenue","Orders"]));return;}
  if(kind==="categoryList"){const rows=(analyticsData?.menu_intelligence?.categories||[]).map(d=>[d.category,money(d.sales),d.orders||"—"]);openDashModal("Sales by category",detailTable(rows,["Category","Revenue","Orders"]));return;}
  if(kind==="productList"){const rows=[...(salesSummary.products||[])].sort((a,b)=>Number(b.quantity||0)-Number(a.quantity||0)).map(p=>[p.name,p.quantity,p.orders,money(p.sales)]);openDashModal("Top selling products",detailTable(rows,["Product","Units","Orders","Revenue"]));return;}
