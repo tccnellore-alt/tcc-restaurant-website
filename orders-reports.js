@@ -118,8 +118,22 @@ function bindProductSearch(){
  };
  input.addEventListener('input',apply);sort.addEventListener('change',apply);
 }
+function renderActionableInsights(){
+ const host=$("actionableInsights");if(!host||!analyticsData)return;
+ const a=analyticsData,products=(salesSummary.products||[]).filter(p=>Number(p.sales||0)>0),menu=a.menu_intelligence||{},movements=menu.products||[];
+ const sales=Number(salesSummary.sales||0),orders=Number(salesSummary.orders||0),customers=Number(a.unique_customers||salesSummary.customers||0),returning=Number(a.returning_customers_in_period||0),newCustomers=Number(a.new_customers_in_period||0);
+ const aov=orders?sales/orders:0,repeatRate=customers?100*returning/customers:0;
+ const ranked=[...products].sort((x,y)=>Number(y.sales||0)-Number(x.sales||0)),top=ranked[0],top3=ranked.slice(0,3),top3Share=sales?100*top3.reduce((n,p)=>n+Number(p.sales||0),0)/sales:0;
+ const declining=movements.filter(p=>p.movement==="declining"),inactive=movements.filter(p=>p.movement==="inactive"),fresh=movements.filter(p=>p.movement==="new");
+ const cards=[];
+ cards.push({label:"Average online order value",value:orders?money(aov):"—",detail:orders?orders.toLocaleString("en-IN")+" valid orders generated "+money(sales)+".":"No valid orders in this period.",action:orders?"Track this against the previous period before changing pricing.":"Check the selected date range or refresh the report."});
+ cards.push({label:"Returning customer rate",value:customers?repeatRate.toFixed(1)+"%":"—",detail:customers?returning+" returning customers out of "+customers+" identified customers; "+newCustomers+" first-time customers.":"No identified customers in this period.",action:customers?(repeatRate<25?"Test a simple return-visit offer and measure repeat visits.":"Protect repeat demand with consistent service and targeted favourites."):"Encourage mobile-number capture at checkout to improve customer tracking."});
+ cards.push({label:"Revenue concentration",value:sales?top3Share.toFixed(1)+"%":"—",detail:top3.length?"Top revenue drivers: "+top3.map(p=>p.name).join(", ")+".":"Product-level sales are not available.",action:top3.length?(top3Share>=50?"Keep these products highly visible; monitor availability to protect revenue.":"Use these products in bundles or recommendations to lift basket size."):"Fetch product-level sales before making menu decisions."});
+ cards.push({label:"Products needing review",value:String(declining.length+inactive.length),detail:declining.length+" declining · "+inactive.length+" previously selling but idle · "+fresh.length+" new in the last 7 days.",action:declining.length+inactive.length?"Review visibility, price, quality and availability before removing any item.":"No declining or idle products flagged by this comparison."});
+ host.innerHTML=cards.map(c=>'<article class="actionable-insight"><small>'+esc(c.label)+'</small><strong>'+esc(c.value)+'</strong><p>'+esc(c.detail)+'</p><div><b>Suggested action</b><span>'+esc(c.action)+'</span></div></article>').join("");
+}
 function render(){
- bindProductSearch();renderSales();renderAnalytics();renderMenuIntelligence();}
+ bindProductSearch();renderSales();renderAnalytics();renderMenuIntelligence();renderActionableInsights();}
 function renderAnalytics(){
  if(!analyticsData)return;
  const a=analyticsData;
