@@ -36,6 +36,54 @@
 .tcc-actionable-panel .report-footnote{color:#c1cec2}
 @media(max-width:900px){.actionable-insight-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.tcc-actionable-panel{padding:13px}.actionable-insight-grid{grid-template-columns:1fr}.actionable-insight>p{min-height:0}.tcc-actionable-panel .simple-panel-head{align-items:flex-start;flex-direction:column}}
+</style><style>
+/* TCC dashboard visual system + contrast repair */
+:root{color-scheme:dark}
+.tcc-dashboard{margin:18px 0 22px;padding:20px;border:1px solid rgba(190,166,111,.24);border-radius:20px;background:linear-gradient(145deg,#0b2419,#0e2d20 55%,#0b2017);color:#edf5ed;box-shadow:0 18px 45px rgba(0,0,0,.24)}
+.dashboard-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}
+.dashboard-eyebrow{color:#d0b777;font-size:9px;font-weight:900;letter-spacing:.17em}
+.dashboard-heading h2{margin:5px 0;color:#f3f6ed;font:600 25px Georgia,serif}
+.dashboard-heading p{margin:0;color:#b3c6b6;font-size:11px}
+.dashboard-period{padding:7px 10px;border:1px solid rgba(211,190,140,.3);border-radius:99px;color:#e6d3a6;font-size:10px;font-weight:800}
+.dashboard-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px;margin-bottom:12px}
+.dash-kpi{min-width:0;padding:15px;border:1px solid rgba(195,218,192,.16);border-radius:14px;background:linear-gradient(145deg,#1b4430,#153624);box-shadow:0 7px 20px rgba(0,0,0,.16)}
+.dash-kpi span,.dash-kpi small{display:block;color:#c0d1c1;font-size:10px}.dash-kpi strong{display:block;margin:8px 0;color:#fff9e9;font-size:clamp(20px,2.5vw,29px);font-weight:850;letter-spacing:-.03em;overflow-wrap:anywhere}.dash-kpi small{color:#a9bda9}
+.dash-kpi.orders{background:linear-gradient(145deg,#253a50,#172d40)}.dash-kpi.customers{background:linear-gradient(145deg,#24483f,#17362e)}.dash-kpi.aov{background:linear-gradient(145deg,#4b4025,#302b1c)}
+.dashboard-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:11px}
+.dash-panel{min-width:0;padding:15px;border:1px solid rgba(195,218,192,.14);border-radius:15px;background:linear-gradient(145deg,rgba(23,49,35,.98),rgba(17,38,27,.98));}
+.dash-panel header{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:12px}.dash-panel h3{margin:0;color:#f0f5e9;font-size:13px;font-weight:850}.dash-panel header>span{color:#9fb5a1;font-size:9px;white-space:nowrap}
+.dash-weekday,.dash-category,.dash-retention{grid-column:span 2}.dash-top,.dash-low,.dash-quick{grid-column:span 2}
+.dash-bars{display:grid;gap:9px}.dash-bar-row{display:grid;grid-template-columns:minmax(65px,1fr) minmax(35px,1.5fr) auto;gap:8px;align-items:center;color:#d8e5d8;font-size:10px}.dash-bar-track{height:8px;border-radius:99px;background:#2a4232;overflow:hidden}.dash-bar-track i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#4ba76b,#b4d58c)}.dash-bar-value{color:#f2e4bd;font-size:10px;font-weight:800;white-space:nowrap}
+.retention-values{display:grid;grid-template-columns:1fr 1fr;gap:8px}.retention-values>div{padding:12px;border-radius:11px;background:#1d4432}.retention-values strong{display:block;color:#fff7e6;font-size:23px}.retention-values span{display:block;margin-top:3px;color:#bed0bf;font-size:10px}.retention-values>div+div{background:#342b49}.retention-track{height:9px;margin:13px 0 7px;border-radius:99px;background:#342b49;overflow:hidden}.retention-track i{display:block;height:100%;width:0;background:linear-gradient(90deg,#52bd75,#a9d88d);border-radius:99px}.dash-retention>p{color:#aebfae;font-size:10px;line-height:1.5}
+.dash-rank-list{display:grid;gap:8px}.dash-rank-row{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:8px;align-items:center;padding-bottom:7px;border-bottom:1px solid rgba(195,218,192,.1)}.dash-rank-row:last-child{border-bottom:0}.dash-rank-row>i{display:grid;place-items:center;width:21px;height:21px;border-radius:7px;background:#2b4c35;color:#e6d5a8;font-size:9px;font-style:normal;font-weight:900}.dash-rank-row strong{display:block;color:#e9f1e8;font-size:10px;line-height:1.35}.dash-rank-row small{display:block;margin-top:2px;color:#a8bba9;font-size:9px}.dash-rank-row>b{color:#f0dfb5;font-size:10px;white-space:nowrap}
+.dash-quick-list{display:grid;gap:8px}.dash-quick-item{padding:9px 10px;border-radius:9px;background:rgba(255,255,255,.045);border-left:3px solid #bda568}.dash-quick-item strong{display:block;color:#f0e1b9;font-size:10px}.dash-quick-item span{display:block;margin-top:3px;color:#c1d0c1;font-size:10px;line-height:1.45}
+#section-menu-intelligence .mi-category-details{background:#182f22!important;border-color:#45634b!important}
+#section-menu-intelligence .mi-category-summary,#section-menu-intelligence .mi-category-summary span{color:#bdcdbd!important}
+#section-menu-intelligence .mi-category-summary strong,#section-menu-intelligence .mi-category-summary b{color:#f0f5e9!important}
+#section-menu-intelligence .mi-category-expanded{background:#102419!important;border-top-color:#45604a!important;color:#e4eee3!important}
+#section-menu-intelligence .mi-category-metrics article{background:#20392a!important}
+#section-menu-intelligence .mi-category-metrics small{color:#b1c4b2!important}
+#section-menu-intelligence .mi-category-metrics strong,#section-menu-intelligence .mi-category-top{color:#edf4e9!important}
+#section-menu-intelligence .mi-category-expanded .simple-table th{color:#c1d1c2!important}
+#section-menu-intelligence .mi-category-expanded .simple-table td,#section-menu-intelligence .mi-category-expanded .simple-table td strong{color:#e2ede1!important}
+#section-menu-intelligence .mi-category-expanded .simple-table td{border-bottom-color:rgba(210,230,210,.13)!important}
+#section-menu-intelligence h3{color:#f0f5e9!important}
+#section-menu-intelligence .mi-status{color:#e8f1e6!important}
+#analyticsCustomerTable td,#analyticsCustomerTable td strong{color:#e6eee5!important}
+#analyticsCustomerTable .customer-row-hint{color:#b6d0b7!important}
+#analyticsCustomerTable th{color:#c1d1c2!important}
+#analyticsCustomerTable tr{background:transparent}
+#analyticsCustomerTable .analytics-customer-row:hover,#analyticsCustomerTable .analytics-customer-row[aria-expanded=true]{background:#294332!important}
+#analyticsCustomerTable .customer-insight-detail-row>td{background:#11251a!important}
+#analyticsCustomerTable .customer-insight-panel{background:#1a3324!important;border-color:#49654a!important}
+#analyticsCustomerTable .customer-insight-stat{background:#294333!important}
+#analyticsCustomerTable .customer-insight-stat small{color:#c1d1c2!important}
+#analyticsCustomerTable .customer-insight-stat strong{color:#f0f5e9!important}
+.report-search-tools input,.product-search-tools input,.product-search-tools select{color:#f0f5e9!important;background:#0e1c15!important}
+.simple-actions button{color:#f0f5e9!important;background:#263d2b!important;border-color:#50694d!important}
+.empty-row{color:#bdcbbb!important}
+@media(max-width:900px){.dashboard-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.dashboard-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.dash-weekday,.dash-category,.dash-retention,.dash-top,.dash-low,.dash-quick{grid-column:span 1}}
+@media(max-width:560px){.tcc-dashboard{padding:13px;border-radius:15px}.dashboard-heading{align-items:flex-start;flex-direction:column}.dashboard-heading h2{font-size:22px}.dashboard-grid{grid-template-columns:1fr}.dash-weekday,.dash-category,.dash-retention,.dash-top,.dash-low,.dash-quick{grid-column:1}.dash-kpi{padding:12px}.dash-bar-row{grid-template-columns:85px minmax(35px,1fr) auto}}
 </style></head>
 <body>
 <main class="report-shell" id="reportTop">
@@ -51,7 +99,22 @@
 <label id="fromWrap" hidden>From<input type="date" id="reportFrom"></label><label id="toWrap" hidden>To<input type="date" id="reportTo"></label>
 </section>
 <p class="notice">Customer information and online sales only. POS/billing sales are maintained separately.</p><p class="error" id="reportError" role="alert"></p>
-<section class="simple-kpis" aria-label="Sales summary">
+<section class="tcc-dashboard" id="tccDashboard" aria-label="TCC sales dashboard">
+<div class="dashboard-heading"><div><span class="dashboard-eyebrow">THE COFFEE CLUB · NELLORE</span><h2>Business Overview</h2><p>Sales performance and customer activity for the selected period</p></div><span class="dashboard-period" id="dashboardPeriodLabel">Selected period</span></div>
+<div class="dashboard-kpis">
+<article class="dash-kpi revenue"><span>Total revenue</span><strong id="dashRevenue">₹0</strong><small>Valid online orders</small></article>
+<article class="dash-kpi orders"><span>Total orders</span><strong id="dashOrders">0</strong><small>Excludes cancelled / rejected</small></article>
+<article class="dash-kpi customers"><span>Unique customers</span><strong id="dashCustomers">0</strong><small>Identified customers</small></article>
+<article class="dash-kpi aov"><span>Average order value</span><strong id="dashAov">₹0</strong><small>Revenue ÷ valid orders</small></article>
+</div>
+<div class="dashboard-grid">
+<section class="dash-panel dash-weekday"><header><h3>Revenue by weekday</h3><span>Selected period</span></header><div id="dashWeekdayBars" class="dash-bars"><p>Fetch latest data to view trends.</p></div></section>
+<section class="dash-panel dash-category"><header><h3>Sales by category</h3><span>Revenue share</span></header><div id="dashCategoryBars" class="dash-bars"><p>Category data will appear here.</p></div></section>
+<section class="dash-panel dash-retention"><header><h3>New vs returning</h3><span>Customer visits</span></header><div class="retention-values"><div><strong id="dashNew">0</strong><span>New customers</span></div><div><strong id="dashReturning">0</strong><span>Returning customers</span></div></div><div class="retention-track"><i id="dashRetentionBar"></i></div><p id="dashRetentionNote">Based on identified customer visits.</p></section>
+<section class="dash-panel dash-top"><header><h3>Top selling products</h3><span>By units sold</span></header><div id="dashTopProducts" class="dash-rank-list"><p>Product data will appear here.</p></div></section>
+<section class="dash-panel dash-low"><header><h3>Products needing attention</h3><span>Menu signals</span></header><div id="dashLowProducts" class="dash-rank-list"><p>Product movement data will appear here.</p></div></section>
+<section class="dash-panel dash-quick"><header><h3>Quick insights</h3><span>Actionable signals</span></header><div id="dashQuickInsights" class="dash-quick-list"><p>Insights will appear after data loads.</p></div></section>
+</div></section><section class="simple-kpis" aria-label="Sales summary">
 <article><span>Sales in period</span><strong id="rSales">₹0</strong><small>Valid online orders</small></article>
 <article><span>Orders in period</span><strong id="rOrders">0</strong><small>Excludes cancelled/rejected</small></article>
 <article><span>Customers in period</span><strong id="rCustomers">0</strong><small>Unique customers with orders in selected period</small></article>
