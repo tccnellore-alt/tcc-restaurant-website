@@ -29,7 +29,7 @@ async function load(){
   if(!token)throw new Error("Please sign in from the Order Desk first.");
   const data=await request("report-analytics",periodParams());
   analyticsData=data||{};salesSummary={sales:data.sales||0,orders:data.orders||0,customers:data.unique_customers||0,products:data.products||[]};saveReportCache();$("exportProducts").disabled=false;
-  $("reportError").textContent="";render();$("reportUpdated").textContent="Updated "+new Date().toLocaleString("en-IN");
+  $("reportError").textContent="";render();$("reportUpdated").textContent="Updated "+new Date().toLocaleString("en-IN");loadDashboardCustomers();
  }catch(error){$("reportError").textContent=error.message||"Could not load reports.";if(/sign in|session|login/i.test(error.message||""))localStorage.removeItem(TOKEN_KEY);}
  finally{refresh.disabled=false;refresh.textContent="Fetch Latest Data";}
 }
@@ -73,7 +73,7 @@ function renderMenuIntelligence(){
  const statusLabel={inactive:"Previously selling · now idle",declining:"Declining",growing:"Growing",new:"New product",emerging:"Emerging",steady:"Steady",no_comparison:"No comparison"};
  const statusTag=s=>'<span class="mi-status '+esc(s)+'">'+esc(statusLabel[s]||s)+'</span>';
  const comparison=m.comparison;
- $("menuComparisonLabel").textContent=comparison?"Comparing "+fmtDate(comparison.from)+"–"+fmtDate(comparison.to)+" with the immediately preceding equal-length period. New products have their first recorded sale in the last 14 days.":"Select a bounded period to compare it with the immediately preceding equal-length period. New products have their first recorded sale in the last 14 days.";
+ $("menuComparisonLabel").textContent=comparison?"Comparing "+fmtDate(comparison.from)+"–"+fmtDate(comparison.to)+" with the immediately preceding equal-length period. New products have their first recorded sale in the last 7 days.":"Select a bounded period to compare it with the immediately preceding equal-length period. New products have their first recorded sale in the last 7 days.";
  $("miGrowing").textContent=comparison?Number(summary.growing||0):"—";
  $("miDeclining").textContent=comparison?Number(summary.declining||0):"—";
  $("miInactive").textContent=comparison?Number(summary.inactive||0):"—";
@@ -118,8 +118,123 @@ function bindProductSearch(){
  };
  input.addEventListener('input',apply);sort.addEventListener('change',apply);
 }
+function renderActionableInsights(){
+ const host=$("actionableInsights");if(!host||!analyticsData)return;
+ const a=analyticsData,products=(salesSummary.products||[]).filter(p=>Number(p.sales||0)>0),menu=a.menu_intelligence||{},movements=menu.products||[];
+ const sales=Number(salesSummary.sales||0),orders=Number(salesSummary.orders||0),customers=Number(a.unique_customers||salesSummary.customers||0),returning=Number(a.returning_customers_in_period||0),newCustomers=Number(a.new_customers_in_period||0);
+ const aov=orders?sales/orders:0,repeatRate=customers?100*returning/customers:0;
+ const ranked=[...products].sort((x,y)=>Number(y.sales||0)-Number(x.sales||0)),top=ranked[0],top3=ranked.slice(0,3),top3Share=sales?100*top3.reduce((n,p)=>n+Number(p.sales||0),0)/sales:0;
+ const declining=movements.filter(p=>p.movement==="declining"),inactive=movements.filter(p=>p.movement==="inactive"),fresh=movements.filter(p=>p.movement==="new");
+ const cards=[];
+ cards.push({label:"Average online order value",value:orders?money(aov):"—",detail:orders?orders.toLocaleString("en-IN")+" valid orders generated "+money(sales)+".":"No valid orders in this period.",action:orders?"Track this against the previous period before changing pricing.":"Check the selected date range or refresh the report."});
+ cards.push({label:"Returning customer rate",value:customers?repeatRate.toFixed(1)+"%":"—",detail:customers?returning+" returning customers out of "+customers+" identified customers; "+newCustomers+" first-time customers.":"No identified customers in this period.",action:customers?(repeatRate<25?"Test a simple return-visit offer and measure repeat visits.":"Protect repeat demand with consistent service and targeted favourites."):"Encourage mobile-number capture at checkout to improve customer tracking."});
+ cards.push({label:"Revenue concentration",value:sales?top3Share.toFixed(1)+"%":"—",detail:top3.length?"Top revenue drivers: "+top3.map(p=>p.name).join(", ")+".":"Product-level sales are not available.",action:top3.length?(top3Share>=50?"Keep these products highly visible; monitor availability to protect revenue.":"Use these products in bundles or recommendations to lift basket size."):"Fetch product-level sales before making menu decisions."});
+ cards.push({label:"Products needing review",value:String(declining.length+inactive.length),detail:declining.length+" declining · "+inactive.length+" previously selling but idle · "+fresh.length+" new in the last 7 days.",action:declining.length+inactive.length?"Review visibility, price, quality and availability before removing any item.":"No declining or idle products flagged by this comparison."});
+ host.innerHTML=cards.map((c,i)=>'<article class="actionable-insight" data-insight="actionPlan" data-index="'+i+'" tabindex="0" role="button" aria-label="Open '+esc(c.label)+' details"><small>'+esc(c.label)+'</small><strong>'+esc(c.value)+'</strong><p>'+esc(c.detail)+'</p><div><b>Suggested action</b><span>'+esc(c.action)+'</span></div></article>').join("");
+}
 function render(){
- bindProductSearch();renderSales();renderAnalytics();renderMenuIntelligence();}
+ bindProductSearch();renderSales();renderAnalytics();renderMenuIntelligence();renderActionableInsights();renderTccDashboard();renderInteractivePies();}
+
+const TCC_MENU_URL="https://tcc-restaurant-website.pages.dev/menu.html",TCC_REVIEW_URL="https://g.page/r/CTLF5lr7fxTIEBI/review";
+let dashboardCustomers=[];
+function indiaDate(v){if(!v)return"";return new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Kolkata",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date(v));}
+function waCustomerMessage(c,visit){
+ const name=String(c.name||"there").trim().split(/\s+/)[0],favs=(c.favourite_products||[]).map(x=>x.name).filter(Boolean),fav=favs[0],age=Math.max(0,Math.floor((Date.now()-new Date(c.last_order||visit?.visit_start||Date.now()).getTime())/86400000));
+ let opener=age>=30?"It’s been a little while since your last visit, and we’d love to welcome you back.":age>=14?"We hope you’ve been doing well. We’d love to see you again soon.":"Thank you for visiting us recently.";
+ let personal=fav?"We remember you enjoyed "+fav+".":"We’d love to help you find your next favourite.";
+ return "Hi "+name+"! 👋\n\n"+opener+" "+personal+"\n\nExplore our latest menu: "+TCC_MENU_URL+"\n\nIf you enjoyed your experience at TCC, would you kindly share an honest Google review? It really helps our local café: "+TCC_REVIEW_URL+"\n\nHope to see you soon!\nTeam TCC – The Coffee Club, Nellore ☕";
+}
+function piePath(cx,cy,r,start,end){
+ const point=a=>[cx+r*Math.cos(a),cy+r*Math.sin(a)],p1=point(start),p2=point(end),large=end-start>Math.PI?1:0;
+ return "M "+cx+" "+cy+" L "+p1[0].toFixed(2)+" "+p1[1].toFixed(2)+" A "+r+" "+r+" 0 "+large+" 1 "+p2[0].toFixed(2)+" "+p2[1].toFixed(2)+" Z";
+}
+function renderPie(hostId,chartId,segments,centerLabel){
+ const host=$(hostId);if(!host)return;const valid=segments.filter(x=>Number(x.value)>0),sum=valid.reduce((n,x)=>n+Number(x.value),0);
+ if(!sum){host.innerHTML='<p class="dash-empty">No data available for this chart.</p>';return;}
+ const colors=["#72b77d","#d7b66c","#67a6a0","#9b83c5","#d77f68","#8aa6d5","#b3c58a","#c18fba"];
+ let angle=-Math.PI/2;const paths=valid.map((s,i)=>{const start=angle,end=angle+2*Math.PI*Number(s.value)/sum;angle=end;return '<path d="'+piePath(100,100,88,start,end)+'" fill="'+colors[i%colors.length]+'" tabindex="0" role="button" aria-label="'+esc(s.label)+': '+(s.display!==undefined?esc(s.display):money(s.value))+'" data-insight="pie" data-chart="'+chartId+'" data-index="'+i+'"><title>'+esc(s.label)+' · '+money(s.value)+'</title></path>';}).join("");
+ const legend=valid.map((s,i)=>'<button type="button" data-insight="pie" data-chart="'+chartId+'" data-index="'+i+'"><i style="background:'+colors[i%colors.length]+'"></i><span>'+esc(s.label)+'</span><b>'+(s.display!==undefined?esc(s.display):s.percent!==undefined?Number(s.percent).toFixed(1)+"%":money(s.value)) +'</b></button>').join("");
+ const svg='<svg class="dash-pie-svg" viewBox="0 0 200 200" role="group" aria-label="'+esc(centerLabel)+' chart">'+paths+'<circle cx="100" cy="100" r="53" fill="#11291c" pointer-events="none"/><text x="100" y="94" text-anchor="middle" fill="#f2e4be" font-size="12" font-weight="700" pointer-events="none">'+esc(centerLabel)+'</text><text x="100" y="111" text-anchor="middle" fill="#b8cbb8" font-size="9" pointer-events="none">'+valid.length+' segments</text></svg>';
+ host.innerHTML='<div class="dash-pie-visual">'+svg+'</div><div class="dash-pie-legend">'+legend+'</div>';
+ window.tccPieData=window.tccPieData||{};window.tccPieData[chartId]=valid;
+}
+function openDashModal(title,html){
+ const modal=$("dashInsightModal");$("dashModalTitle").textContent=title;$("dashModalBody").innerHTML=html;modal.hidden=false;document.body.style.overflow="hidden";$("dashModalClose").focus();
+}
+function closeDashModal(){const modal=$("dashInsightModal");if(modal){modal.hidden=true;document.body.style.overflow="";}}
+function detailTable(rows,headers){
+ if(!rows.length)return'<p>No matching records for this period.</p>';
+ return'<div style="overflow:auto"><table><thead><tr>'+headers.map(x=>'<th>'+esc(x)+'</th>').join("")+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(x=>'<td>'+esc(x)+'</td>').join("")+'</tr>').join("")+'</tbody></table></div>';
+}
+function renderDailyCustomerList(){
+ const date=$("dashCustomerDate")?.value||indiaDate(new Date()),host=$("dashDailyList");if(!host)return;
+ const visits=[];dashboardCustomers.forEach(c=>(c.visits||[]).forEach(v=>{const day=indiaDate(v.visit_start||v.date);if(day===date)visits.push({c,v});}));
+ visits.sort((a,b)=>new Date(a.v.visit_start||a.v.date)-new Date(b.v.visit_start||b.v.date));
+ $("dashDailyCount").textContent=visits.length.toLocaleString("en-IN");
+ $("dashDailyMeta").textContent=visits.length+" visits · "+new Set(visits.map(x=>phone(x.c))).size+" unique customers · "+new Date(date+"T12:00:00").toLocaleDateString("en-IN",{day:"2-digit",month:"long",year:"numeric"});
+ host.innerHTML=visits.length?visits.map(({c,v})=>{const mobile=phone(c),when=v.visit_start?new Date(v.visit_start).toLocaleTimeString("en-IN",{hour:"2-digit",minute:"2-digit"}):"Time not recorded",url=/^\d{10}$/.test(mobile)?"https://wa.me/91"+mobile+"?text="+encodeURIComponent(waCustomerMessage(c,v)):"#";return'<article class="dash-daily-row"><div><strong>'+esc(c.name||"Guest")+' · '+esc(when)+'</strong><small>'+esc(mobile)+' · '+Number(v.orders||0)+' order(s) · '+money(v.spend)+'</small></div><a href="'+url+'" target="_blank" rel="noopener">WhatsApp ↗</a></article>';}).join(""):'<p>No customer visits were recorded on this date.</p>';
+}
+async function loadDashboardCustomers(){
+ const host=$("dashDailyList");try{const d=await request("customer-directory");dashboardCustomers=d.customers||[];renderDailyCustomerList();}catch(e){if(host)host.innerHTML='<p>Daily customer list could not load: '+esc(e.message||"Try refreshing.")+'</p>';}
+}
+function renderInteractivePies(){
+ const a=analyticsData||{},cats=(a.menu_intelligence?.categories||[]).slice().sort((x,y)=>Number(y.sales||0)-Number(x.sales||0));
+ const catSegments=cats.map(x=>({label:x.category,value:Number(x.sales||0),headers:["Product","Units","Orders","Revenue"],rows:(x.products||[]).map(p=>[p.name,p.units,p.orders,money(p.sales)])}));
+ const n=Number(a.new_customers_in_period||0),r=Number(a.returning_customers_in_period||0),customerTotal=n+r;
+ const products=[...(salesSummary.products||[])].sort((x,y)=>Number(y.sales||0)-Number(x.sales||0)),top=products.slice(0,5),rest=products.slice(5);
+ const productSegments=top.map(x=>({label:x.name,value:Number(x.sales||0),display:money(x.sales),headers:["Product","Units","Orders","Revenue"],rows:[[x.name,x.quantity,x.orders,money(x.sales)]]}));
+ if(rest.length)productSegments.push({label:"All other products",value:rest.reduce((s,x)=>s+Number(x.sales||0),0),display:money(rest.reduce((s,x)=>s+Number(x.sales||0),0)),headers:["Product","Units","Orders","Revenue"],rows:rest.map(x=>[x.name,x.quantity,x.orders,money(x.sales)])});
+ const movements=a.menu_intelligence?.products||[],counts={};movements.forEach(x=>{const key=x.movement||"unclassified";counts[key]=(counts[key]||0)+1;});
+ const movementSegments=Object.entries(counts).map(([label,value])=>({label:({inactive:"Previously selling · idle",declining:"Declining",growing:"Growing",new:"New",emerging:"Emerging",steady:"Steady",no_comparison:"No comparison"}[label]||label),value,display:value+" products",headers:["Product","Category","Current units","Movement"],rows:movements.filter(x=>(x.movement||"unclassified")===label).map(x=>[x.name,x.category,x.units+" units",x.movement])}));
+ const categoryShare=cats.map(x=>({...x,percent:Number(salesSummary.sales||0)?100*Number(x.sales||0)/Number(salesSummary.sales||0):0}));
+ renderPie("dashCategoryPie","category",categoryShare.map(x=>({label:x.category,value:x.sales,percent:x.percent,rows:catSegments.find(s=>s.label===x.category)?.rows||[]})),"Categories");
+ renderPie("dashCustomerPie","customerMix",[{label:"First-time customers",value:n,percent:customerTotal?100*n/customerTotal:0,display:n+" customers",headers:["Segment","Customers","Visits","Notes"],rows:[["First-time customers",n,"—","—"]]},{label:"Returning customers",value:r,percent:customerTotal?100*r/customerTotal:0,display:r+" customers",headers:["Segment","Customers","Visits","Notes"],rows:[["Returning customers",r,"—","—"]]}],"Customers");
+ renderPie("dashProductPie","products",productSegments,"Products");
+ renderPie("dashMovementPie","movement",movementSegments,"Signals");
+ window.tccPieData=window.tccPieData||{};
+ window.tccPieData.category=categoryShare.map(x=>({label:x.category,value:x.sales,headers:["Product","Units","Orders","Revenue"],rows:(x.products||[]).map(p=>[p.name,p.units,p.orders,money(p.sales)])}));
+ window.tccPieData.customerMix=[{label:"First-time customers",value:n,display:n+" customers",headers:["Segment","Customers","Visits","Notes"],rows:[["First-time customers",n,"—","—"]]},{label:"Returning customers",value:r,display:r+" customers",headers:["Segment","Customers","Visits","Notes"],rows:[["Returning customers",r,"—","—"]]}];
+ window.tccPieData.products=productSegments;window.tccPieData.movement=movementSegments;
+}
+function dashboardClickHandler(event){
+ const el=event.target.closest("[data-insight]");if(!el)return;
+ const kind=el.dataset.insight,key=el.dataset.key||"",index=Number(el.dataset.index||0);
+ if(kind==="pie"){const s=(window.tccPieData?.[el.dataset.chart]||[])[index];if(s)openDashModal(s.label,detailTable(s.rows||[[s.label,money(s.value)]],s.headers||["Item","Value","Orders","Revenue"]));return;}
+ if(kind==="actionPlan"){const i=index,products=(salesSummary.products||[]).slice().sort((a,b)=>Number(b.sales||0)-Number(a.sales||0)),movements=analyticsData?.menu_intelligence?.products||[];if(i===0)openDashModal("Average online order value",detailTable([["Revenue",money(salesSummary.sales)],["Valid orders",salesSummary.orders],["Average order value",money(salesSummary.orders?salesSummary.sales/salesSummary.orders:0)]],["Metric","Value"]));else if(i===1)openDashModal("Returning customer rate",detailTable([["Returning customers",analyticsData?.returning_customers_in_period||0],["First-time customers",analyticsData?.new_customers_in_period||0],["Unique customers",analyticsData?.unique_customers||0]],["Segment","Customers"]));else if(i===2)openDashModal("Revenue concentration",detailTable(products.slice(0,10).map(p=>[p.name,p.quantity,p.orders,money(p.sales)]),["Product","Units","Orders","Revenue"]));else openDashModal("Products needing review",detailTable(movements.filter(p=>["declining","inactive"].includes(p.movement)).map(p=>[p.name,p.category,p.units,p.previous_units,p.movement]),["Product","Category","Current units","Previous units","Signal"]));return;}
+ if(kind==="hour"){const day=(analyticsData?.weekday_details||[]).find(d=>d.day===key);const hour=(day?.hourly||[]).find(x=>Number(x.hour)===index);if(day&&hour)openDashModal(day.day+" · "+String(hour.hour).padStart(2,"0")+":00",detailTable([[hour.orders,money(hour.sales)]],["Orders","Revenue"]));return;}
+ if(kind==="weekdayList"){const rows=(analyticsData?.weekday_details||[]).map(d=>[d.day,money(d.sales),d.orders]);openDashModal("Revenue by weekday",detailTable(rows,["Day","Revenue","Orders"]));return;}
+ if(kind==="categoryList"){const rows=(analyticsData?.menu_intelligence?.categories||[]).map(d=>[d.category,money(d.sales),d.orders||"—"]);openDashModal("Sales by category",detailTable(rows,["Category","Revenue","Orders"]));return;}
+ if(kind==="productList"){const rows=[...(salesSummary.products||[])].sort((a,b)=>Number(b.quantity||0)-Number(a.quantity||0)).map(p=>[p.name,p.quantity,p.orders,money(p.sales)]);openDashModal("Top selling products",detailTable(rows,["Product","Units","Orders","Revenue"]));return;}
+ if(kind==="movementList"){const rows=(analyticsData?.menu_intelligence?.products||[]).filter(p=>["inactive","declining"].includes(p.movement)).map(p=>[p.name,p.category,p.movement,p.units]);openDashModal("Products needing attention",detailTable(rows,["Product","Category","Signal","Current units"]));return;}
+ if(kind==="customerMix"){const n=Number(analyticsData?.new_customers_in_period||0),r=Number(analyticsData?.returning_customers_in_period||0);openDashModal("Customer mix",detailTable([["First-time customers",n,"—","—"],["Returning customers",r,"—","—"]],["Segment","Customers","Visits","Notes"]));return;}
+ if(kind==="weekday"){const d=(analyticsData?.weekday_details||[]).find(x=>x.day===key);if(d){const rows=(d.hourly||[]).map(x=>[String(x.hour).padStart(2,"0")+":00",x.orders,money(x.sales)]);openDashModal(d.day+" sales detail",'<div class="modal-stat-grid"><div class="modal-stat"><small>Revenue</small><strong>'+money(d.sales)+'</strong></div><div class="modal-stat"><small>Orders</small><strong>'+Number(d.orders||0)+'</strong></div><div class="modal-stat"><small>Customers</small><strong>'+Number(d.customers||0)+'</strong></div><div class="modal-stat"><small>Avg. visit</small><strong>'+money(d.average_visit_value)+'</strong></div></div><h4>Hourly activity</h4>'+detailTable(rows,["Hour","Orders","Sales"]));}return;}
+ if(kind==="category"){const x=(analyticsData?.menu_intelligence?.categories||[]).find(v=>v.category===key);if(x)openDashModal(x.category,detailTable((x.products||[]).map(p=>[p.name,p.units,p.orders,money(p.sales)]),["Product","Units","Orders","Sales"]));return;}
+ if(kind==="product"){const p=(salesSummary.products||[]).find(x=>x.name===key);if(p)openDashModal(p.name,'<div class="modal-stat-grid"><div class="modal-stat"><small>Units sold</small><strong>'+Number(p.quantity||0)+'</strong></div><div class="modal-stat"><small>Orders</small><strong>'+Number(p.orders||0)+'</strong></div><div class="modal-stat"><small>Revenue</small><strong>'+money(p.sales)+'</strong></div><div class="modal-stat"><small>Average price / unit</small><strong>'+money(Number(p.quantity||0)?Number(p.sales||0)/Number(p.quantity||0):0)+'</strong></div></div><p>Open the Product-wise sales section for weekday and hourly details.</p>');return;}
+ if(kind==="movement"){const p=(analyticsData?.menu_intelligence?.products||[]).find(x=>x.name===key);if(p)openDashModal(p.name,detailTable([[p.category,p.units,p.previous_units,p.movement,p.last_sale||"—"]],["Category","Current units","Previous units","Movement","Last sale"]));return;}
+ if(kind==="quick"){const x=(analyticsData?.menu_intelligence?.categories||[]).slice().sort((a,b)=>Number(b.sales||0)-Number(a.sales||0))[0];openDashModal("Quick insight",'<p>'+esc(el.dataset.title||"Insight")+'</p><p>'+esc(el.dataset.body||"")+'</p>'+(x?detailTable([[x.category,money(x.sales)]],["Leading category","Revenue"]):""));return;}
+ if(kind==="kpi"){const map={revenue:["Revenue",money(salesSummary.sales),salesSummary.orders+" valid online orders"],orders:["Orders",Number(salesSummary.orders||0).toLocaleString("en-IN"),"Cancelled and rejected orders excluded"],customers:["Customers",Number(analyticsData?.unique_customers||0).toLocaleString("en-IN"),"Identified customers in selected period"],aov:["Average order value",money(salesSummary.orders?salesSummary.sales/salesSummary.orders:0),"Revenue divided by valid orders"]},x=map[key];if(x)openDashModal(x[0],'<div class="modal-stat-grid"><div class="modal-stat"><small>'+esc(x[0])+'</small><strong>'+esc(x[1])+'</strong></div><div class="modal-stat"><small>Context</small><strong>'+esc(x[2])+'</strong></div></div>');}
+}
+
+function renderTccDashboard(){
+ if(!analyticsData)return;
+ const a=analyticsData,m=a.menu_intelligence||{},categories=m.categories||[],days=a.weekday_details||[],products=[...(salesSummary.products||[])];
+ const total=Number(salesSummary.sales||0),orders=Number(salesSummary.orders||0),customers=Number(a.unique_customers||salesSummary.customers||0),aov=orders?total/orders:0;
+ $("dashRevenue").textContent=money(total);$("dashOrders").textContent=orders.toLocaleString("en-IN");$("dashCustomers").textContent=customers.toLocaleString("en-IN");$("dashAov").textContent=money(aov);
+ const period=$("reportPeriod"),label=period.options[period.selectedIndex]?.textContent||"Selected period";$("dashboardPeriodLabel").textContent=label;["revenue","orders","customers","aov"].forEach(k=>{const el=document.querySelector(".dash-kpi."+k);if(el){el.dataset.insight="kpi";el.dataset.key=k;el.tabIndex=0;el.setAttribute("role","button");}});
+ const dayMax=Math.max(1,...days.map(x=>Number(x.sales||0)));
+ $("dashWeekdayBars").innerHTML=days.length?days.map(d=>'<button type="button" class="dash-bar-row" data-insight="weekday" data-key="'+esc(d.day)+'"><span>'+esc(d.day)+'</span><div class="dash-bar-track"><i style="width:'+Math.max(0,Math.min(100,100*Number(d.sales||0)/dayMax))+'%"></i></div><b class="dash-bar-value">'+money(d.sales)+'</b></button>').join(""):'<p>No weekday sales data available.</p>';
+ const catMax=Math.max(1,...categories.map(x=>Number(x.sales||0)));
+ $("dashCategoryBars").innerHTML=categories.length?categories.slice().sort((x,y)=>Number(y.sales||0)-Number(x.sales||0)).slice(0,7).map(x=>'<button type="button" class="dash-bar-row" data-insight="category" data-key="'+esc(x.category)+'"><span>'+esc(x.category)+'</span><div class="dash-bar-track"><i style="width:'+Math.max(0,Math.min(100,100*Number(x.sales||0)/catMax))+'%"></i></div><b class="dash-bar-value">'+money(x.sales)+'</b></button>').join(""):'<p>Category data is not available for this period.</p>';
+ const newC=Number(a.new_customers_in_period||0),returnC=Number(a.returning_customers_in_period||0),identified=newC+returnC,retPct=identified?100*returnC/identified:0;
+ $("dashNew").textContent=newC.toLocaleString("en-IN");$("dashReturning").textContent=returnC.toLocaleString("en-IN");$("dashRetentionBar").style.width=retPct+"%";$("dashRetentionNote").textContent=identified?retPct.toFixed(1)+"% returning · "+(100-retPct).toFixed(1)+"% first-time":"Customer split unavailable for this period.";
+ const best=products.slice().sort((x,y)=>Number(y.quantity||0)-Number(x.quantity||0)).slice(0,5);
+ $("dashTopProducts").innerHTML=best.length?best.map((p,i)=>'<button type="button" class="dash-rank-row" data-insight="product" data-key="'+esc(p.name)+'"><i>'+(i+1)+'</i><div><strong>'+esc(p.name)+'</strong><small>'+Number(p.orders||0)+' orders · '+Number(p.quantity||0)+' units</small></div><b>'+money(p.sales)+'</b></button>').join(""):'<p>No product sales found.</p>';
+ const attention=(m.products||[]).filter(x=>["inactive","declining"].includes(x.movement)).sort((x,y)=>({inactive:0,declining:1}[x.movement]-({inactive:0,declining:1}[y.movement]))||Number(y.previous_units||0)-Number(x.previous_units||0)).slice(0,5);
+ $("dashLowProducts").innerHTML=attention.length?attention.map(p=>'<button type="button" class="dash-rank-row" data-insight="movement" data-key="'+esc(p.name)+'"><i>!</i><div><strong>'+esc(p.name)+'</strong><small>'+esc(p.category||"")+' · '+(p.movement==="inactive"?"Previously selling, now idle":"Declining")+'</small></div><b>'+Number(p.units||0)+' units</b></div>').join(""):'<p>No declining or idle products flagged.</p>';
+ const topCategory=categories.slice().sort((x,y)=>Number(y.sales||0)-Number(x.sales||0))[0],peak=a.peak_hour;
+ const insights=[{title:"Strongest category",body:topCategory?topCategory.category+" leads with "+money(topCategory.sales)+" in sales.":"Category sales are not available."},{title:"Peak ordering hour",body:peak?String(peak.hour).padStart(2,"0")+":00 · "+Number(peak.orders||0)+" orders · "+money(peak.sales):"No peak-hour data available."},{title:"Customer mix",body:identified?newC+" first-time and "+returnC+" returning customers.":"Customer mix is unavailable."}];
+ $("dashQuickInsights").innerHTML=insights.map(x=>'<button type="button" class="dash-quick-item" data-insight="quick" data-title="'+esc(x.title)+'" data-body="'+esc(x.body)+'"><strong>'+esc(x.title)+'</strong><span>'+esc(x.body)+'</span></button>').join("");
+}
 function renderAnalytics(){
  if(!analyticsData)return;
  const a=analyticsData;
@@ -134,7 +249,7 @@ function renderAnalytics(){
  const dayCards=days.map(d=>{
   const hours=d.hourly||[],maxHour=Math.max(1,...hours.map(x=>Number(x.orders||0))),products=d.top_products||[],peak=d.peak_hour;
   const first=d.first_order?new Date(d.first_order).toLocaleTimeString("en-IN",{hour:"2-digit",minute:"2-digit"}):"—",last=d.last_order?new Date(d.last_order).toLocaleTimeString("en-IN",{hour:"2-digit",minute:"2-digit"}):"—";
-  return '<details class="weekday-insight-card"><summary><span class="weekday-card-name">'+esc(d.day)+'</span><span class="weekday-summary-bar"><i style="width:'+Math.max(0,Math.min(100,100*Number(d.orders||0)/max))+'%"></i></span><span class="weekday-summary-sales">'+money(d.sales)+'</span><span class="weekday-summary-value">'+Number(d.orders||0)+' orders</span><span class="weekday-chevron">⌄</span></summary><div class="weekday-insight-body"><div class="weekday-kpis"><div><small>Sales</small><strong>'+money(d.sales)+'</strong></div><div><small>Orders</small><strong>'+Number(d.orders||0)+'</strong></div><div><small>Avg. spend / visit</small><strong>'+money(d.average_visit_value)+'</strong></div><div><small>Unique customers</small><strong>'+Number(d.customers||0)+'</strong></div></div><div class="weekday-extra"><span>First order · '+first+'</span><span>Last order · '+last+'</span>'+(peak?'<span>Peak hour · '+String(peak.hour).padStart(2,"0")+':00 ('+peak.orders+' orders)</span>':'')+'</div><div class="weekday-detail-grid"><section><h3>Hourly order activity</h3><div class="weekday-hour-bars">'+hours.map(x=>'<div class="weekday-hour-row"><span>'+String(x.hour).padStart(2,"0")+':00</span><div><i style="width:'+Math.max(0,Math.min(100,100*Number(x.orders||0)/maxHour))+'%"></i></div><b>'+Number(x.orders||0)+'</b></div>').join("")+'</div></section><section><h3>Top products</h3><div class="weekday-top-products">'+products.map((p,i)=>'<div><span>'+(i+1)+'. '+esc(p.name)+'</span><b>'+Number(p.units||0)+' units</b><small>'+Number(p.orders||0)+' orders · '+money(p.sales)+'</small></div>').join("")+'</div></section></div></div></details>';
+  return '<details class="weekday-insight-card"><summary><span class="weekday-card-name">'+esc(d.day)+'</span><span class="weekday-summary-bar"><i style="width:'+Math.max(0,Math.min(100,100*Number(d.orders||0)/max))+'%"></i></span><span class="weekday-summary-sales">'+money(d.sales)+'</span><span class="weekday-summary-value">'+Number(d.orders||0)+' orders</span><span class="weekday-chevron">⌄</span></summary><div class="weekday-insight-body"><div class="weekday-kpis"><div><small>Sales</small><strong>'+money(d.sales)+'</strong></div><div><small>Orders</small><strong>'+Number(d.orders||0)+'</strong></div><div><small>Avg. spend / visit</small><strong>'+money(d.average_visit_value)+'</strong></div><div><small>Unique customers</small><strong>'+Number(d.customers||0)+'</strong></div></div><div class="weekday-extra"><span>First order · '+first+'</span><span>Last order · '+last+'</span>'+(peak?'<span>Peak hour · '+String(peak.hour).padStart(2,"0")+':00 ('+peak.orders+' orders)</span>':'')+'</div><div class="weekday-detail-grid"><section><h3>Hourly order activity</h3><div class="weekday-hour-bars">'+hours.map(x=>'<button type="button" class="weekday-hour-row" data-insight="hour" data-key="'+esc(d.day)+'" data-index="'+Number(x.hour)+'" aria-label="Open '+esc(d.day)+' at '+String(x.hour).padStart(2,"0")+':00 details"><span>'+String(x.hour).padStart(2,"0")+':00</span><div><i style="width:'+Math.max(0,Math.min(100,100*Number(x.orders||0)/maxHour))+'%"></i></div><b>'+Number(x.orders||0)+'</b></button>').join("")+'</div></section><section><h3>Top products</h3><div class="weekday-top-products">'+products.map((p,i)=>'<div><span>'+(i+1)+'. '+esc(p.name)+'</span><b>'+Number(p.units||0)+' units</b><small>'+Number(p.orders||0)+' orders · '+money(p.sales)+'</small></div>').join("")+'</div></section></div></div></details>';
  }).join("");
  $("weekdayChart").innerHTML=dayCards||'<p class="empty-row">No weekday data.</p>';
  $("analyticsCustomerRows").innerHTML=(a.customers||[]).slice(0,250).map(c=>'<tr class="analytics-customer-row" data-phone="'+esc(phone(c))+'" tabindex="0" role="button" aria-expanded="false"><td data-sort-value="'+esc(c.name||"Customer")+'"><strong>'+esc(c.name||"Customer")+'</strong><small class="customer-row-hint"> · View full profile</small></td><td data-sort-value="'+esc(c.phone)+'">'+esc(c.phone)+'</td><td class="numeric" data-sort-value="'+Number(c.visit_count||0)+'">'+Number(c.visit_count||0)+'</td><td class="numeric" data-sort-value="'+Number(c.orders||0)+'">'+Number(c.orders||0)+'</td><td class="numeric" data-sort-value="'+Number(c.spend||0)+'">'+money(c.spend)+'</td><td class="numeric" data-sort-value="'+Number(c.average_visit_value||0)+'">'+money(c.average_visit_value)+'</td><td data-sort-value="'+(c.last_order?Date.parse(c.last_order):0)+'">'+esc(c.last_order?new Date(c.last_order).toLocaleDateString("en-IN"):"—")+'</td></tr>').join("")||'<tr><td class="empty-row" colspan="7">No customer data.</td></tr>';
@@ -218,4 +333,11 @@ $("exportMenuIntelligence").addEventListener("click",()=>{
 });
 
 addReportSearch();bindProductSearch();
+$("tccDashboard").addEventListener("click",dashboardClickHandler);
+$("tccDashboard").addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.matches("path[data-insight],.dash-panel[role=button],.dash-kpi[role=button]")){e.preventDefault();e.target.dispatchEvent(new MouseEvent("click",{bubbles:true}));}});
+$("dashModalClose").addEventListener("click",closeDashModal);
+$("dashInsightModal").addEventListener("click",e=>{if(e.target.matches("[data-modal-close]"))closeDashModal();});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeDashModal();});
+$("dashCustomerDate").value=indiaDate(new Date());$("dashCustomerDate").addEventListener("change",renderDailyCustomerList);
+document.querySelectorAll("[data-day-offset]").forEach(b=>b.addEventListener("click",()=>{const d=new Date();d.setDate(d.getDate()-Number(b.dataset.dayOffset));$("dashCustomerDate").value=key(d);document.querySelectorAll("[data-day-offset]").forEach(x=>x.classList.toggle("active",x===b));renderDailyCustomerList();}));
 $("reportUpdated").textContent="Reports not loaded yet. Select a period and click Fetch Latest Data.";restoreReportCache();$("productRows").innerHTML="<tr><td class=\"empty-row\" colspan=\"5\">Click Fetch Latest Data to load product sales.</td></tr>";$("exportProducts").disabled=true;

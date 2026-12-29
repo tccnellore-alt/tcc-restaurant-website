@@ -2,47 +2,334 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#173c2b"><meta name="robots" content="noindex,nofollow"><title>TCC Customers</title>
 <style>
 :root{--green:#173c2b;--deep:#0d2b1d;--cream:#f4eee1;--paper:#fbf8f1;--gold:#b79a5a;--muted:#6d756e;--line:#e5e0d5}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:#26352c;font:14px Arial,sans-serif}.shell{max-width:1180px;margin:auto;padding:24px}.top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}.eyebrow{color:var(--gold);font-size:11px;font-weight:800;letter-spacing:.14em}.top h1{font:600 34px Georgia,serif;color:var(--green);margin:5px 0}.muted,small{color:var(--muted)}button,a{border:0;border-radius:9px;padding:11px 14px;font-weight:700;text-decoration:none;cursor:pointer}.btn{background:var(--green);color:white}.light{background:#e9eee8;color:var(--green)}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:22px 0}.stat,.panel{background:white;border:1px solid var(--line);border-radius:14px;padding:17px}.stat span,.stat small{display:block;color:var(--muted);font-size:11px}.stat strong{display:block;color:var(--green);font:700 26px Georgia,serif;margin:8px 0}.grid{display:grid;grid-template-columns:1fr;gap:14px}.panel h2{margin:0 0 6px;color:var(--green);font:600 21px Georgia,serif}.search{display:flex;gap:8px;margin:14px 0}.search input{min-width:0;flex:1;padding:12px;border:1px solid var(--line);border-radius:9px;font-size:15px}.list{display:grid;gap:9px;max-height:none;overflow:visible}.customer{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;padding:14px;border:1px solid #e6e2d8;border-radius:13px;background:linear-gradient(135deg,#fff 0%,#fdfbf6 100%);cursor:pointer;box-shadow:0 2px 8px rgba(23,60,43,.035);transition:border-color .16s,transform .16s,box-shadow .16s}.customer:hover,.customer.active{border-color:var(--gold);box-shadow:0 5px 15px rgba(23,60,43,.08);transform:translateY(-1px)}.customer-main{min-width:0}.customer-name{display:block;color:var(--green);font-size:15px;font-weight:800;line-height:1.35;overflow-wrap:anywhere}.customer-sub{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:6px;color:var(--muted);font-size:11px}.customer-pill{display:inline-flex;align-items:center;gap:4px;padding:4px 8px;border-radius:20px;background:#edf3ed;color:#285b3c;font-size:10px;font-weight:800;white-space:nowrap}.customer-pill.repeat{background:#f4eddc;color:#80652e}.customer-value{text-align:right;white-space:nowrap}.customer-value strong{display:block;color:var(--green);font-size:15px;font-weight:800}.customer-value small{display:block;margin-top:3px;font-size:10px}.customer-details{grid-column:1/-1;border-top:1px solid var(--line);margin-top:3px;padding-top:12px}.customer-detail-meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-bottom:12px}.customer-detail-stat{padding:9px;border-radius:9px;background:#f5f6f0}.customer-detail-stat span{display:block;color:var(--muted);font-size:10px}.customer-detail-stat strong{display:block;margin-top:3px;color:var(--green);font-size:13px}.customer-visit{padding:11px 0;border-top:1px solid var(--line)}.customer-visit-head{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;color:var(--green);font-weight:800}.customer-expand{margin-top:7px;padding:5px 0;background:transparent;color:var(--green);font-size:11px}.customer-wa{display:inline-flex;margin-top:7px;padding:5px 8px;border-radius:7px;background:#e5f3e9;color:#176b38;font-size:10px;font-weight:800}.order{padding:13px 0;border-bottom:1px solid var(--line)}.order:last-child{border:0}.order-head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.items{color:var(--muted);font-size:12px;line-height:1.6;margin-top:6px}.empty{padding:24px;color:var(--muted);text-align:center}.error{color:#a13d32;min-height:18px}@media(max-width:760px){.shell{padding:16px}.stats{grid-template-columns:repeat(2,1fr);gap:8px}.grid{grid-template-columns:1fr}.top h1{font-size:29px}}
-.secondary-nav{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 18px;padding:9px;border:1px solid rgba(23,60,43,.12);border-radius:13px;background:#fffdf7}.secondary-nav a{display:inline-flex;align-items:center;padding:9px 13px;border-radius:9px;color:#315b40;text-decoration:none;font-size:12px;font-weight:800}.secondary-nav a:first-child{background:#173c2b;color:#fff}.secondary-nav a.active{background:#efe6d1;color:#173c2b}@media(max-width:650px){.secondary-nav{gap:5px}.secondary-nav a{font-size:10px;padding:8px 9px}}.customer-tools{margin:14px 0 8px;padding:12px;border:1px solid var(--line);border-radius:11px;background:#faf9f5}.customer-search-label,.customer-filter-row label span{display:block;margin-bottom:6px;color:var(--green);font-size:11px;font-weight:800}.customer-tools>input{width:100%;height:42px;padding:0 11px;border:1px solid var(--line);border-radius:9px;background:#fff;font-size:14px}.customer-filter-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.customer-filter-row label{min-width:0}.customer-filter-row select{width:100%;height:39px;padding:0 8px;border:1px solid var(--line);border-radius:8px;background:#fff;color:#26352c;font-size:12px}.customer-result-count{margin:9px 0 0;color:var(--muted);font-size:11px}.search{margin-top:10px}.search input{font-size:13px}@media(max-width:420px){.customer-filter-row{grid-template-columns:1fr}}\n.report-fetch-hero{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:18px 0 14px;padding:17px 18px;border:1px solid #c9d9c9;border-radius:18px;background:linear-gradient(115deg,#eaf3e9 0%,#f8f7ed 100%);box-shadow:0 5px 16px rgba(25,60,39,.08)}.report-fetch-copy{display:grid;gap:4px;min-width:0}.report-fetch-copy strong{font-size:15px;color:#173c2b}.report-fetch-copy span{font-size:12px;line-height:1.4;color:#617265}.report-fetch-primary{display:inline-flex;align-items:center;justify-content:center;gap:10px;flex:0 0 auto;min-height:52px;padding:0 23px;border:0;border-radius:13px;background:#174b32;color:#fff;font-size:15px;font-weight:850;letter-spacing:.01em;box-shadow:0 4px 0 #0d3522,0 7px 15px rgba(23,75,50,.2);cursor:pointer;transition:transform .15s,box-shadow .15s,background .15s}.report-fetch-primary:hover{background:#205c3d;transform:translateY(-1px);box-shadow:0 5px 0 #0d3522,0 9px 18px rgba(23,75,50,.24)}.report-fetch-primary:active{transform:translateY(2px);box-shadow:0 2px 0 #0d3522}.report-fetch-primary:focus-visible{outline:3px solid #9dbd9f;outline-offset:3px}.report-fetch-primary:disabled{opacity:.72;cursor:wait;transform:none}.fetch-icon{font-size:21px;line-height:1}@media(max-width:520px){.report-fetch-hero{align-items:stretch;flex-direction:column;padding:14px}.report-fetch-primary{width:100%;min-height:54px;font-size:16px}.report-fetch-copy strong{font-size:14px}}</style></head><body><main class="shell">
-<header class="top"><div><p class="eyebrow">TCC · THE COFFEE CLUB · NELLORE</p><h1>Customer Directory</h1><p class="muted" id="updated">Customer data has not been loaded.</p></div><div><a class="light" href="orders.html">← Back to New Orders</a> <button class="light" id="export" disabled>Export CSV</button> <button class="light" id="logout">Log out</button></div></header>
+.secondary-nav{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 18px;padding:9px;border:1px solid rgba(23,60,43,.12);border-radius:13px;background:#fffdf7}.secondary-nav a{display:inline-flex;align-items:center;padding:9px 13px;border-radius:9px;color:#315b40;text-decoration:none;font-size:12px;font-weight:800}.secondary-nav a:first-child{background:#173c2b;color:#fff}.secondary-nav a.active{background:#efe6d1;color:#173c2b}@media(max-width:650px){.secondary-nav{gap:5px}.secondary-nav a{font-size:10px;padding:8px 9px}}.customer-tools{margin:14px 0 8px;padding:12px;border:1px solid var(--line);border-radius:11px;background:#faf9f5}.customer-search-label,.customer-filter-row label span{display:block;margin-bottom:6px;color:var(--green);font-size:11px;font-weight:800}.customer-tools>input{width:100%;height:42px;padding:0 11px;border:1px solid var(--line);border-radius:9px;background:#fff;font-size:14px}.customer-filter-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.customer-filter-row label{min-width:0}.customer-filter-row select{width:100%;height:39px;padding:0 8px;border:1px solid var(--line);border-radius:8px;background:#fff;color:#26352c;font-size:12px}.customer-result-count{margin:9px 0 0;color:var(--muted);font-size:11px}.search{margin-top:10px}.search input{font-size:13px}@media(max-width:420px){.customer-filter-row{grid-template-columns:1fr}}\n.report-fetch-hero{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:18px 0 14px;padding:17px 18px;border:1px solid #c9d9c9;border-radius:18px;background:linear-gradient(115deg,#eaf3e9 0%,#f8f7ed 100%);box-shadow:0 5px 16px rgba(25,60,39,.08)}.report-fetch-copy{display:grid;gap:4px;min-width:0}.report-fetch-copy strong{font-size:15px;color:#173c2b}.report-fetch-copy span{font-size:12px;line-height:1.4;color:#617265}.report-fetch-primary{display:inline-flex;align-items:center;justify-content:center;gap:10px;flex:0 0 auto;min-height:52px;padding:0 23px;border:0;border-radius:13px;background:#174b32;color:#fff;font-size:15px;font-weight:850;letter-spacing:.01em;box-shadow:0 4px 0 #0d3522,0 7px 15px rgba(23,75,50,.2);cursor:pointer;transition:transform .15s,box-shadow .15s,background .15s}.report-fetch-primary:hover{background:#205c3d;transform:translateY(-1px);box-shadow:0 5px 0 #0d3522,0 9px 18px rgba(23,75,50,.24)}.report-fetch-primary:active{transform:translateY(2px);box-shadow:0 2px 0 #0d3522}.report-fetch-primary:focus-visible{outline:3px solid #9dbd9f;outline-offset:3px}.report-fetch-primary:disabled{opacity:.72;cursor:wait;transform:none}.fetch-icon{font-size:21px;line-height:1}@media(max-width:520px){.report-fetch-hero{align-items:stretch;flex-direction:column;padding:14px}.report-fetch-primary{width:100%;min-height:54px;font-size:16px}.report-fetch-copy strong{font-size:14px}}
+:root{color-scheme:dark;--green:#c4d9c2;--deep:#0b1712;--cream:#d7c28f;--paper:#0b1712;--gold:#c2a66a;--muted:#9aada0;--line:rgba(177,205,180,.15)}
+body{background:radial-gradient(ellipse at 10% -10%,rgba(65,112,78,.24),transparent 38%),radial-gradient(ellipse at 90% 8%,rgba(174,145,82,.10),transparent 32%),#0b1712;color:#edf3ed}
+.shell{max-width:1320px;padding:24px}
+.top h1{color:#f1f5ed;letter-spacing:-.035em}.muted,small{color:#9aada0}
+.secondary-nav,.stat,.panel,.customer-tools{background:linear-gradient(145deg,rgba(24,43,33,.96),rgba(16,31,24,.96));border-color:rgba(173,205,177,.14);box-shadow:0 12px 32px rgba(0,0,0,.18);color:#e9f1e9}
+.secondary-nav a{color:#c0d2c2}.secondary-nav a:first-child{background:#294c36;color:#f5f5e9}.secondary-nav a.active{background:rgba(190,160,94,.18);color:#e6cf96}
+.stat{transition:transform .22s,border-color .22s,box-shadow .22s}.stat:hover{transform:translateY(-3px);border-color:rgba(195,170,111,.5);box-shadow:0 16px 36px rgba(0,0,0,.26)}
+.stat span,.stat small{color:#9aada0}.stat strong{color:#e4eee0}
+.report-fetch-hero{background:linear-gradient(115deg,#1c3928,#253326);border-color:#48654a;box-shadow:0 12px 30px rgba(0,0,0,.24)}
+.report-fetch-copy strong{color:#f0f4e8}.report-fetch-copy span{color:#bdcdbd}
+.report-fetch-primary{background:#b99b5d;color:#172117;box-shadow:0 4px 0 #826b3c,0 8px 20px rgba(0,0,0,.25)}
+.report-fetch-primary:hover{background:#c9ad70}
+.customer-tools>input,.customer-filter-row select,.search input{background:#0e1c15;color:#edf3ed;border-color:#3a5443}
+.customer{background:linear-gradient(145deg,#1b3024,#14251b);border-color:#344b39;box-shadow:0 8px 22px rgba(0,0,0,.16)}
+.customer:hover,.customer.active{border-color:#b99b5d;box-shadow:0 12px 30px rgba(0,0,0,.26)}
+.customer-name,.customer-detail-stat strong,.customer-visit-head{color:#e2eddf}
+.customer-sub,.customer-value small,.customer-detail-stat span,.items{color:#a0b1a3}
+.customer-value strong{color:#e7efe4}.customer-pill{background:#294b34;color:#d2e6d0}.customer-pill.repeat{background:#4a4028;color:#e7d5a5}
+.customer-details{border-top-color:#405543}.customer-detail-stat{background:#263c2d}.customer-visit{border-top-color:#354a39}
+.customer-wa{background:#244b35;color:#c4e5c6}.empty{color:#9aada0}.error{color:#ffb5a8}
+@keyframes customerRise{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+.stat,.customer{animation:customerRise .45s both}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+@media(max-width:760px){.shell{padding:14px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* TCC customer profile: high-contrast forest interface */
+:root{color-scheme:dark;--paper:#0b1e15;--green:#e6efe5;--deep:#07170f;--cream:#193425;--gold:#d5b66f;--muted:#a8b9aa;--line:#36513e}
+body{background:radial-gradient(ellipse at 12% 0%,#173b28 0%,#0b1e15 48%,#08170f 100%);color:#e5eee4;overflow-x:hidden}
+.shell{width:min(1180px,100%);max-width:1180px;min-width:0;padding:22px clamp(12px,3vw,30px);margin:0 auto;overflow-x:clip}
+.top,.panel,.customer-tools{background:#142c1e!important;border:1px solid #35513d!important;color:#e6efe5!important;box-shadow:0 12px 30px rgba(0,0,0,.13)}
+.top h1,.panel h2,.customer-name,.customer-value strong{color:#edf4e9!important}
+.panel p,.customer-sub,.customer-value small,.customer-detail-stat span,.customer-profile-extra{color:#b4c4b5!important}
+.customer-tools>input,.customer-filter-row select,.search input{background:#0c2016!important;color:#f0f5ed!important;border:1px solid #45634b!important;min-width:0}
+.customer-tools>input::placeholder,.search input::placeholder{color:#a9b9aa}
+.customer-search-label,.customer-filter-row label span{color:#e2d4ae!important}
+.customer{min-width:0;grid-template-columns:minmax(0,1fr) auto;background:linear-gradient(135deg,#193626,#11271a)!important;border-color:#35513d!important;color:#e8f0e6!important;box-shadow:0 5px 16px rgba(0,0,0,.12)}
+.customer:hover,.customer.active{border-color:#c9aa67!important;background:linear-gradient(135deg,#24432e,#173322)!important}
+.customer-name,.customer-value strong{color:#f0f5ec!important}
+.customer-pill{background:#294b34!important;color:#d9ebd6!important}
+.customer-pill.repeat{background:#59492b!important;color:#f0dca8!important}
+.segment-badge{color:#e5eede!important;background:#2c4532!important}
+.customer-details{min-width:0;max-width:100%;border-top-color:#3d5943!important}
+.customer-detail-meta{grid-template-columns:repeat(4,minmax(0,1fr))}
+.customer-detail-stat{min-width:0;background:linear-gradient(145deg,#23412d,#1a3424)!important;border:1px solid #35533c}
+.customer-detail-stat strong{color:#f2dfac!important;overflow-wrap:anywhere}
+.customer-profile-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 12px}
+.customer-profile-head>div{display:grid;gap:4px;min-width:0}
+.customer-profile-head strong{font-size:18px;color:#f0f5ec}
+.customer-profile-head small{color:#b5c5b6}
+.customer-profile-wa{display:inline-flex;flex:0 0 auto;align-items:center;justify-content:center;padding:10px 13px;border-radius:10px;background:#d5b66f;color:#18251a!important;text-decoration:none;font-size:12px;font-weight:900}
+.customer-profile-extra{font-size:12px;line-height:1.6;padding:10px 12px;background:#102519;border:1px solid #304a36;border-radius:10px;margin:10px 0 16px;overflow-wrap:anywhere}
+.customer-visit-title{font-size:14px;color:#e5d2a5;margin:14px 0 8px}
+.customer-visit-card{border:1px solid #3a5540;border-radius:11px;background:#142b1d;margin:8px 0;overflow:hidden}
+.customer-visit-card summary{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px;cursor:pointer;list-style:none;color:#e5eee4;font-size:12px;font-weight:750}
+.customer-visit-card summary::-webkit-details-marker{display:none}
+.customer-visit-card summary:after{content:"＋";color:#d5b66f;margin-left:auto}
+.customer-visit-card[open] summary:after{content:"−"}
+.customer-visit-card summary strong{color:#f0dca8;white-space:nowrap}
+.customer-visit-body{padding:10px 12px;border-top:1px solid #344d39;color:#b7c8b8}
+.customer-visit-body .items{color:#d0ddcf!important;padding:8px 0;border-top:1px solid #2b4432;overflow-wrap:anywhere}
+.customer-expand{color:#e5d4a8!important}
+.customer-row-actions a,.followup{background:#294b34!important;color:#e5f2e3!important}
+.empty{color:#b7c7b8!important}
+.secondary-nav{background:#102519!important;border-color:#35513d!important}
+.secondary-nav a{color:#dce9dc!important}.secondary-nav a:first-child,.secondary-nav a.active{background:#d5b66f!important;color:#18251a!important}
+.customer-result-count{color:#b6c6b7!important}
+button,input,select{max-width:100%}
+@media(max-width:760px){
+ .shell{padding:12px 10px}.customer{grid-template-columns:minmax(0,1fr);gap:8px;padding:12px}
+ .customer-value{text-align:left;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+ .customer-value strong{font-size:16px}.customer-value small{margin:0}
+ .customer-details{grid-column:1;max-width:100%;overflow:hidden}
+ .customer-detail-meta{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .customer-profile-head{align-items:flex-start;flex-direction:column}
+ .customer-profile-wa{width:100%}
+ .customer-visit-card summary{align-items:flex-start;flex-direction:column;gap:5px}
+ .customer-visit-card summary:after{position:absolute;right:24px}
+}
+@media(max-width:380px){.customer-detail-meta{grid-template-columns:1fr 1fr}.customer-filter-row{grid-template-columns:1fr}}
+
+
+/* Contrast correction: force every visit-history surface into the dark theme */
+.customer-profile .customer-visit-card,
+.customer-profile details.customer-visit-card,
+.customer-profile .customer-visit-card>summary,
+.customer-profile .customer-visit-body,
+.customer-profile .customer-visit-card[open]>summary{
+ background:#142b1d!important;background-image:none!important;color:#edf4e9!important;
+}
+.customer-profile .customer-visit-card{border:1px solid #49654d!important;box-shadow:0 4px 14px rgba(0,0,0,.16)!important}
+.customer-profile .customer-visit-card>summary{color:#f1f5ed!important}
+.customer-profile .customer-visit-card>summary span{color:#e8efe5!important}
+.customer-profile .customer-visit-card>summary strong{color:#f0dca8!important}
+.customer-profile .customer-visit-body,.customer-profile .customer-visit-body *{color:#d5e1d3!important}
+.customer-profile .customer-visit-body .items{background:transparent!important;color:#d5e1d3!important}
+.customer-profile .customer-visit-card summary:after{color:#d5b66f!important}
+
+
+/* FINAL visit-history readability override */
+.customer-visit-card,
+details.customer-visit-card,
+.customer-visit-card[open],
+.customer-visit-card>summary,
+.customer-visit-card[open]>summary,
+.customer-visit-card .customer-visit-body,
+.customer-visit-card .customer-visit-body *{
+ background:#183525!important;background-color:#183525!important;background-image:none!important;
+ color:#f0f5ed!important;text-shadow:none!important;opacity:1!important;
+}
+.customer-visit-card{border:1px solid #607b58!important;border-radius:13px!important}
+.customer-visit-card>summary{min-height:48px!important;color:#f5f6ed!important}
+.customer-visit-card>summary *{color:#f5f6ed!important}
+.customer-visit-card>summary strong{color:#f2d99d!important}
+.customer-visit-card .customer-visit-body{border-top:1px solid #526d50!important}
+.customer-visit-card .customer-visit-body .items,
+.customer-visit-card .customer-visit-body p,
+.customer-visit-card .customer-visit-body span,
+.customer-visit-card .customer-visit-body div{color:#e0eadc!important;background:transparent!important}
+.customer-visit-card summary:after{color:#f0d28d!important}
+
+</style>
+<style>
+.action-plan-live{padding:6px 9px;border:1px solid rgba(222,194,137,.35);border-radius:999px;color:#e3c98e;font-size:9px;font-weight:850;letter-spacing:.1em;white-space:nowrap}.customer-intelligence{margin:16px 0;padding:18px;border:1px solid rgba(194,166,106,.25);border-radius:17px;background:linear-gradient(145deg,#102d22,#173c2c 58%,#10291f);box-shadow:0 14px 34px rgba(0,0,0,.2)}
+.customer-intelligence-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:13px}
+.customer-intelligence h2{margin:0;color:#f2f2e7;font:600 21px Georgia,serif}
+.customer-intelligence-head p{margin:5px 0 0;color:#b9c9bb;font-size:11px}
+.customer-segment-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+.customer-segment{min-width:0;padding:13px;border:1px solid rgba(225,207,163,.16);border-radius:12px;background:rgba(255,255,255,.055)}
+.customer-segment span{display:block;color:#d9c58f;font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.05em}
+.customer-segment strong{display:block;margin:7px 0;color:#fff8e8;font-size:24px}
+.customer-segment small{color:#c3d0c3;font-size:10px;line-height:1.4}
+.customer-segment-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}
+.customer-segment-actions button{padding:9px 12px;border:1px solid rgba(225,207,163,.28);border-radius:9px;background:rgba(190,160,94,.14);color:#f1dfb5;font-size:11px;font-weight:800}
+.customer-segment-actions button:disabled{opacity:.45;cursor:not-allowed}
+.segment-badge{display:inline-flex;margin-top:6px;padding:4px 7px;border-radius:99px;background:#284a35;color:#d2e5d1;font-size:9px;font-weight:850}
+.segment-badge.at-risk{background:#57472a;color:#f0d9a3}.segment-badge.inactive{background:#57332f;color:#ffd0c6}.segment-badge.high-value{background:#594b2d;color:#f4dfa8}
+.customer-row-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:8px}
+.customer-row-actions a,.customer-row-actions button{display:inline-flex;align-items:center;padding:7px 9px;border-radius:7px;background:#294b35;color:#d5ead5;font-size:10px;font-weight:800}
+.customer-row-actions button{border:1px solid #52684e;background:transparent}
+.customer-row-actions a.followup{background:#49602f;color:#fff0c8}
+.customer-followup-note{margin:10px 0 0;color:#b9c9bb;font-size:10px;line-height:1.5}
+.customer-tools .customer-filter-row{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:760px){.customer-segment-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){.customer-segment-grid{grid-template-columns:1fr}.customer-intelligence{padding:13px}}
+</style>
+<style id="tcc-shared-app-shell">
+/* Customer Management now shares the Desk Report application shell */
+:root{color-scheme:dark}
+body{background:radial-gradient(ellipse at 12% -10%,rgba(65,112,78,.24),transparent 38%),radial-gradient(ellipse at 92% 8%,rgba(174,145,82,.10),transparent 32%),#0b1712!important;color:#edf3ed!important}
+.report-shell.customer-report-shell{display:grid;grid-template-columns:190px minmax(0,1fr);gap:20px;width:min(1500px,calc(100% - 28px));max-width:none;margin:16px auto 50px;padding:0}
+.customer-report-shell .tcc-sidebar{position:sticky;top:14px;align-self:start;min-height:calc(100vh - 28px);display:flex;flex-direction:column;padding:18px 12px;border:1px solid rgba(213,182,111,.22);border-radius:20px;background:linear-gradient(180deg,#0c2418,#07170f);box-shadow:0 18px 55px rgba(0,0,0,.3)}
+.customer-report-shell .tcc-brand{display:grid;justify-items:center;padding:8px 5px 22px;border-bottom:1px solid rgba(210,226,205,.13);text-align:center}
+.customer-report-shell .tcc-brand strong{color:#f2f4e9;font:700 35px Georgia,serif;letter-spacing:.05em}
+.customer-report-shell .tcc-brand span{margin-top:2px;color:#dce8d9;font-size:11px;font-weight:800}
+.customer-report-shell .tcc-brand small{margin-top:13px;color:#d1bd83;font-size:10px;line-height:1.5}
+.customer-report-shell .tcc-sidebar nav{display:grid;gap:6px;margin-top:18px}
+.customer-report-shell .tcc-sidebar nav a{display:flex;align-items:center;gap:11px;padding:12px 10px;border-radius:11px;color:#c1d1c2;text-decoration:none;font-size:12px;font-weight:750;transition:background .22s,transform .22s,color .22s}
+.customer-report-shell .tcc-sidebar nav a:hover,.customer-report-shell .tcc-sidebar nav a.selected{background:linear-gradient(100deg,rgba(89,150,88,.36),rgba(213,182,111,.09));color:#f4e8c6;transform:translateX(3px);box-shadow:inset 0 0 0 1px rgba(177,216,148,.18)}
+.customer-report-shell .tcc-sidebar-foot{margin-top:auto;padding:18px 4px 4px;color:#849c89;font-size:9px;letter-spacing:.15em;text-align:center}
+.customer-report-content{min-width:0;width:100%}
+.customer-report-content>.shell{width:100%;max-width:none;margin:0;padding:0;color:#edf3ed}
+.customer-report-header{display:flex;justify-content:space-between;align-items:center;gap:18px;margin:0 0 14px}
+.customer-report-header h1{margin:0;color:#f2f5ed;font:700 29px Arial,sans-serif;letter-spacing:-.035em}
+.customer-report-header .eyebrow{margin:0 0 7px;color:#d1bd83;font-size:10px;font-weight:800;letter-spacing:.16em}
+.customer-report-header .muted{color:#91a398;font-size:12px}
+.customer-report-header .header-actions{display:flex;gap:8px;flex-wrap:wrap}
+.customer-report-header .button{display:inline-flex;align-items:center;justify-content:center;min-height:39px;padding:10px 13px;border:1px solid rgba(213,182,111,.35);border-radius:10px;background:#203b2a;color:#f0e7ce;font-size:12px;font-weight:800;text-decoration:none;cursor:pointer}
+.customer-report-header .button:hover{background:#31573a;border-color:#d5b66f;transform:translateY(-1px)}
+.customer-report-header .button:disabled{opacity:.55;cursor:not-allowed}
+.customer-report-shell .report-fetch-hero{margin:0 0 12px;padding:12px 15px;background:linear-gradient(115deg,#1c3928,#253326);border:1px solid #48654a;border-radius:16px;box-shadow:0 12px 30px rgba(0,0,0,.24)}
+.customer-report-shell .report-fetch-copy strong{color:#f0f4e8}
+.customer-report-shell .report-fetch-copy span{color:#bdcdbd}
+.customer-report-shell .report-fetch-primary{min-height:44px;padding:0 17px;background:#b99b5d;color:#172117;box-shadow:0 4px 0 #826b3c,0 8px 20px rgba(0,0,0,.25)}
+.customer-report-shell .report-fetch-primary:hover{background:#c9ad70}
+.customer-report-shell .secondary-nav{display:none!important}
+.customer-report-shell .stats{margin:12px 0 16px;gap:10px}
+.customer-report-shell .stat,.customer-report-shell .panel{background:linear-gradient(145deg,rgba(24,43,33,.96),rgba(16,31,24,.96));border:1px solid rgba(173,205,177,.14);border-radius:15px;color:#e9f1e9;box-shadow:0 12px 32px rgba(0,0,0,.18)}
+.customer-report-shell .stat span,.customer-report-shell .stat small{color:#9aada0}
+.customer-report-shell .stat strong{color:#e4eee0}
+.customer-report-shell .customer-intelligence{margin:14px 0;padding:16px}
+.customer-report-shell .customer-tools{background:#17291f;border-color:#344c39}
+.customer-report-shell .customer-tools>input,.customer-report-shell .customer-filter-row select,.customer-report-shell .search input{background:#0e1c15;color:#edf3ed;border-color:#3a5443}
+.customer-report-shell .customer-search-label,.customer-report-shell .customer-filter-row label span{color:#c5d5c7}
+.customer-report-shell .customer{background:linear-gradient(145deg,#1b3526,#14291d);border-color:#344e3a;color:#e9f1e9}
+.customer-report-shell .customer-name,.customer-report-shell .customer-value strong{color:#edf4e9}
+.customer-report-shell .customer-sub,.customer-report-shell .customer-value small{color:#9aada0}
+.customer-report-shell .customer-details{border-top-color:#3d5943}
+.customer-report-shell .customer-detail-stat{background:linear-gradient(145deg,#23412d,#1a3424);border:1px solid #35533c}
+.customer-report-shell .customer-detail-stat span{color:#a9b9aa}
+.customer-report-shell .customer-detail-stat strong{color:#f2dfac}
+.customer-report-shell .customer-visit{border-top-color:#3d5943;color:#e9f1e9}
+.customer-report-shell .customer-visit-head{color:#f0dba7}
+.customer-report-shell .customer-visit-body,.customer-report-shell .items{color:#d0ddcf}
+.customer-report-shell .error{color:#ffb5a8}
+@media(max-width:820px){
+ .report-shell.customer-report-shell{display:block;width:calc(100% - 18px);margin:9px auto 30px;padding:0}
+ .customer-report-shell .tcc-sidebar{position:static;min-height:0;display:block;padding:8px 10px;margin-bottom:12px;border-radius:13px}
+ .customer-report-shell .tcc-brand,.customer-report-shell .tcc-sidebar-foot{display:none}
+ .customer-report-shell .tcc-sidebar nav{display:flex;gap:6px;overflow-x:auto;margin:0;padding:2px 0;scrollbar-width:thin}
+ .customer-report-shell .tcc-sidebar nav a{flex:0 0 auto;padding:9px 11px;font-size:11px}
+ .customer-report-header{display:flex;flex-direction:row;align-items:center;flex-wrap:wrap;gap:8px}
+ .customer-report-header h1{font-size:25px}
+ .customer-report-header .header-actions{width:auto}
+ .customer-report-shell .report-fetch-hero{align-items:center;flex-direction:row}
+}
+@media(max-width:520px){
+ .report-shell.customer-report-shell{width:calc(100% - 14px)}
+ .customer-report-header h1{font-size:23px}
+ .customer-report-header .header-actions{width:100%;justify-content:flex-start}
+ .customer-report-header .button{min-height:38px;padding:9px 10px}
+ .customer-report-shell .report-fetch-hero{padding:11px}
+ .customer-report-shell .report-fetch-primary{min-height:44px;padding:0 12px;font-size:12px}
+ .customer-report-shell .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(prefers-reduced-motion:reduce){.customer-report-shell *{transition-duration:.01ms!important;animation-duration:.01ms!important}}
+</style></head><body><main class="report-shell customer-report-shell" id="customerTop">
+<aside class="tcc-sidebar" aria-label="TCC navigation">
+<div class="tcc-brand"><strong>TCC</strong><span>The Coffee Club</span><small>Good Food, Brighter Days.</small></div>
+<nav>
+<a href="orders.html">⌂ <span>Orders</span></a>
+<a href="orders-reports.html">▥ <span>Desk Report</span></a>
+<a class="selected" href="customers.html" aria-current="page">♙ <span>Customer Management</span></a>
+<a href="orders-reports.html#section-products">▤ <span>Product Insights</span></a>
+<a href="table-qr-admin.html">▦ <span>Table QR Codes</span></a>
+</nav><div class="tcc-sidebar-foot">TCC · NELLORE</div>
+</aside><div class="report-content customer-report-content"><div class="shell">
+<header class="report-header customer-report-header">
+<div><p class="eyebrow">THE COFFEE CLUB · NELLORE</p><h1>Customer Management</h1><p class="muted" id="updated">Customer data has not been loaded.</p></div>
+<div class="header-actions"><a class="button secondary" href="orders.html">← Order Desk</a><button class="button secondary" id="export" disabled>Export CSV</button><button class="button secondary" id="logout" type="button">Log out</button></div>
+</header>
 <div class="report-fetch-hero"><div class="report-fetch-copy"><strong>Refresh customer directory</strong><span>Load the latest customer profiles, visit history and lifetime insights.</span></div><button class="report-fetch-primary" id="fetchLatest" type="button"><span class="fetch-icon">↻</span><span class="fetch-label">Fetch Latest Data</span></button></div>
 <nav class="secondary-nav" aria-label="Order Desk sections"><a href="orders.html">← New Orders</a><a href="orders-reports.html">Reports</a><a class="active" href="customers.html">Customers</a><a href="table-qr-admin.html">Table QR Codes</a></nav>
 <section class="stats"><article class="stat"><span>Total identified customers</span><strong id="count">—</strong><small>Unique mobile numbers</small></article><article class="stat"><span>Repeat customers</span><strong id="repeatLifetime">—</strong><small>2+ visits using the 4-hour gap rule</small></article><article class="stat"><span>One-time customers</span><strong id="oneTimeLifetime">—</strong><small>Only one recorded visit</small></article><article class="stat"><span>Total customer visits</span><strong id="visitsLifetime">—</strong><small>New visit after 4 hours without an order</small></article><article class="stat"><span>Top billing customer</span><strong id="top">—</strong><small id="topSpend">Lifetime spend</small></article><article class="stat"><span>New customers today</span><strong id="newToday">—</strong><small>First recorded order today</small></article><article class="stat"><span>Returning customers today</span><strong id="returnToday">—</strong><small>Previously ordered customers</small></article></section>
-<p class="error" id="error"></p><section class="grid"><article class="panel"><h2>Find a customer</h2><p class="muted">Search by mobile number or select a customer below.</p><div class="customer-tools"><label class="customer-search-label" for="customerFilterSearch">Search customers</label><input id="customerFilterSearch" type="search" placeholder="Name or mobile number"><div class="customer-filter-row"><label><span>Order date</span><select id="customerDayFilter"><option value="all">All days</option></select></label><label><span>Customer type</span><select id="customerTypeFilter"><option value="all">All customers</option><option value="new">New · 1 visit</option><option value="returning">Returning · 2+ visits</option></select></label><label><span>Sort by</span><select id="customerSort"><option value="recent">Recently active</option><option value="spend">Highest spend</option><option value="orders">Most orders</option><option value="visits">Most visits</option><option value="name">Name A–Z</option></select></label></div><p class="customer-result-count" id="customerResultCount">Loading customers…</p></div><form class="search" id="searchForm"><input id="phone" inputmode="numeric" maxlength="14" placeholder="Open customer by 10-digit mobile" aria-label="Customer mobile number"><button class="btn">Open</button></form><div class="list" id="customerList"><p class="empty">Loading…</p></div></article>
+<p class="error" id="error"></p><section class="customer-intelligence" aria-labelledby="customerIntelTitle">
+<div class="customer-intelligence-head"><div><h2 id="customerIntelTitle">Customer intelligence</h2><p>Lifetime value segments and visit recency from the latest customer directory.</p></div><span class="action-plan-live">LIVE CUSTOMER DATA</span></div>
+<div class="customer-segment-grid">
+<article class="customer-segment"><span>High-value · top 20%</span><strong id="segHigh">—</strong><small>Highest lifetime spend within the loaded customer base</small></article>
+<article class="customer-segment"><span>Core · next 30%</span><strong id="segCore">—</strong><small>Middle-high lifetime spend group</small></article>
+<article class="customer-segment"><span>Recent · ordered in 14 days</span><strong id="segRecent">—</strong><small>Customers with recent order activity</small></article>
+<article class="customer-segment"><span>Needs re-engagement · 30+ days</span><strong id="segInactive">—</strong><small>No recorded order in at least 30 days</small></article>
+</div>
+<div class="customer-segment-actions"><button type="button" id="filterHighValue">View high-value customers</button><button type="button" id="filterAtRisk">View 14–29 day customers</button><button type="button" id="filterInactive">View 30+ day customers</button><button type="button" id="resetSegments">Clear segment filters</button><button type="button" id="exportFollowups" disabled>Export follow-up list</button></div>
+<p class="customer-followup-note">Value tiers are relative to the currently loaded customer list (top 20%, next 30%, remaining 50%). Recency is based on last recorded online order. WhatsApp links open a pre-filled draft; nothing is sent automatically.</p>
+</section><section class="grid"><article class="panel"><h2>Find a customer</h2><p class="muted">Search by mobile number or select a customer below.</p><div class="customer-tools"><label class="customer-search-label" for="customerFilterSearch">Search customers</label><input id="customerFilterSearch" type="search" placeholder="Name or mobile number"><div class="customer-filter-row"><label><span>Order date</span><select id="customerDayFilter"><option value="all">All days</option></select></label><label><span>Customer type</span><select id="customerTypeFilter"><option value="all">All customers</option><option value="new">New · 1 visit</option><option value="returning">Returning · 2+ visits</option></select></label><label><span>Sort by</span><select id="customerSort"><option value="recent">Recently active</option><option value="spend">Highest spend</option><option value="orders">Most orders</option><option value="visits">Most visits</option><option value="name">Name A–Z</option></select></label><label><span>Customer segment</span><select id="customerSegmentFilter"><option value="all">All segments</option><option value="high">High-value · top 20%</option><option value="core">Core · next 30%</option><option value="regular">Regular · remaining 50%</option><option value="recent">Ordered in last 14 days</option><option value="atrisk">14–29 days inactive</option><option value="inactive">30+ days inactive</option></select></label></div><p class="customer-result-count" id="customerResultCount">Loading customers…</p></div><form class="search" id="searchForm"><input id="phone" inputmode="numeric" maxlength="14" placeholder="Open customer by 10-digit mobile" aria-label="Customer mobile number"><button class="btn">Open</button></form><div class="list" id="customerList"><p class="empty">Loading…</p></div></article>
 </section>
-</main><script>
-const API="https://pcxsdypqlavtulidpydn.supabase.co/functions/v1/tcc-orders",KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBjeHNkeXBxbGF2dHVsaWRweWRuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQ2NzM3MjcsImV4cCI6MjExMDI0OTcyN30.RJ6Q8gcGbC-cfX93oG-6Y7-YGpNkUCDzkrDioTHgM_A",TOKEN="tccOrderDeskSessionV1";let token=localStorage.getItem(TOKEN)||"",customers=[],customersLoaded=false,loading=false,expandedPhone="";
+</div></div></main><script>
+const API="https://pcxsdypqlavtulidpydn.supabase.co/functions/v1/tcc-orders",KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBjeHNkeXBxbGF2dHVsaWRweWRuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQ2NzM3MjcsImV4cCI6MjExMDI0OTcyN30.RJ6Q8gcGbC-cfX93oG-6Y7-YGpNkUCDzkrDioTHgM_A",TOKEN="tccOrderDeskSessionV1";let token=localStorage.getItem(TOKEN)||"",customers=[],customersLoaded=false,loading=false,expandedPhone="",customerSegments=new Map();
 const $=s=>document.querySelector(s),money=v=>"₹"+Number(v||0).toLocaleString("en-IN",{maximumFractionDigits:2}),phoneNorm=v=>String(v||"").replace(/\D/g,"").replace(/^91(?=\d{10}$)/,"");
 async function request(action,params={}){let u=new URL(API);u.searchParams.set("action",action);Object.entries(params).forEach(([k,v])=>u.searchParams.set(k,v));let r=await fetch(u,{headers:{apikey:KEY,Authorization:"Bearer "+KEY,"x-tcc-admin-session":token}}),d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.error||"Unable to load customer data.");return d;}
 function localDay(v){let d=new Date(v);return new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Kolkata",year:"numeric",month:"2-digit",day:"2-digit"}).format(d);}
 function esc(v){return String(v??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
-async function load(){if(loading)return;loading=true;const button=$("#fetchLatest");button.disabled=true;button.querySelector(".fetch-label").textContent="Loading…";try{if(!token)throw new Error("Please sign in from the Order Desk first.");let d=await request("customer-directory");customers=(d.customers||[]).map(c=>({...c,days:(c.visits||[]).map(v=>v.date),orders:Number(c.orders||0),visit_count:Number(c.visit_count||0)}));customersLoaded=true;$("#export").disabled=false;let days=[...new Set(customers.flatMap(c=>c.days||[]))].sort((a,b)=>b.localeCompare(a)),daySelect=$("#customerDayFilter");daySelect.innerHTML='<option value="all">All days</option>'+days.map(day=>'<option value="'+day+'">'+new Date(day+"T12:00:00").toLocaleDateString("en-IN",{day:"2-digit",month:"short",year:"numeric"})+'</option>').join("");render();$("#updated").textContent="Updated "+new Date().toLocaleString("en-IN");const requestedPhone=new URLSearchParams(location.search).get("phone");if(requestedPhone){showCustomer(requestedPhone);}}catch(e){$("#error").textContent=e.message;if(/sign in|session/i.test(e.message)){localStorage.removeItem(TOKEN);}}finally{loading=false;button.disabled=false;button.querySelector(".fetch-label").textContent="Fetch Latest Data";}}
+function daysSinceOrder(value){if(!value)return Infinity;const last=localDay(value),today=localDay(new Date());const a=Date.parse(last+"T00:00:00Z"),b=Date.parse(today+"T00:00:00Z");return Number.isFinite(a)&&Number.isFinite(b)?Math.max(0,Math.floor((b-a)/86400000)):Infinity;}
+function buildCustomerSegments(){
+ customerSegments.clear();const ranked=[...customers].sort((a,b)=>Number(b.spend||0)-Number(a.spend||0));const high=Math.ceil(ranked.length*.2),core=Math.ceil(ranked.length*.5);
+ ranked.forEach((c,i)=>{const age=daysSinceOrder(c.last_order),value=i<high?"high":i<core?"core":"regular",recency=!Number.isFinite(age)?"unknown":age<14?"recent":age<30?"atrisk":"inactive";customerSegments.set(phoneNorm(c.phone),{value,recency,age,rank:i+1});});
+ const count=fn=>customers.filter(c=>fn(customerSegments.get(phoneNorm(c.phone))||{})).length;
+ $("#segHigh").textContent=count(s=>s.value==="high");$("#segCore").textContent=count(s=>s.value==="core");$("#segRecent").textContent=count(s=>s.recency==="recent");$("#segInactive").textContent=count(s=>s.recency==="inactive");$("#exportFollowups").disabled=!customers.length;
+}
+function followupMessage(c){const name=String(c.name||"there").trim().split(/\s+/)[0],fav=(c.favourite_products||[]).map(x=>x.name).filter(Boolean)[0],age=daysSinceOrder(c.last_order);const opener=age>=30?"It has been a little while since your last visit, and we would love to welcome you back.":age>=14?"We hope you have been doing well. We would love to see you again soon.":"Thank you for visiting us recently.";const personal=fav?"We remember you enjoyed "+fav+".":"We would love to help you find your next favourite.";return "Hi "+name+"! 👋\n\n"+opener+" "+personal+"\n\nExplore our latest menu: https://tcc-restaurant-website.pages.dev/menu.html\n\nIf you enjoyed your experience at TCC, would you kindly share an honest Google review? It really helps our local café: https://g.page/r/CTLF5lr7fxTIEBI/review\n\nHope to see you soon!\nTeam TCC – The Coffee Club, Nellore ☕";}
+
+async function load(){if(loading)return;loading=true;const button=$("#fetchLatest");button.disabled=true;button.querySelector(".fetch-label").textContent="Loading…";try{if(!token)throw new Error("Please sign in from the Order Desk first.");let d=await request("customer-directory");customers=(d.customers||[]).map(c=>({...c,days:(c.visits||[]).map(v=>v.date),orders:Number(c.orders||0),visit_count:Number(c.visit_count||0)}));customersLoaded=true;buildCustomerSegments();$("#export").disabled=false;let days=[...new Set(customers.flatMap(c=>c.days||[]))].sort((a,b)=>b.localeCompare(a)),daySelect=$("#customerDayFilter");daySelect.innerHTML='<option value="all">All days</option>'+days.map(day=>'<option value="'+day+'">'+new Date(day+"T12:00:00").toLocaleDateString("en-IN",{day:"2-digit",month:"short",year:"numeric"})+'</option>').join("");render();$("#updated").textContent="Updated "+new Date().toLocaleString("en-IN");const requestedPhone=new URLSearchParams(location.search).get("phone");if(requestedPhone){showCustomer(requestedPhone);}}catch(e){$("#error").textContent=e.message;if(/sign in|session/i.test(e.message)){localStorage.removeItem(TOKEN);}}finally{loading=false;button.disabled=false;button.querySelector(".fetch-label").textContent="Fetch Latest Data";}}
 function render(){let today=localDay(new Date()),newC=customers.filter(c=>localDay(c.first_order)===today),returning=new Set();customers.forEach(c=>{if(localDay(c.last_order)===today&&localDay(c.first_order)!==today)returning.add(c.phone);});$("#count").textContent=customers.length;$("#newToday").textContent=newC.length;$("#returnToday").textContent=returning.size;$("#repeatLifetime").textContent=customers.filter(c=>Number(c.visit_count||0)>=2).length;$("#oneTimeLifetime").textContent=customers.filter(c=>Number(c.visit_count||0)===1).length;$("#visitsLifetime").textContent=customers.reduce((n,c)=>n+Number(c.visit_count||0),0).toLocaleString("en-IN");let top=customers[0];$("#top").textContent=top?(top.name||top.phone):"—";$("#topSpend").textContent=top?money(top.spend)+" · "+top.phone:"No billing data";renderCustomerList();}
 function renderCustomerList(){
- let q=($("#customerFilterSearch")?.value||"").trim().toLowerCase(),type=$("#customerTypeFilter")?.value||"all",sort=$("#customerSort")?.value||"recent",day=$("#customerDayFilter")?.value||"all";
- let rows=customers.filter(c=>{let text=[c.name,c.phone].join(" ").toLowerCase();if(q&&!text.includes(q))return false;let count=Number(c.visit_count||0);if(type==="new"&&count!==1)return false;if(type==="returning"&&count<2)return false;if(day!=="all"&&!(c.days||[]).includes(day))return false;return true;});
+ let q=($("#customerFilterSearch")?.value||"").trim().toLowerCase(),type=$("#customerTypeFilter")?.value||"all",sort=$("#customerSort")?.value||"recent",day=$("#customerDayFilter")?.value||"all",segment=$("#customerSegmentFilter")?.value||"all";
+ let rows=customers.filter(c=>{let text=[c.name,c.phone].join(" ").toLowerCase();if(q&&!text.includes(q))return false;let count=Number(c.visit_count||0);if(type==="new"&&count!==1)return false;if(type==="returning"&&count<2)return false;if(day!=="all"&&!(c.days||[]).includes(day))return false;const s=customerSegments.get(phoneNorm(c.phone))||{};if(segment!=="all"&&s.value!==segment&&s.recency!==segment)return false;return true;});
  rows.sort((a,b)=>sort==="spend"?Number(b.spend||0)-Number(a.spend||0):sort==="orders"?Number(b.orders||0)-Number(a.orders||0):sort==="visits"?Number(b.visit_count||0)-Number(a.visit_count||0):sort==="name"?String(a.name||a.phone).localeCompare(String(b.name||b.phone)):new Date(b.last_order||0)-new Date(a.last_order||0));
- $("#customerResultCount").textContent=rows.length+" customers "+(day==="all"?"across all days":"who ordered on "+new Date(day+"T12:00:00").toLocaleDateString("en-IN"))+" · "+customers.length+" total";
+ $("#customerResultCount").textContent=rows.length+" customers shown · "+customers.length+" total";
  let list=$("#customerList");list.replaceChildren();
  rows.forEach(c=>{
   let row=document.createElement("div"),visitCount=Number(c.visit_count||0),lastVisit=c.last_order?new Date(c.last_order).toLocaleDateString("en-IN",{day:"2-digit",month:"short"}):"No visit date",isOpen=phoneNorm(c.phone)===expandedPhone;
   row.className="customer"+(isOpen?" active":"");row.dataset.phone=c.phone;
-  row.innerHTML="<div class=\"customer-main\"><strong class=\"customer-name\">"+esc(c.name||"Guest")+"</strong><div class=\"customer-sub\"><span>"+esc(c.phone)+"</span><span>·</span><span>"+Number(c.orders||0)+" orders</span><span>·</span><span>"+esc(lastVisit)+"</span></div><div class=\"customer-sub\"><span class=\"customer-pill "+(visitCount>=2?"repeat":"")+"\">"+visitCount+" "+(visitCount===1?"visit":"visits")+"</span><span class=\"customer-pill\">"+(visitCount>=2?"Repeat customer":"First-time customer")+"</span></div><a class=\"customer-wa\" target=\"_blank\" rel=\"noopener\" href=\"https://wa.me/91"+encodeURIComponent(c.phone)+"\">WhatsApp ↗</a></div><div class=\"customer-value\"><strong>"+money(c.spend)+"</strong><small>Lifetime spend</small><br><button class=\"customer-expand\" type=\"button\">"+(isOpen?"Hide details ▲":"View visits ▼")+"</button></div>";
+  const seg=customerSegments.get(phoneNorm(c.phone))||{},ageLabel=Number.isFinite(seg.age)?(seg.age===0?"Today":seg.age+" days ago"):"No date";
+  const badge=seg.recency==="inactive"?"Needs re-engagement":seg.recency==="atrisk"?"At risk":seg.recency==="unknown"?"No order date":"Recent";
+  const waPhone=phoneNorm(c.phone),waHref=/^\d{10}$/.test(waPhone)?"https://wa.me/91"+waPhone+"?text="+encodeURIComponent(followupMessage(c)):"#";
+  row.innerHTML="<div class=\"customer-main\"><strong class=\"customer-name\">"+esc(c.name||"Guest")+"</strong><div class=\"customer-sub\"><span>"+esc(c.phone)+"</span><span>·</span><span>"+Number(c.orders||0)+" orders</span><span>·</span><span>"+esc(lastVisit)+"</span></div><div class=\"customer-sub\"><span class=\"customer-pill "+(visitCount>=2?"repeat":"")+"\">"+visitCount+" "+(visitCount===1?"visit":"visits")+"</span><span class=\"customer-pill\">"+(visitCount>=2?"Repeat customer":"First-time customer")+"</span><span class=\"segment-badge "+(seg.recency==="inactive"?"inactive":seg.recency==="atrisk"?"at-risk":"")+"\">"+badge+" · "+ageLabel+"</span><span class=\"segment-badge high-value\">"+(seg.value==="high"?"High value":seg.value==="core"?"Core":"Regular")+"</span></div><div class=\"customer-row-actions\"><a class=\"followup\" target=\"_blank\" rel=\"noopener\" href=\""+waHref+"\">WhatsApp follow-up ↗</a></div></div><div class=\"customer-value\"><strong>"+money(c.spend)+"</strong><small>Lifetime spend</small><br><button class=\"customer-expand\" type=\"button\">"+(isOpen?"Hide details ▲":"View visits ▼")+"</button></div>";
   row.querySelector(".customer-main").addEventListener("click",e=>{if(e.target.closest("a"))return;toggleCustomer(c.phone);});
   row.querySelector(".customer-expand").addEventListener("click",e=>{e.stopPropagation();toggleCustomer(c.phone);});
-  row.querySelector(".customer-wa").addEventListener("click",e=>e.stopPropagation());
+  row.querySelector(".customer-row-actions a").addEventListener("click",e=>e.stopPropagation());
   if(isOpen){let detail=document.createElement("div");detail.className="customer-details";renderCustomerDetails(c,detail);row.append(detail);}
   list.append(row);
  });
  if(!rows.length)list.innerHTML='<p class="empty">No customers match these filters.</p>';
 }
-function toggleCustomer(phone){phone=phoneNorm(phone);expandedPhone=expandedPhone===phone?"":phone;renderCustomerList();}
+function toggleCustomer(phone){
+ phone=phoneNorm(phone);
+ const list=$("#customerList");
+ if(!list)return;
+ /* Update only the two affected rows; do not rebuild the entire customer directory. */
+ const previous=expandedPhone;
+ if(previous){
+  const oldRow=Array.from(list.querySelectorAll(".customer")).find(el=>phoneNorm(el.dataset.phone)===previous);
+  if(oldRow){
+   oldRow.querySelector(".customer-details")?.remove();
+   oldRow.classList.remove("active");
+   const oldButton=oldRow.querySelector(".customer-expand");
+   if(oldButton)oldButton.textContent="View visits ▼";
+  }
+ }
+ if(previous===phone){expandedPhone="";return;}
+ expandedPhone=phone;
+ const row=Array.from(list.querySelectorAll(".customer")).find(el=>phoneNorm(el.dataset.phone)===phone);
+ const customer=customers.find(c=>phoneNorm(c.phone)===phone);
+ if(!row||!customer){expandedPhone="";return;}
+ row.classList.add("active");
+ const button=row.querySelector(".customer-expand");
+ if(button)button.textContent="Hide details ▲";
+ const detail=document.createElement("div");
+ detail.className="customer-details";
+ renderCustomerDetails(customer,detail);
+ row.append(detail);
+}
 function renderCustomerDetails(customer,host){
  const visits=customer.visits||[],dates=visits.map(v=>new Date(v.visit_start||v.date+"T12:00:00")).sort((a,b)=>a-b),gaps=dates.slice(1).map((d,i)=>(d-dates[i])/3600000),avgGap=gaps.length?(gaps.reduce((a,b)=>a+b,0)/gaps.length).toFixed(1):"—",favourites=(customer.favourite_products||[]).map(p=>p.name+" ("+p.quantity+")").join(", ")||"Not available";
- let meta=document.createElement("div");meta.className="customer-detail-meta";
- [["Visits",customer.visit_count],["Orders",customer.orders],["Average spend / visit",money(customer.average_visit_value)],["Average gap between visits",avgGap==="—"?"—":avgGap+" hours"],["Lifetime spend",money(customer.spend)],["Favourite products",favourites]].forEach(([label,value])=>{let box=document.createElement("div");box.className="customer-detail-stat";let l=document.createElement("span");l.textContent=label;let v=document.createElement("strong");v.textContent=value;box.append(l,v);meta.append(box);});
+ host.classList.add("customer-profile");
+ const head=document.createElement("div");head.className="customer-profile-head";
+ const intro=document.createElement("div"),name=document.createElement("strong"),sub=document.createElement("small");
+ name.textContent=customer.name||"Guest";sub.textContent=customer.phone+" · "+(Number(customer.visit_count||0)>1?"Returning customer":"First recorded visit");intro.append(name,sub);
+ const mobile=phoneNorm(customer.phone),wa=document.createElement("a");wa.className="customer-profile-wa";wa.textContent="WhatsApp follow-up ↗";wa.target="_blank";wa.rel="noopener";wa.href=/^\\d{10}$/.test(mobile)?"https://wa.me/91"+mobile+"?text="+encodeURIComponent(followupMessage(customer)):"#";
+ head.append(intro,wa);host.append(head);
+ const meta=document.createElement("div");meta.className="customer-detail-meta";
+ [["Lifetime spend",money(customer.spend)],["Visits",Number(customer.visit_count||0)],["Orders",Number(customer.orders||0)],["Average gap",avgGap==="—"?"Not enough visits":avgGap+" hours"]].forEach(([label,value])=>{let box=document.createElement("div");box.className="customer-detail-stat";let l=document.createElement("span");l.textContent=label;let v=document.createElement("strong");v.textContent=value;box.append(l,v);meta.append(box);});
  host.append(meta);
+ const extra=document.createElement("div");extra.className="customer-profile-extra";extra.textContent="Average spend / visit: "+money(customer.average_visit_value)+" · Favourite products: "+favourites;host.append(extra);
+ const title=document.createElement("h4");title.className="customer-visit-title";title.textContent="Complete visit history";host.append(title);
  if(!visits.length){let empty=document.createElement("p");empty.className="empty";empty.textContent="No visit history recorded.";host.append(empty);return;}
- visits.forEach(v=>{let wrap=document.createElement("div");wrap.className="customer-visit";let heading=document.createElement("div");heading.className="customer-visit-head";let date=document.createElement("span");date.textContent="Visit "+Number(v.visit_number||0)+" · "+new Date(v.visit_start||v.date+"T12:00:00").toLocaleString("en-IN",{day:"2-digit",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"});let total=document.createElement("span");total.textContent=money(v.spend)+" · "+v.orders+" order(s)";heading.append(date,total);wrap.append(heading);let tables=document.createElement("small");tables.textContent="Table(s): "+((v.tables||[]).join(", ")||"Not recorded");wrap.append(tables);(v.order_details||[]).forEach(o=>{let detail=document.createElement("div");detail.className="items";detail.textContent=(o.order_number||"Order")+" · "+new Date(o.time).toLocaleTimeString("en-IN",{hour:"2-digit",minute:"2-digit"})+" · "+money(o.total)+" · Table "+(o.table||"—")+" · "+(o.products||[]).map(p=>(p.quantity||1)+" × "+p.name).join(", ");wrap.append(detail);});host.append(wrap);});
+ visits.forEach((v,index)=>{let wrap=document.createElement("details");wrap.className="customer-visit-card";if(index===0)wrap.open=true;let summary=document.createElement("summary"),date=document.createElement("span"),total=document.createElement("strong");date.textContent="Visit "+Number(v.visit_number||0)+" · "+new Date(v.visit_start||v.date+"T12:00:00").toLocaleString("en-IN",{day:"2-digit",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"});total.textContent=money(v.spend)+" · "+Number(v.orders||0)+" order(s)";summary.append(date,total);wrap.append(summary);
+ let body=document.createElement("div");body.className="customer-visit-body";let tables=document.createElement("small");tables.textContent="Table(s): "+((v.tables||[]).join(", ")||"Not recorded");body.append(tables);
+ (v.order_details||[]).forEach(o=>{let detail=document.createElement("div");detail.className="items";detail.textContent=(o.order_number||"Order")+" · "+new Date(o.time).toLocaleTimeString("en-IN",{hour:"2-digit",minute:"2-digit"})+" · "+money(o.total)+" · Table "+(o.table||"—")+" · "+(o.products||[]).map(p=>(p.quantity||1)+" × "+p.name).join(", ");body.append(detail);});wrap.append(body);host.append(wrap);});
 }
 function showCustomer(phone){
  phone=phoneNorm(phone);if(!/^\d{10}$/.test(phone)){$("#error").textContent="Enter a valid 10-digit mobile number.";return;}
@@ -52,7 +339,14 @@ function showCustomer(phone){
  $("#phone").value=phone;expandedPhone=phone;renderCustomerList();
  const card=[...document.querySelectorAll(".customer")].find(el=>phoneNorm(el.dataset.phone)===phone);if(card)card.scrollIntoView({behavior:"smooth",block:"center"});
 }
-$("#fetchLatest").addEventListener("click",load);$("#customerFilterSearch").addEventListener("input",renderCustomerList);$("#customerDayFilter").addEventListener("change",renderCustomerList);$("#customerTypeFilter").addEventListener("change",renderCustomerList);$("#customerSort").addEventListener("change",renderCustomerList);$("#searchForm").addEventListener("submit",e=>{e.preventDefault();showCustomer($("#phone").value);});$("#logout").addEventListener("click",()=>{localStorage.removeItem(TOKEN);location.href="orders.html";});
+
+function applyCustomerSegment(value){$("#customerSegmentFilter").value=value;renderCustomerList();document.querySelector(".panel")?.scrollIntoView({behavior:"smooth",block:"start"});}
+$("#filterHighValue").addEventListener("click",()=>applyCustomerSegment("high"));
+$("#filterAtRisk").addEventListener("click",()=>applyCustomerSegment("atrisk"));
+$("#filterInactive").addEventListener("click",()=>applyCustomerSegment("inactive"));
+$("#resetSegments").addEventListener("click",()=>applyCustomerSegment("all"));
+$("#exportFollowups").addEventListener("click",()=>{const eligible=customers.filter(c=>{const s=customerSegments.get(phoneNorm(c.phone))||{};return (s.recency==="atrisk"||s.recency==="inactive")&&/^\d{10}$/.test(phoneNorm(c.phone));});const rows=[["Name","Phone","Last order age (days)","Lifetime spend","Visits","Segment","WhatsApp draft URL"],...eligible.map(c=>{const s=customerSegments.get(phoneNorm(c.phone))||{};return [c.name,phoneNorm(c.phone),s.age,c.spend,c.visit_count,s.recency,"https://wa.me/91"+phoneNorm(c.phone)+"?text="+encodeURIComponent(followupMessage(c))];})];const csv=rows.map(row=>row.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(",")).join("\r\n"),url=URL.createObjectURL(new Blob(["\ufeff"+csv],{type:"text/csv;charset=utf-8"})),a=document.createElement("a");a.href=url;a.download="TCC-customer-follow-up-list.csv";a.click();URL.revokeObjectURL(url);});
+$("#fetchLatest").addEventListener("click",load);$("#customerFilterSearch").addEventListener("input",renderCustomerList);$("#customerDayFilter").addEventListener("change",renderCustomerList);$("#customerTypeFilter").addEventListener("change",renderCustomerList);$("#customerSegmentFilter").addEventListener("change",renderCustomerList);$("#customerSort").addEventListener("change",renderCustomerList);$("#searchForm").addEventListener("submit",e=>{e.preventDefault();showCustomer($("#phone").value);});$("#logout").addEventListener("click",()=>{localStorage.removeItem(TOKEN);location.href="orders.html";});
 $("#export").addEventListener("click",()=>{if(!customersLoaded)return;let sorted=[...customers].sort((a,b)=>String(a.first_order||"").localeCompare(String(b.first_order||""))||phoneNorm(a.phone).localeCompare(phoneNorm(b.phone))),rows=[["Name","Phone 1 - Value","Phone 1 - Type"],...sorted.map((c,i)=>["Customer_"+String(c.name||"Customer").trim().toLowerCase().replace(/[^a-z0-9]+/g,"_").replace(/^_|_$/g,"")+"_"+(i+1),c.phone,"Mobile"]) ];let csv=rows.map(r=>r.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(",")).join("\r\n"),url=URL.createObjectURL(new Blob(["\ufeff"+csv],{type:"text/csv;charset=utf-8"})),a=document.createElement("a");a.href=url;a.download="TCC-customer-directory.csv";a.click();URL.revokeObjectURL(url);});
 $("#updated").textContent="Customer data not loaded. Click Fetch Latest Data when needed.";$("#count").textContent="—";$("#newToday").textContent="—";$("#returnToday").textContent="—";$("#top").textContent="—";$("#topSpend").textContent="Not loaded";$("#customerList").innerHTML="<p class=\"empty\">Click Fetch Latest Data to load customers.</p>";
 </script></body></html>

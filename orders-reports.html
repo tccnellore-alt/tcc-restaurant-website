@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#173c2b">
 <meta name="robots" content="noindex,nofollow">
 <title>TCC Reports · Customers & Sales</title>
-<link rel="stylesheet" href="orders-reports.css?v=9">
+<link rel="stylesheet" href="orders-reports.css?v=12">
 <style>
 .report-controls{display:flex;gap:12px;align-items:end;flex-wrap:wrap}.report-controls label{display:grid;gap:6px;font-weight:700}.report-controls select,.report-controls input,.customer-search{min-height:42px;border:1px solid #d8ddcf;border-radius:10px;background:#fffdf7;padding:9px 12px;color:#24392d}.report-controls .button{min-height:42px}.simple-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0}.simple-kpis article{background:#fffdf7;border:1px solid #e8e2d5;border-radius:16px;padding:18px}.simple-kpis span,.simple-kpis small{display:block;color:#69746b;font-size:12px}.simple-kpis strong{display:block;font-size:clamp(22px,4vw,30px);color:#173c2b;margin:6px 0}.simple-panel{margin:16px 0;padding:18px;background:#fffdf7;border:1px solid #e8e2d5;border-radius:18px}.simple-panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}.simple-panel h2{margin:0;color:#173c2b}.simple-panel p{margin:4px 0 0;color:#6d786f;font-size:12px}.customer-search{width:min(100%,320px)}.simple-table-wrap{overflow:auto}.simple-table{width:100%;border-collapse:collapse;min-width:680px}.simple-table th,.simple-table td{padding:11px 10px;border-bottom:1px solid #ece8df;text-align:left;font-size:13px;white-space:nowrap}.simple-table th{color:#637066;font-size:11px;text-transform:uppercase;letter-spacing:.04em}.simple-table.sortable-table th[data-sort]{cursor:pointer;user-select:none}.simple-table.sortable-table th[data-sort]:focus-within{outline:2px solid #477653;outline-offset:-2px}.sort-trigger{display:inline-flex;align-items:center;gap:5px;padding:0;border:0;background:transparent;color:inherit;font:inherit;text-transform:inherit;letter-spacing:inherit;cursor:pointer}.sort-indicator{color:#477653;font-size:13px}.simple-table td.numeric,.simple-table th.numeric{text-align:right}.simple-table td strong{color:#173c2b}.simple-actions{display:flex;gap:8px;flex-wrap:wrap}.simple-actions button{border:1px solid #d8ddcf;border-radius:10px;padding:9px 12px;background:#f5f5ed;color:#173c2b;font-weight:700}.empty-row{text-align:center;color:#7b837b;padding:22px!important}.report-footnote{color:#788078;font-size:11px;margin:12px 0}.bar-chart{display:grid;gap:9px}.bar-row{display:grid;grid-template-columns:88px 1fr 92px;align-items:center;gap:10px;font-size:12px}.bar-track{height:12px;background:#edf0e8;border-radius:20px;overflow:hidden}.bar-fill{height:100%;background:#477653;border-radius:20px}.bar-value{text-align:right;color:#526257;font-variant-numeric:tabular-nums}@media(max-width:480px){.bar-row{grid-template-columns:72px 1fr 76px;gap:6px}}
 @media(max-width:650px){.simple-kpis{grid-template-columns:1fr}.simple-panel{padding:14px}.simple-panel-head{align-items:flex-start}.report-controls label{flex:1;min-width:145px}.customer-search{width:100%}}
@@ -21,23 +21,302 @@
 .product-search-tools input,.product-search-tools select{min-height:40px;padding:8px 11px;border:1px solid #d8ddcf;border-radius:9px;background:#fff;color:#24392d}
 .product-search-tools input{flex:1 1 220px;min-width:0}
 @media(max-width:520px){.report-search-count{width:100%}.report-search-tools{align-items:stretch}}
+
+/* Contrast correction: report cards inherit the same dark surfaces as their parent */
+.product-top-sellers,.product-performance-card,.product-performance-card>summary,
+.product-performance-card[open],.product-insight-body,
+.weekday-insight-card,.weekday-insight-card>summary,.weekday-insight-card[open],
+.weekday-insight-body,.weekday-detail-grid,.weekday-hour-bars,.weekday-top-products{
+ background-color:#142b1d!important;background-image:none!important;color:#e8f0e7!important;
+}
+.product-top-sellers{border:1px solid #49634c!important;color:#f0e7d0!important}
+.product-top-sellers span{color:#c5d3c4!important}
+.product-performance-card,.weekday-insight-card{border:1px solid #405b45!important;box-shadow:0 5px 18px rgba(0,0,0,.16)!important}
+.product-performance-card summary,.weekday-insight-card summary{color:#edf4e9!important}
+.product-performance-card summary *,.weekday-insight-card summary *{color:#e5eee3!important}
+.product-rank,.product-mini-kpis>div,.weekday-kpis>div{background:#294332!important;color:#f0dfb2!important;border-color:#49634c!important}
+.product-main strong,.product-revenue strong,.weekday-card-name,.weekday-summary-sales{color:#f0f4eb!important}
+.product-main small,.product-revenue small,.weekday-summary-value{color:#b8c8b8!important}
+.product-insight-body,.weekday-insight-body{border-top:1px solid #405b45!important}
+.product-mini-kpis strong,.weekday-kpis strong{color:#f0dfb2!important}
+.weekday-extra span{background:#294332!important;color:#e7d7ad!important;border:1px solid #49634c!important}
+.weekday-detail-grid h3{color:#f0dfb2!important}
+.weekday-hour-row{background:transparent!important;color:#dbe7da!important}
+.weekday-hour-row>span,.weekday-hour-row>b{color:#e4eddf!important}
+.weekday-hour-row>div{background:#344b38!important}
+.weekday-top-products>div{background:transparent!important;color:#e4eddf!important;border-color:#405b45!important}
+.weekday-top-products small{color:#b8c8b8!important}
+.weekday-top-products b{color:#f0dfb2!important}
+
+
+/* FINAL dark-card contrast and top action controls */
+#section-menu-intelligence .simple-kpis,
+#section-menu-intelligence .simple-kpis article,
+#section-menu-intelligence .simple-panel,
+#section-menu-intelligence .simple-panel>div,
+#section-menu-intelligence .menu-intelligence-kpi,
+#section-menu-intelligence .insight-card{
+ background:linear-gradient(145deg,#1b3a29,#142c1e)!important;
+ background-color:#183525!important;color:#edf4e9!important;
+ border:1px solid #49664c!important;box-shadow:0 8px 22px rgba(0,0,0,.2)!important;
+}
+#section-menu-intelligence .simple-kpis article *,
+#section-menu-intelligence .simple-panel *,
+#section-menu-intelligence .insight-card *{color:#e8f0e6!important}
+#section-menu-intelligence .simple-kpis article strong,
+#section-menu-intelligence .simple-panel strong{color:#f0d99f!important}
+.report-header .header-actions .button,
+.report-header .header-actions .button.secondary,
+.report-header .header-actions a.button,
+.report-header .header-actions button.button{
+ background:#1b3b29!important;background-image:none!important;
+ color:#f2f5eb!important;border:1px solid #bda36b!important;
+ box-shadow:0 5px 16px rgba(0,0,0,.22)!important;
+ border-radius:12px!important;font-weight:800!important;
+}
+.report-header .header-actions .button:hover,
+.report-header .header-actions .button:focus-visible{
+ background:#2a5638!important;color:#fff!important;border-color:#e0c27d!important;
+ transform:translateY(-2px);outline:2px solid rgba(224,194,125,.35);outline-offset:2px;
+}
+.report-header .header-actions{display:flex;gap:10px;align-items:center}
+@media(max-width:600px){.report-header .header-actions{width:100%;justify-content:flex-end}.report-header .header-actions .button{min-height:42px}}
+
+
+/* Customer lifetime visit history: actual generated markup uses customer-insight-visit */
+.customer-insight-panel{background:#142b1d!important;color:#eef4e9!important;border:1px solid #49634c!important}
+.customer-insight-panel h3{color:#f0dba7!important}
+.customer-insight-panel .customer-insight-visit,
+.customer-insight-panel details.customer-insight-visit,
+.customer-insight-panel .customer-insight-visit[open],
+.customer-insight-panel .customer-insight-visit>summary,
+.customer-insight-panel .customer-insight-visit[open]>summary,
+.customer-insight-panel .customer-insight-visit>p,
+.customer-insight-panel .customer-insight-order,
+.customer-insight-panel .customer-insight-order strong,
+.customer-insight-panel .customer-insight-order p{
+ background:#1b3928!important;background-color:#1b3928!important;background-image:none!important;
+ color:#f0f5ec!important;text-shadow:none!important;opacity:1!important;
+}
+.customer-insight-panel .customer-insight-visit{border:1px solid #55704f!important;border-radius:12px!important;overflow:hidden}
+.customer-insight-panel .customer-insight-visit>summary{min-height:48px!important;align-items:center!important}
+.customer-insight-panel .customer-insight-visit>summary strong{color:#f3f5ed!important;font-weight:800!important}
+.customer-insight-panel .customer-insight-visit>summary span{color:#f1d99e!important;font-weight:850!important}
+.customer-insight-panel .customer-insight-visit>p{padding:8px 12px!important;color:#dce8d9!important}
+.customer-insight-panel .customer-insight-order{border-top:1px solid #49634c!important}
+.customer-insight-panel .customer-insight-order strong{color:#f0dba7!important}
+.customer-insight-panel .customer-insight-order p{color:#e0eade!important}
+.customer-insight-panel .customer-insight-visit summary::-webkit-details-marker{display:none}
+
 </style>
-</head>
+<style>
+.tcc-actionable-panel{margin:16px 0;padding:20px;border:1px solid rgba(211,179,112,.28);border-radius:18px;background:linear-gradient(145deg,#102d22,#173c2c 58%,#10291f);color:#f4f0e4;box-shadow:0 16px 38px rgba(5,20,13,.16)}
+.tcc-actionable-panel .simple-panel-head{align-items:center}.tcc-actionable-panel h2{color:#f5f0e5}.tcc-actionable-panel .simple-panel-head p{color:#c4d0c4}
+.action-plan-live{padding:6px 9px;border:1px solid rgba(222,194,137,.35);border-radius:999px;color:#e3c98e;font-size:9px;font-weight:850;letter-spacing:.1em;white-space:nowrap}
+.actionable-insight-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px}
+.actionable-insight{min-width:0;padding:15px;border:1px solid rgba(225,207,163,.18);border-radius:13px;background:rgba(255,255,255,.055)}
+.actionable-insight>small{display:block;color:#d7c28f;font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.actionable-insight>strong{display:block;margin:8px 0;color:#fff8e8;font-size:25px;line-height:1.1;overflow-wrap:anywhere}
+.actionable-insight>p{min-height:54px;margin:0;color:#d0dbd0;font-size:11px;line-height:1.55}
+.actionable-insight>div{display:grid;gap:4px;margin-top:12px;padding-top:10px;border-top:1px solid rgba(225,207,163,.18)}
+.actionable-insight>div b{color:#e4cb91;font-size:10px}.actionable-insight>div span{color:#f0eee5;font-size:11px;line-height:1.5}
+.tcc-actionable-panel .report-footnote{color:#c1cec2}
+@media(max-width:900px){.actionable-insight-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.tcc-actionable-panel{padding:13px}.actionable-insight-grid{grid-template-columns:1fr}.actionable-insight>p{min-height:0}.tcc-actionable-panel .simple-panel-head{align-items:flex-start;flex-direction:column}}
+</style><style>
+/* TCC dashboard visual system + contrast repair */
+:root{color-scheme:dark}
+.tcc-dashboard{margin:18px 0 22px;padding:20px;border:1px solid rgba(190,166,111,.24);border-radius:20px;background:linear-gradient(145deg,#0b2419,#0e2d20 55%,#0b2017);color:#edf5ed;box-shadow:0 18px 45px rgba(0,0,0,.24)}
+.dashboard-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}
+.dashboard-eyebrow{color:#d0b777;font-size:9px;font-weight:900;letter-spacing:.17em}
+.dashboard-heading h2{margin:5px 0;color:#f3f6ed;font:600 25px Georgia,serif}
+.dashboard-heading p{margin:0;color:#b3c6b6;font-size:11px}
+.dashboard-period{padding:7px 10px;border:1px solid rgba(211,190,140,.3);border-radius:99px;color:#e6d3a6;font-size:10px;font-weight:800}
+.dashboard-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px;margin-bottom:12px}
+.dash-kpi{min-width:0;padding:15px;border:1px solid rgba(195,218,192,.16);border-radius:14px;background:linear-gradient(145deg,#1b4430,#153624);box-shadow:0 7px 20px rgba(0,0,0,.16)}
+.dash-kpi span,.dash-kpi small{display:block;color:#c0d1c1;font-size:10px}.dash-kpi strong{display:block;margin:8px 0;color:#fff9e9;font-size:clamp(20px,2.5vw,29px);font-weight:850;letter-spacing:-.03em;overflow-wrap:anywhere}.dash-kpi small{color:#a9bda9}
+.dash-kpi.orders{background:linear-gradient(145deg,#253a50,#172d40)}.dash-kpi.customers{background:linear-gradient(145deg,#24483f,#17362e)}.dash-kpi.aov{background:linear-gradient(145deg,#4b4025,#302b1c)}
+.dashboard-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:11px}
+.dash-panel{min-width:0;padding:15px;border:1px solid rgba(195,218,192,.14);border-radius:15px;background:linear-gradient(145deg,rgba(23,49,35,.98),rgba(17,38,27,.98));}
+.dash-panel header{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:12px}.dash-panel h3{margin:0;color:#f0f5e9;font-size:13px;font-weight:850}.dash-panel header>span{color:#9fb5a1;font-size:9px;white-space:nowrap}
+.dash-weekday,.dash-category,.dash-retention{grid-column:span 2}.dash-top,.dash-low,.dash-quick{grid-column:span 2}
+.dash-bars{display:grid;gap:9px}.dash-bar-row{display:grid;grid-template-columns:minmax(65px,1fr) minmax(35px,1.5fr) auto;gap:8px;align-items:center;color:#d8e5d8;font-size:10px}.dash-bar-track{height:8px;border-radius:99px;background:#2a4232;overflow:hidden}.dash-bar-track i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#4ba76b,#b4d58c)}.dash-bar-value{color:#f2e4bd;font-size:10px;font-weight:800;white-space:nowrap}
+.retention-values{display:grid;grid-template-columns:1fr 1fr;gap:8px}.retention-values>div{padding:12px;border-radius:11px;background:#1d4432}.retention-values strong{display:block;color:#fff7e6;font-size:23px}.retention-values span{display:block;margin-top:3px;color:#bed0bf;font-size:10px}.retention-values>div+div{background:#342b49}.retention-track{height:9px;margin:13px 0 7px;border-radius:99px;background:#342b49;overflow:hidden}.retention-track i{display:block;height:100%;width:0;background:linear-gradient(90deg,#52bd75,#a9d88d);border-radius:99px}.dash-retention>p{color:#aebfae;font-size:10px;line-height:1.5}
+.dash-rank-list{display:grid;gap:8px}.dash-rank-row{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:8px;align-items:center;padding-bottom:7px;border-bottom:1px solid rgba(195,218,192,.1)}.dash-rank-row:last-child{border-bottom:0}.dash-rank-row>i{display:grid;place-items:center;width:21px;height:21px;border-radius:7px;background:#2b4c35;color:#e6d5a8;font-size:9px;font-style:normal;font-weight:900}.dash-rank-row strong{display:block;color:#e9f1e8;font-size:10px;line-height:1.35}.dash-rank-row small{display:block;margin-top:2px;color:#a8bba9;font-size:9px}.dash-rank-row>b{color:#f0dfb5;font-size:10px;white-space:nowrap}
+.dash-quick-list{display:grid;gap:8px}.dash-quick-item{padding:9px 10px;border-radius:9px;background:rgba(255,255,255,.045);border-left:3px solid #bda568}.dash-quick-item strong{display:block;color:#f0e1b9;font-size:10px}.dash-quick-item span{display:block;margin-top:3px;color:#c1d0c1;font-size:10px;line-height:1.45}
+#section-menu-intelligence .mi-category-details{background:#182f22!important;border-color:#45634b!important}
+#section-menu-intelligence .mi-category-summary,#section-menu-intelligence .mi-category-summary span{color:#bdcdbd!important}
+#section-menu-intelligence .mi-category-summary strong,#section-menu-intelligence .mi-category-summary b{color:#f0f5e9!important}
+#section-menu-intelligence .mi-category-expanded{background:#102419!important;border-top-color:#45604a!important;color:#e4eee3!important}
+#section-menu-intelligence .mi-category-metrics article{background:#20392a!important}
+#section-menu-intelligence .mi-category-metrics small{color:#b1c4b2!important}
+#section-menu-intelligence .mi-category-metrics strong,#section-menu-intelligence .mi-category-top{color:#edf4e9!important}
+#section-menu-intelligence .mi-category-expanded .simple-table th{color:#c1d1c2!important}
+#section-menu-intelligence .mi-category-expanded .simple-table td,#section-menu-intelligence .mi-category-expanded .simple-table td strong{color:#e2ede1!important}
+#section-menu-intelligence .mi-category-expanded .simple-table td{border-bottom-color:rgba(210,230,210,.13)!important}
+#section-menu-intelligence h3{color:#f0f5e9!important}
+#section-menu-intelligence .mi-status{color:#e8f1e6!important}
+#analyticsCustomerTable td,#analyticsCustomerTable td strong{color:#e6eee5!important}
+#analyticsCustomerTable .customer-row-hint{color:#b6d0b7!important}
+#analyticsCustomerTable th{color:#c1d1c2!important}
+#analyticsCustomerTable tr{background:transparent}
+#analyticsCustomerTable .analytics-customer-row:hover,#analyticsCustomerTable .analytics-customer-row[aria-expanded=true]{background:#294332!important}
+#analyticsCustomerTable .customer-insight-detail-row>td{background:#11251a!important}
+#analyticsCustomerTable .customer-insight-panel{background:#1a3324!important;border-color:#49654a!important}
+#analyticsCustomerTable .customer-insight-stat{background:#294333!important}
+#analyticsCustomerTable .customer-insight-stat small{color:#c1d1c2!important}
+#analyticsCustomerTable .customer-insight-stat strong{color:#f0f5e9!important}
+.report-search-tools input,.product-search-tools input,.product-search-tools select{color:#f0f5e9!important;background:#0e1c15!important}
+.simple-actions button{color:#f0f5e9!important;background:#263d2b!important;border-color:#50694d!important}
+.empty-row{color:#bdcbbb!important}
+@media(max-width:900px){.dashboard-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.dashboard-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.dash-weekday,.dash-category,.dash-retention,.dash-top,.dash-low,.dash-quick{grid-column:span 1}}
+@media(max-width:560px){.tcc-dashboard{padding:13px;border-radius:15px}.dashboard-heading{align-items:flex-start;flex-direction:column}.dashboard-heading h2{font-size:22px}.dashboard-grid{grid-template-columns:1fr}.dash-weekday,.dash-category,.dash-retention,.dash-top,.dash-low,.dash-quick{grid-column:1}.dash-kpi{padding:12px}.dash-bar-row{grid-template-columns:85px minmax(35px,1fr) auto}}
+</style><style>
+.report-shell{display:grid;grid-template-columns:190px minmax(0,1fr);gap:20px;width:min(1540px,calc(100% - 30px));max-width:none;margin:0 auto 50px;padding:18px 0}
+.tcc-sidebar{position:sticky;top:14px;align-self:start;min-height:calc(100vh - 28px);display:flex;flex-direction:column;padding:18px 12px;border:1px solid rgba(183,205,180,.13);border-radius:20px;background:linear-gradient(180deg,#092417,#0d2b1c 60%,#081e14);box-shadow:0 16px 40px rgba(0,0,0,.25)}
+.tcc-brand{display:grid;justify-items:center;padding:8px 5px 22px;border-bottom:1px solid rgba(210,226,205,.13);text-align:center}
+.tcc-brand strong{color:#f2f4e9;font:700 35px Georgia,serif;letter-spacing:.05em}.tcc-brand span{margin-top:2px;color:#dce8d9;font-size:11px;font-weight:800}.tcc-brand small{margin-top:13px;color:#d1bd83;font-size:10px;line-height:1.5}
+.tcc-sidebar nav{display:grid;gap:6px;margin-top:18px}.tcc-sidebar nav a{display:flex;align-items:center;gap:11px;padding:12px 10px;border-radius:11px;color:#c1d1c2;text-decoration:none;font-size:12px;font-weight:750}.tcc-sidebar nav a:hover,.tcc-sidebar nav a.selected{background:linear-gradient(90deg,#245a36,#1b482e);color:#f3f7e9;box-shadow:inset 0 0 0 1px rgba(177,216,148,.18)}.tcc-sidebar nav a:first-letter{font-size:17px}.tcc-sidebar-foot{margin-top:auto;padding:18px 4px 4px;color:#849c89;font-size:9px;letter-spacing:.15em;text-align:center}
+.report-content{min-width:0}.report-shell .secondary-nav{display:none}.report-header{margin:0 0 14px;align-items:center}.report-header h1{font:700 29px Arial,sans-serif}.report-fetch-hero{margin:0 0 12px;padding:12px 15px}.report-controls{margin-bottom:10px}
+[aria-label="Sales summary"],[aria-label="Customer visit analytics"]{display:none!important}
+@media(max-width:820px){.report-shell{display:block;width:calc(100% - 18px);padding:9px 0 30px}.tcc-sidebar{position:static;min-height:0;display:block;padding:8px 10px;margin-bottom:12px;border-radius:13px}.tcc-brand{display:none}.tcc-sidebar nav{display:flex;gap:6px;overflow-x:auto;margin:0;padding:2px 0;scrollbar-width:thin}.tcc-sidebar nav a{flex:0 0 auto;padding:9px 11px;font-size:11px}.tcc-sidebar-foot{display:none}.report-header{display:flex;flex-direction:row;align-items:center;flex-wrap:wrap}.report-header h1{font-size:25px}}
+@media(max-width:520px){.report-shell{width:calc(100% - 14px)}.report-header{gap:8px}.report-header h1{font-size:23px}.header-actions{width:auto}.report-fetch-hero{align-items:center;flex-direction:row}.report-fetch-primary{min-height:44px;padding:0 12px;font-size:12px}.report-fetch-copy span{font-size:10px}}
+</style><style>
+/* TCC interactive dashboard experience */
+:root{--tcc-cream:#f3ecd9;--tcc-gold:#d5b66f;--tcc-mint:#a9d5ae;--tcc-ink:#091710}
+.report-shell{width:min(1500px,calc(100% - 28px));margin:16px auto 50px}
+.tcc-sidebar{position:sticky;top:14px;align-self:start;min-height:calc(100vh - 28px);background:linear-gradient(180deg,#0c2418,#07170f);border:1px solid rgba(213,182,111,.22);box-shadow:0 18px 55px rgba(0,0,0,.3)}
+.tcc-sidebar nav a{transition:background .22s,transform .22s,color .22s}.tcc-sidebar nav a:hover,.tcc-sidebar nav a.selected{background:linear-gradient(100deg,rgba(89,150,88,.36),rgba(213,182,111,.09));color:#f4e8c6;transform:translateX(3px)}
+.report-content{min-width:0}
+.secondary-nav{background:linear-gradient(110deg,#10291c,#183a27)!important;border:1px solid rgba(213,182,111,.26)!important;border-radius:15px!important;padding:7px!important;box-shadow:0 8px 26px rgba(0,0,0,.2)!important}
+.secondary-nav a{color:#c7d8c7!important;border-radius:10px!important;transition:all .2s}.secondary-nav a:first-child,.secondary-nav a.active{background:linear-gradient(135deg,#c6a763,#e3ce94)!important;color:#182318!important}.secondary-nav a:hover{background:#31583b!important;color:#fff!important}
+.report-jump-nav{background:rgba(7,22,14,.94)!important;border:1px solid rgba(213,182,111,.18);border-radius:13px;padding:8px!important;box-shadow:0 8px 25px rgba(0,0,0,.2)}
+.report-jump-nav a{background:linear-gradient(145deg,#183a27,#102719)!important;border-color:rgba(181,210,180,.2)!important;color:#e4eedf!important;transition:transform .2s,background .2s,border-color .2s}.report-jump-nav a:hover{transform:translateY(-2px);background:#315b3b!important;border-color:#d5b66f!important}
+.report-accordion{background:linear-gradient(145deg,#122d1e,#0d2117)!important;border:1px solid rgba(171,205,174,.22)!important;border-radius:16px!important;box-shadow:0 12px 30px rgba(0,0,0,.24)!important;transition:border-color .25s,transform .25s,box-shadow .25s}
+.report-accordion:hover{border-color:rgba(213,182,111,.55)!important;transform:translateY(-1px)}
+.report-accordion>summary{background:transparent!important;padding:18px!important;min-height:76px;transition:background .25s}.report-accordion>summary:hover,.report-accordion[open]>summary{background:linear-gradient(100deg,rgba(213,182,111,.13),rgba(60,104,66,.18))!important}
+.accordion-title{color:#f1e8d4!important;font-size:16px!important}.accordion-subtitle{color:#a9bda9!important}.accordion-chevron{color:#dfc47f!important}
+.report-accordion[open]>.simple-panel{background:transparent!important}
+.simple-panel,.simple-kpis article{color:#edf3e9!important}
+.simple-panel h2,.simple-panel h3,.simple-kpis strong{color:#f0f3e8!important}
+.simple-panel p,.simple-panel small,.simple-kpis span,.simple-kpis small{color:#b5c5b6!important}
+.simple-table th{color:#d6c28d!important}.simple-table td,.simple-table td strong{color:#e7eee3!important}
+.simple-table td{border-bottom-color:rgba(190,213,190,.14)!important}
+.report-controls{background:linear-gradient(110deg,#10291c,#183a27)!important;border-color:rgba(213,182,111,.2)!important}
+.report-controls select,.report-controls input,.report-search-tools input,.product-search-tools input,.product-search-tools select{background:#091a11!important;color:#f0f4eb!important;border-color:#526d55!important}
+.report-controls select option,.product-search-tools select option{background:#10291c;color:#f0f4eb}
+.report-fetch-hero{border-radius:17px!important}
+.dash-interactive-zone{margin:16px 0;display:grid;gap:13px}
+.dash-section-heading{display:flex;justify-content:space-between;align-items:end;gap:12px;padding:5px 3px}
+.dash-section-heading>div>span{font-size:9px;letter-spacing:.17em;font-weight:900;color:#d7bd7c}
+.dash-section-heading h3{margin:5px 0;color:#f3eddf;font:600 23px Georgia,serif}
+.dash-section-heading p{margin:0;color:#9fb3a2;font-size:11px}
+.dash-live-pulse{padding:6px 10px;border:1px solid rgba(213,182,111,.4);border-radius:30px;color:#e6d29b;font-size:9px;font-weight:900;letter-spacing:.12em}
+.dash-pie-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.dash-pie-card{min-width:0;overflow:hidden}
+.dash-pie-content{display:grid;grid-template-columns:minmax(110px,.9fr) minmax(0,1.1fr);align-items:center;gap:10px;padding-top:10px}
+.dash-pie-svg{width:100%;max-width:190px;justify-self:center;overflow:visible}
+.dash-pie-svg path{cursor:pointer;stroke:#10251a;stroke-width:2;transition:opacity .2s,filter .2s,transform .2s;transform-origin:100px 100px;animation:dashPieReveal .75s cubic-bezier(.2,.7,.2,1) both}
+.dash-pie-svg path:hover,.dash-pie-svg path:focus{filter:brightness(1.25);stroke:#fff0c6;stroke-width:3;outline:none}
+.dash-pie-legend{display:grid;gap:7px;min-width:0}
+.dash-pie-legend button{display:grid;grid-template-columns:9px minmax(0,1fr) auto;align-items:center;gap:6px;padding:5px 3px;background:transparent;border:0;border-radius:6px;color:#d8e4d6;text-align:left;font-size:10px;cursor:pointer}
+.dash-pie-legend button:hover,.dash-pie-legend button:focus-visible{background:rgba(255,255,255,.08);outline:1px solid rgba(213,182,111,.5)}
+.dash-pie-legend i{width:8px;height:8px;border-radius:50%}.dash-pie-legend span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.dash-pie-legend b{color:#f2dfad;font-size:10px;white-space:nowrap}
+.dash-daily-customers{margin:0!important}
+.dash-date-label{display:grid;gap:5px;color:#d5c28e;font-size:10px;font-weight:800}
+.dash-date-label input{background:#0b1b12;border:1px solid #526c54;border-radius:9px;color:#eff4e9;padding:8px;min-height:38px}
+.dash-date-shortcuts{display:flex;gap:7px;flex-wrap:wrap;margin:8px 0}
+.dash-date-shortcuts button{background:#1c3b28;border:1px solid #4b6b4d;color:#dce9d8;padding:7px 10px;border-radius:30px;font-size:10px}
+.dash-date-shortcuts button.active{background:#c9ad70;color:#162419;border-color:#e4ce95}
+.dash-daily-summary{display:flex;align-items:baseline;gap:10px;padding:10px 0;border-bottom:1px solid rgba(185,210,184,.15)}
+.dash-daily-summary strong{font-size:28px;color:#e7d39c}.dash-daily-summary span{color:#a9bda9;font-size:11px}
+.dash-daily-list{display:grid;gap:7px;max-height:380px;overflow:auto;padding:10px 2px}
+.dash-daily-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;padding:10px;border:1px solid rgba(176,204,174,.15);border-radius:11px;background:rgba(255,255,255,.035)}
+.dash-daily-row strong{display:block;color:#eff2e7;font-size:12px}.dash-daily-row small{display:block;color:#a9bca9;font-size:10px;margin-top:4px}
+.dash-daily-row a{padding:7px 9px;border-radius:8px;background:#315c3b;color:#eff4e7;font-size:10px;white-space:nowrap}
+.dash-modal[hidden]{display:none}.dash-modal{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:16px}
+.dash-modal-backdrop{position:absolute;inset:0;background:rgba(0,0,0,.72);backdrop-filter:blur(8px)}
+.dash-modal-card{position:relative;width:min(620px,100%);max-height:min(82vh,800px);overflow:auto;border:1px solid rgba(213,182,111,.4);border-radius:19px;background:linear-gradient(145deg,#173725,#0b1b12);box-shadow:0 28px 90px rgba(0,0,0,.5);padding:18px;animation:dashModalIn .24s ease-out}
+.dash-modal-card>header{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid rgba(190,214,190,.16);padding-bottom:12px}
+.dash-modal-card h3{margin:5px 0 0;color:#f4ead1;font:600 21px Georgia,serif}
+.dash-modal-card header button{width:36px;height:36px;padding:0;border-radius:50%;background:#2a4b34;color:#f3e6c5;font-size:23px}
+.dash-modal-body{padding-top:14px;color:#dce7d9;font-size:12px;line-height:1.6}
+.dash-modal-body table{width:100%;border-collapse:collapse}.dash-modal-body td,.dash-modal-body th{padding:9px 6px;text-align:left;border-bottom:1px solid rgba(190,214,190,.14);color:#dce7d9}.dash-modal-body th{color:#d8c28b}
+.dash-modal-body .modal-stat-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.dash-modal-body .modal-stat{padding:11px;border-radius:10px;background:rgba(255,255,255,.06)}.dash-modal-body .modal-stat small{display:block;color:#a9bba9}.dash-modal-body .modal-stat strong{display:block;color:#f1dca4;font-size:18px}
+.dash-kpi,.dash-panel{cursor:pointer;transition:transform .24s,border-color .24s,box-shadow .24s}
+.dash-kpi:hover,.dash-panel:hover{transform:translateY(-3px);border-color:rgba(213,182,111,.52);box-shadow:0 16px 38px rgba(0,0,0,.3)}
+.dash-bar-row,.dash-rank-row,.dash-quick-item{cursor:pointer;border-radius:8px;padding:5px;transition:background .18s,transform .18s}
+.dash-bar-row:hover,.dash-rank-row:hover,.dash-quick-item:hover{background:rgba(255,255,255,.07);transform:translateX(2px)}
+.dash-bar-row:focus-visible,.dash-rank-row:focus-visible,.dash-quick-item:focus-visible{outline:2px solid #d5b66f}
+.dash-bar-track i{transform-origin:left;animation:dashGrow .85s cubic-bezier(.2,.7,.2,1) both}
+.dash-rank-row{animation:dashFadeUp .45s both}
+@keyframes dashPieReveal{from{opacity:.25;transform:scale(.72)}to{opacity:1;transform:scale(1)}}
+@keyframes dashGrow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes dashFadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@keyframes dashModalIn{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(max-width:900px){.dash-pie-grid{grid-template-columns:1fr 1fr}.dash-pie-content{grid-template-columns:1fr}.dash-pie-svg{max-width:145px}}
+@media(max-width:700px){.tcc-sidebar{position:relative;top:auto;min-height:0}.dash-pie-grid{grid-template-columns:1fr}.dash-pie-content{grid-template-columns:minmax(115px,.8fr) minmax(0,1.2fr)}.dash-pie-svg{max-width:160px}.dash-daily-customers>header{align-items:flex-start;flex-direction:column}.dash-modal-card{padding:14px}}
+@media(prefers-reduced-motion:reduce){.dash-bar-track i,.dash-rank-row,.dash-modal-card{animation:none!important}.dash-kpi,.dash-panel,.dash-bar-row,.dash-rank-row,.dash-quick-item{transition:none!important}}
+</style><style>/* TCC interactive dashboard finishing details */
+.dash-bar-row,.dash-rank-row,.dash-quick-item{width:100%;border:0;background:transparent;color:inherit;text-align:left;font:inherit}
+.dash-rank-row{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:8px;align-items:center;padding:7px 5px;border-bottom:1px solid rgba(195,218,192,.1)}
+.dash-quick-item{display:grid;gap:4px;padding:10px;border:1px solid rgba(213,182,111,.18);background:rgba(255,255,255,.035);border-radius:10px;text-align:left}
+.dash-quick-item strong{color:#f0dfb2}.dash-quick-item span{color:#c2d2c2;font-size:10px;line-height:1.5}
+.dash-bar-row{grid-template-columns:minmax(65px,1fr) minmax(35px,1.5fr) auto}
+.dash-panel[role=button]:focus-visible{outline:2px solid #d5b66f;outline-offset:2px}
+.dash-pie-legend button b{font-variant-numeric:tabular-nums}
+@media(max-width:700px){.report-shell{width:calc(100% - 12px);margin:8px auto 26px}.report-content{width:100%;min-width:0}.tcc-sidebar{width:100%;padding:8px;display:flex;align-items:center;gap:8px}.tcc-sidebar .tcc-brand{display:none}.tcc-sidebar nav{display:flex;gap:5px;overflow:auto;width:100%}.tcc-sidebar nav a{white-space:nowrap;flex:0 0 auto}.tcc-sidebar-foot{display:none}.dash-section-heading h3{font-size:20px}}
+</style></head>
 <body>
 <main class="report-shell" id="reportTop">
+<aside class="tcc-sidebar" aria-label="TCC navigation">
+<div class="tcc-brand"><strong>TCC</strong><span>The Coffee Club</span><small>Good Food, Brighter Days.</small></div>
+<nav><a href="orders.html">⌂ <span>Orders</span></a><a class="selected" href="orders-reports.html">▥ <span>Desk Report</span></a><a href="customers.html">♙ <span>Customer Management</span></a><a href="#section-products">▤ <span>Product Insights</span></a><a href="table-qr-admin.html">▦ <span>Table QR Codes</span></a></nav>
+<div class="tcc-sidebar-foot">TCC · NELLORE</div>
+</aside>
+<div class="report-content">
 <header class="report-header">
-<div><p class="eyebrow">THE COFFEE CLUB · NELLORE</p><h1>Customers &amp; Sales</h1><p class="muted" id="reportUpdated">Report data has not been loaded.</p></div>
+<div><p class="eyebrow">THE COFFEE CLUB · NELLORE</p><h1>Desk Report</h1><p class="muted" id="reportUpdated">Report data has not been loaded.</p></div>
 <div class="header-actions"><a class="button secondary" href="orders.html">← Order Desk</a><button class="button secondary" id="reportLogout" type="button">Log out</button></div>
 </header>
 <div class="report-fetch-hero"><div class="report-fetch-copy"><strong>Refresh your reports</strong><span>Load the latest sales, customer and product insights for the selected period.</span></div><button class="report-fetch-primary" id="reportRefresh" type="button"><span class="fetch-icon">↻</span><span>Fetch Latest Data</span></button></div>
 <nav class="secondary-nav" aria-label="Order Desk sections"><a href="orders.html">← New Orders</a><a class="active" href="orders-reports.html">Customers &amp; Sales</a><a href="customers.html">Customer Directory</a><a href="table-qr-admin.html">Table QR Codes</a></nav>
-<nav class="report-jump-nav" aria-label="Jump to report section"><a href="#section-weekday">Weekday</a><a href="#section-lifetime">Customer insights</a><a href="#section-products">Products</a><a href="#section-menu-intelligence">Menu intelligence</a></nav>
+<nav class="report-jump-nav" aria-label="Jump to report section"><a href="#section-actionable">Action plan</a><a href="#section-weekday">Weekday</a><a href="#section-lifetime">Customer insights</a><a href="#section-products">Products</a><a href="#section-menu-intelligence">Menu intelligence</a></nav>
 <section class="report-controls">
 <label>Sales period<select id="reportPeriod"><option value="today">Today</option><option value="yesterday">Yesterday</option><option value="7" selected>Last 7 days</option><option value="30">Last 30 days</option><option value="90">Last 90 days</option><option value="all">All available data</option><option value="custom">Custom range</option></select></label>
 <label id="fromWrap" hidden>From<input type="date" id="reportFrom"></label><label id="toWrap" hidden>To<input type="date" id="reportTo"></label>
 </section>
 <p class="notice">Customer information and online sales only. POS/billing sales are maintained separately.</p><p class="error" id="reportError" role="alert"></p>
-<section class="simple-kpis" aria-label="Sales summary">
+<section class="tcc-dashboard" id="tccDashboard" aria-label="TCC sales dashboard">
+<div class="dashboard-heading"><div><span class="dashboard-eyebrow">THE COFFEE CLUB · NELLORE</span><h2>Business Overview</h2><p>Sales performance and customer activity for the selected period</p></div><span class="dashboard-period" id="dashboardPeriodLabel">Selected period</span></div>
+<div class="dashboard-kpis">
+<article class="dash-kpi revenue"><span>Total revenue</span><strong id="dashRevenue">₹0</strong><small>Valid online orders</small></article>
+<article class="dash-kpi orders"><span>Total orders</span><strong id="dashOrders">0</strong><small>Excludes cancelled / rejected</small></article>
+<article class="dash-kpi customers"><span>Unique customers</span><strong id="dashCustomers">0</strong><small>Identified customers</small></article>
+<article class="dash-kpi aov"><span>Average order value</span><strong id="dashAov">₹0</strong><small>Revenue ÷ valid orders</small></article>
+</div>
+<div class="dashboard-grid">
+<section class="dash-panel dash-weekday" data-insight="weekdayList" tabindex="0" role="button" aria-label="Open all weekday sales details"><header><h3>Revenue by weekday</h3><span>Selected period</span></header><div id="dashWeekdayBars" class="dash-bars"><p>Fetch latest data to view trends.</p></div></section>
+<section class="dash-panel dash-category" data-insight="categoryList" tabindex="0" role="button" aria-label="Open all category sales details"><header><h3>Sales by category</h3><span>Revenue share</span></header><div id="dashCategoryBars" class="dash-bars"><p>Category data will appear here.</p></div></section>
+<section class="dash-panel dash-retention" data-insight="customerMix" tabindex="0" role="button" aria-label="Open customer mix details"><header><h3>New vs returning</h3><span>Customer visits</span></header><div class="retention-values"><div><strong id="dashNew">0</strong><span>New customers</span></div><div><strong id="dashReturning">0</strong><span>Returning customers</span></div></div><div class="retention-track"><i id="dashRetentionBar"></i></div><p id="dashRetentionNote">Based on identified customer visits.</p></section>
+<section class="dash-panel dash-top" data-insight="productList" tabindex="0" role="button" aria-label="Open top selling product details"><header><h3>Top selling products</h3><span>By units sold</span></header><div id="dashTopProducts" class="dash-rank-list"><p>Product data will appear here.</p></div></section>
+<section class="dash-panel dash-low" data-insight="movementList" tabindex="0" role="button" aria-label="Open product attention details"><header><h3>Products needing attention</h3><span>Menu signals</span></header><div id="dashLowProducts" class="dash-rank-list"><p>Product movement data will appear here.</p></div></section>
+<section class="dash-panel dash-quick" data-insight="quick" tabindex="0" role="button" aria-label="Open quick insights"><header><h3>Quick insights</h3><span>Actionable signals</span></header><div id="dashQuickInsights" class="dash-quick-list"><p>Insights will appear after data loads.</p></div></section>
+</div><section class="dash-interactive-zone" aria-label="Interactive sales intelligence">
+<div class="dash-section-heading"><div><span>EXPLORE THE NUMBERS</span><h3>Sales mix &amp; customer patterns</h3><p>Tap any slice or legend to inspect the underlying data.</p></div><span class="dash-live-pulse">INTERACTIVE</span></div>
+<div class="dash-pie-grid">
+<article class="dash-panel dash-pie-card"><header><h3>Revenue by category</h3><span>Share of sales</span></header><div id="dashCategoryPie" class="dash-pie-content"><p>Load report data.</p></div></article>
+<article class="dash-panel dash-pie-card"><header><h3>New vs returning</h3><span>Customer mix</span></header><div id="dashCustomerPie" class="dash-pie-content"><p>Load report data.</p></div></article>
+<article class="dash-panel dash-pie-card"><header><h3>Product revenue mix</h3><span>Top products + other</span></header><div id="dashProductPie" class="dash-pie-content"><p>Load report data.</p></div></article>
+<article class="dash-panel dash-pie-card"><header><h3>Menu movement</h3><span>Product signals</span></header><div id="dashMovementPie" class="dash-pie-content"><p>Load report data.</p></div></article>
+</div>
+<section class="dash-panel dash-daily-customers"><header><div><h3>Daily customer visits</h3><span>Distinct customer visits using TCC's 4-hour visit rule</span></div><label class="dash-date-label">Choose date <input type="date" id="dashCustomerDate"></label></header>
+<div class="dash-date-shortcuts"><button type="button" data-day-offset="0">Today</button><button type="button" data-day-offset="1">Yesterday</button><button type="button" data-day-offset="7">7 days ago</button></div>
+<div class="dash-daily-summary"><strong id="dashDailyCount">—</strong><span id="dashDailyMeta">Customer visit list loads with report data.</span></div>
+<div id="dashDailyList" class="dash-daily-list"><p>Fetch latest data to load daily customer visits.</p></div>
+</section></section>
+<div id="dashInsightModal" class="dash-modal" hidden role="dialog" aria-modal="true" aria-labelledby="dashModalTitle"><div class="dash-modal-backdrop" data-modal-close></div><section class="dash-modal-card"><header><div><span class="dashboard-eyebrow">TCC · DETAIL VIEW</span><h3 id="dashModalTitle">Insight details</h3></div><button type="button" id="dashModalClose" aria-label="Close details">×</button></header><div id="dashModalBody" class="dash-modal-body"></div></section></div></section><section class="simple-kpis" aria-label="Sales summary">
 <article><span>Sales in period</span><strong id="rSales">₹0</strong><small>Valid online orders</small></article>
 <article><span>Orders in period</span><strong id="rOrders">0</strong><small>Excludes cancelled/rejected</small></article>
 <article><span>Customers in period</span><strong id="rCustomers">0</strong><small>Unique customers with orders in selected period</small></article>
@@ -51,6 +330,10 @@
 <article><span>New customers</span><strong id="aNew">—</strong><small>First recorded order in this period</small></article>
 <article><span>Peak ordering hour</span><strong id="aPeak">—</strong><small id="aPeakMeta">Based on order count</small></article>
 </section>
+<section class="simple-panel tcc-actionable-panel" id="section-actionable" aria-labelledby="actionableTitle">
+<div class="simple-panel-head"><div><h2 id="actionableTitle">TCC action plan</h2><p>Decision-ready signals from the selected online-sales period.</p></div><span class="action-plan-live">LIVE REPORT DATA</span></div>
+<div id="actionableInsights" class="actionable-insight-grid"><article class="actionable-insight"><small>Waiting for data</small><strong>Fetch the latest report</strong><p>Insights will appear here after the selected period loads.</p></article></div>
+<p class="report-footnote">Recommendations are calculated from recorded online orders and customer data. They do not include POS/walk-in sales, ingredient cost, stock on hand or marketing spend.</p></section>
 <details class="report-accordion" id="section-weekday"><summary><span class="accordion-title">Sales by weekday</span><span class="accordion-subtitle">Daily sales, customer and hourly insights</span><span class="accordion-chevron">⌄</span></summary><section class="simple-panel"><div class="simple-panel-head"><div><h2>Sales by weekday</h2><p>Order count, Monday through Sunday</p></div></div><div id="weekdayChart" class="weekday-insight-list"><p class="empty-row">Click Fetch Latest Data to load weekday trends.</p></div></section></details>
 <details class="report-accordion" id="section-lifetime"><summary><span class="accordion-title">Customer lifetime insights</span><span class="accordion-subtitle">Visits, orders, lifetime spend and average spend per visit</span><span class="accordion-chevron">⌄</span></summary><section class="simple-panel"><div class="simple-panel-head"><div><h2>Customer lifetime insights</h2><p>Visit count, order count, lifetime spend and average spend per visit</p></div></div><div class="simple-table-wrap"><table id="analyticsCustomerTable" class="simple-table sortable-table"><thead><tr><th data-sort="text"><button class="sort-trigger" type="button">Customer <span class="sort-indicator">↕</span></button></th><th data-sort="text"><button class="sort-trigger" type="button">Mobile <span class="sort-indicator">↕</span></button></th><th class="numeric" data-sort="number"><button class="sort-trigger" type="button">Visits <span class="sort-indicator">↕</span></button></th><th class="numeric" data-sort="number"><button class="sort-trigger" type="button">Orders <span class="sort-indicator">↕</span></button></th><th class="numeric" data-sort="number"><button class="sort-trigger" type="button">Lifetime spend <span class="sort-indicator">↕</span></button></th><th class="numeric" data-sort="number"><button class="sort-trigger" type="button">Avg. spend / visit <span class="sort-indicator">↕</span></button></th><th data-sort="date"><button class="sort-trigger" type="button">Last order <span class="sort-indicator">↕</span></button></th></tr></thead><tbody id="analyticsCustomerRows"><tr><td class="empty-row" colspan="7">Click Fetch Latest Data to load customer insights.</td></tr></tbody></table></div><p class="report-footnote">Full visit dates, ordered products and table numbers are available in Customer Directory after fetching customer data.</p></section></details>
 <details class="report-accordion" id="section-products"><summary><span class="accordion-title">Product-wise sales</span><span class="accordion-subtitle">Expandable product performance insights</span><span class="accordion-chevron">⌄</span></summary><section class="simple-panel">
@@ -60,7 +343,7 @@
 </section></details>
 <details class="report-accordion" id="section-menu-intelligence"><summary><span class="accordion-title">Product &amp; Menu Intelligence</span><span class="accordion-subtitle">Category performance, product movement and menu actions</span><span class="accordion-chevron">⌄</span></summary><section class="simple-panel"><div class="simple-panel-head"><div><h2>Product &amp; Menu Intelligence</h2><p id="menuComparisonLabel">Compare product performance and identify what needs attention.</p></div><div class="simple-actions"><button id="exportMenuIntelligence" type="button" disabled>Export menu insights</button></div></div><div class="simple-kpis" aria-label="Menu movement summary"><article><span>Growing products</span><strong id="miGrowing">—</strong><small>More units than previous period</small></article><article><span>Declining products</span><strong id="miDeclining">—</strong><small>Fewer units than previous period</small></article><article><span>Previously selling, now idle</span><strong id="miInactive">—</strong><small>Sold before, zero units now</small></article><article><span>New products</span><strong id="miNew">—</strong><small>First recorded sale in this period</small></article></div><h3>Category performance</h3><div class="simple-table-wrap"><table class="simple-table"><thead><tr><th colspan="7">Select a category to expand its product-level sales and insights</th></tr></thead><tbody id="miCategoryRows"><tr><td class="empty-row" colspan="7">Click Fetch Latest Data to load category insights.</td></tr></tbody></table></div><h3 style="margin-top:22px">Products needing attention</h3><div class="simple-table-wrap"><table class="simple-table"><thead><tr><th>Product</th><th>Category</th><th>Status</th><th>Suggested action</th><th class="numeric">Units now</th><th class="numeric">Prev. units</th><th class="numeric">Change</th><th>Last sold</th></tr></thead><tbody id="miAttentionRows"><tr><td class="empty-row" colspan="8">Click Fetch Latest Data to load product movements.</td></tr></tbody></table></div><h3 style="margin-top:22px">Products selling well</h3><div class="simple-table-wrap"><table class="simple-table"><thead><tr><th>Product</th><th>Category</th><th class="numeric">Units</th><th class="numeric">Orders</th><th class="numeric">Sales</th><th>First sale</th></tr></thead><tbody id="miBestRows"><tr><td class="empty-row" colspan="6">Click Fetch Latest Data to load best sellers.</td></tr></tbody></table></div><p class="report-footnote">Comparison uses the immediately preceding period of equal length. “Previously selling, now idle” means zero units in the selected period after sales in the comparison period. This is a sales-demand signal, not physical stock-on-hand. Products never recorded in an order cannot be identified as zero-selling without a menu catalogue.</p></section></details>
 <footer class="report-footnote">TCC · Customers and online sales</footer>
-</main>
-<script src="orders-reports.js?v=14"></script>
+</div></main>
+<script src="orders-reports.js?v=15"></script>
 </body>
 </html>

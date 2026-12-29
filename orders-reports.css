@@ -22,3 +22,126 @@ body{margin:0;background:var(--paper);color:#203027;font-family:Arial,sans-serif
 .secondary-nav a.active{background:#efe6d1;color:#173c2b}
 footer{text-align:center;padding:25px;color:var(--muted);font-size:11px}
 @media(max-width:700px){.report-shell{width:calc(100% - 20px);margin:14px auto 35px}.report-header{align-items:flex-start;flex-direction:column}.report-header h1{font-size:30px}.header-actions{width:100%}.button{padding:10px 11px}.secondary-nav{gap:5px;padding:7px}.secondary-nav a{padding:8px 9px;font-size:11px}}
+
+
+/* TCC premium analytics system */
+:root{color-scheme:dark;--green:#b9d4bd;--paper:#0b1712;--line:rgba(177,205,180,.14);--muted:#9aaba0}
+body{background:radial-gradient(ellipse at 12% -10%,rgba(65,112,78,.24),transparent 38%),radial-gradient(ellipse at 92% 8%,rgba(174,145,82,.10),transparent 32%),#0b1712;color:#edf3ed}
+.report-shell{width:min(1320px,calc(100% - 36px));margin:24px auto 60px}
+.report-header h1{color:#f2f5ed;letter-spacing:-.035em}
+.report-header .muted,.notice,.report-footnote{color:#91a398}
+.secondary-nav,.report-controls,.simple-panel,.simple-kpis article,.report-accordion,.product-performance-card,.weekday-insight-card{background:linear-gradient(145deg,rgba(24,43,33,.96),rgba(16,31,24,.96));border-color:rgba(173,205,177,.14);color:#e9f1e9;box-shadow:0 12px 32px rgba(0,0,0,.18)}
+.secondary-nav a{color:#c0d2c2}.secondary-nav a:first-child{background:#294c36;color:#f5f5e9}.secondary-nav a.active{background:rgba(190,160,94,.18);color:#e6cf96}
+.report-controls label{color:#c5d5c7}.report-controls select,.report-controls input,.customer-search,.report-search-tools input,.product-search-tools input,.product-search-tools select{background:#0e1c15;color:#edf3ed;border-color:#3a5443}
+.simple-kpis span,.simple-kpis small,.simple-panel p,.simple-table th,.report-footnote{color:#9aada0}
+.simple-kpis strong,.simple-panel h2,.simple-table td strong{color:#e5efdf}
+.simple-kpis article{transition:transform .22s,border-color .22s,box-shadow .22s}
+.simple-kpis article:hover,.product-performance-card:hover,.weekday-insight-card:hover{transform:translateY(-2px);border-color:rgba(195,170,111,.48);box-shadow:0 16px 36px rgba(0,0,0,.26)}
+.simple-table th,.simple-table td{border-bottom-color:rgba(177,205,180,.12);color:#d9e5da}
+.simple-table th{color:#9daf9f}.simple-table td strong{color:#e8f1e7}
+.bar-track,.product-bar-track,.weekday-summary-bar,.weekday-hour-row>div{background:#26392d}
+.bar-fill,.product-bar-row i,.weekday-summary-bar i,.weekday-hour-row i{background:linear-gradient(90deg,#638c6b,#b9c995)}
+.product-performance-card summary,.weekday-insight-card summary{color:#e8f0e7}
+.product-main strong,.product-revenue strong,.weekday-card-name,.weekday-summary-sales{color:#e7efe4}
+.product-main small,.product-revenue small,.weekday-summary-value{color:#9aab9e}
+.product-rank,.product-mini-kpis>div,.weekday-kpis>div{background:#26392d;color:#dce9dc}
+.product-mini-kpis strong,.weekday-kpis strong{color:#e4eee0}
+.product-insight-body,.weekday-insight-body{border-top-color:rgba(177,205,180,.14)}
+.product-insight-tag,.weekday-extra span{background:rgba(104,143,105,.17);border-color:rgba(130,170,130,.2);color:#c7dfc5}
+.report-jump-nav{background:rgba(11,23,18,.92)}
+.report-jump-nav a{background:#17291f;border-color:#36503e;color:#d4e3d4}
+.report-accordion>summary{background:transparent}
+.report-accordion[open]>summary{background:#1b3024;border-bottom-color:rgba(177,205,180,.14)}
+.accordion-title{color:#e6efe3}.accordion-subtitle{color:#9aab9e}
+.report-fetch-hero{background:linear-gradient(115deg,#1c3928,#253326);border-color:#48654a;box-shadow:0 12px 30px rgba(0,0,0,.24)}
+.report-fetch-copy strong{color:#f0f4e8}.report-fetch-copy span{color:#bdcdbd}
+.report-fetch-primary{background:#b99b5d;color:#172117;box-shadow:0 4px 0 #826b3c,0 8px 20px rgba(0,0,0,.25)}
+.report-fetch-primary:hover{background:#c9ad70}
+.simple-actions button,.customer-insight-close{background:#25392b;color:#dce9dc;border-color:#405945}
+.report-search-tools{background:#17291f;border-color:#344c39}
+.report-search-count,.empty-row{color:#9bad9f}
+.mi-status{background:#294b34;color:#d2e6d0}.mi-status.inactive,.mi-status.declining{background:#4a2924;color:#f0b7a9}
+.mi-status.new,.mi-status.growing,.mi-status.emerging{background:#244b35;color:#bde1c0}
+.mi-status.steady,.mi-status.no_comparison{background:#303b33;color:#c2cec2}
+#section-menu-intelligence .mi-category-details{background:#17291f;border-color:#3a5140}
+#section-menu-intelligence .mi-category-summary strong,#section-menu-intelligence .mi-category-summary b{color:#e1ecdf}
+#section-menu-intelligence .mi-category-expanded{background:#122219;border-top-color:#354b39}
+#section-menu-intelligence .mi-category-metrics article{background:#203629}
+#section-menu-intelligence .mi-category-metrics strong{color:#e1ecdf}
+.analytics-customer-row:hover,.analytics-customer-row[aria-expanded=true]{background:#243a2a}
+.customer-insight-detail-row>td{background:#14241a}
+.customer-insight-panel{background:#1a2e21;border-color:#405943}
+.customer-insight-heading strong,.customer-insight-visit summary strong,.customer-insight-visit summary span,.customer-insight-panel h3{color:#e2eddf}
+.customer-insight-heading small,.customer-insight-visit>p,.customer-insight-order p{color:#a0b1a3}
+.customer-insight-stat{background:#263c2d}.customer-insight-stat small{color:#a9b9aa}.customer-insight-stat strong{color:#e0eddf}
+.customer-insight-visit{background:#1a2c20;border-color:#3c5140}.customer-insight-order{border-top-color:#354a39}
+.customer-insight-directory-link{background:#2b4b34;color:#e2eee0}
+.error{color:#ffb5a8}
+@keyframes tccRise{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+.simple-kpis article,.report-accordion,.report-fetch-hero{animation:tccRise .55s both}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+@media(max-width:650px){.report-shell{width:calc(100% - 20px);margin:12px auto 32px}.simple-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.simple-kpis article{padding:13px}.report-controls{background:#17291f}.report-header h1{font-size:29px}}
+
+/* TCC report mobile containment and dark detail states */
+html,body{max-width:100%;overflow-x:hidden}
+.report-shell,.report-content,.simple-panel,.report-accordion,.dash-panel,.dash-weekday,.dash-category,.dash-top,.dash-low,.dash-retention{min-width:0;max-width:100%}
+.report-shell{width:min(100% - 20px,1440px)}
+.report-content{width:100%;min-width:0;overflow-x:clip}
+.report-accordion{background:#142c1e!important;border-color:#36513e!important}
+.report-accordion>summary{background:linear-gradient(110deg,#193626,#11271b)!important}
+.accordion-title{color:#edf4e9!important}.accordion-subtitle{color:#b4c5b5!important}.accordion-chevron{color:#d5b66f!important}
+.report-accordion[open]>summary{background:#203c2a!important;border-bottom-color:#3b5741!important}
+.report-accordion[open]>.simple-panel{background:#11271a!important;color:#e7efe5!important}
+.report-accordion .simple-panel-head h2,.report-accordion h3{color:#edf4e9!important}
+.report-accordion .simple-panel-head p,.report-footnote{color:#b3c4b4!important}
+.report-search-tools,.report-search-tools input{min-width:0;max-width:100%}
+.report-search-tools input{background:#0b1e15!important;color:#f0f5ed!important;border-color:#45634b!important}
+.report-search-tools input::placeholder{color:#aabaaa!important}
+.report-accordion table{width:100%;max-width:100%;border-collapse:collapse}
+.report-accordion .table-wrap,.report-accordion [style*="overflow:auto"]{max-width:100%;overflow-x:auto!important}
+.report-accordion td,.report-accordion th{color:#dbe7da!important}
+.report-accordion tr{border-color:#354d39!important}
+.dash-weekday .dash-weekday-detail,.dash-weekday .weekday-expanded,.dash-weekday .dash-day-expanded{background:#142c1e!important;color:#e5eee4!important;border-color:#385440!important}
+.dash-weekday [class*="hourly"],.dash-weekday [class*="top-product"]{color:#dbe7da}
+.dash-weekday .dash-bar-row,.dash-weekday .dash-rank-row{color:#e5eee4!important}
+.dash-weekday .dash-bar-track,.dash-weekday [class*="track"]{background:#304536!important}
+.dash-weekday .dash-bar-fill,.dash-weekday [class*="fill"]{background:linear-gradient(90deg,#5c9b70,#d5b66f)!important}
+.dash-panel{overflow:hidden}
+@media(max-width:760px){
+ .report-shell{width:calc(100% - 12px);margin:8px auto 24px}
+ .report-content{width:100%;min-width:0}
+ .report-jump-nav{display:flex;max-width:100%;overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none}
+ .report-jump-nav a{flex:0 0 auto;white-space:nowrap}
+ .dash-grid,.dash-panels,.dash-layout{grid-template-columns:minmax(0,1fr)!important}
+ .dash-panel{width:100%;max-width:100%}
+ .dash-weekday .dash-day-expanded,.dash-weekday .weekday-expanded,.dash-weekday .dash-weekday-detail{display:grid;grid-template-columns:minmax(0,1fr)!important}
+ .dash-weekday svg{max-width:100%}
+}
+
+/* Expanded weekday analytics and action-plan drilldowns */
+.weekday-insight-card,.weekday-insight-card[open]{background:#142c1e!important;border-color:#3a5540!important;color:#e6efe5!important}
+.weekday-insight-card>summary{color:#eaf2e7!important;background:linear-gradient(110deg,#1d3928,#142b1d)!important}
+.weekday-kpis article,.weekday-kpis>div{background:#203a2a!important;border:1px solid #35513d!important}
+.weekday-kpis small{color:#b6c6b7!important}.weekday-kpis strong{color:#f0dfb2!important}
+.weekday-extra span{color:#e5d5a9!important;background:#294332!important;border:1px solid #3b5841}
+.weekday-detail-grid h3{color:#e7eee3!important}
+.weekday-hour-row{width:100%;padding:5px 0;border:0;background:transparent!important;color:#d7e4d5!important;text-align:left;cursor:pointer;transition:background .18s,transform .18s}
+.weekday-hour-row:hover,.weekday-hour-row:focus-visible{background:#274431!important;outline:1px solid #c6a967;border-radius:7px}
+.weekday-hour-row>div{background:#344b38!important}.weekday-hour-row i{background:linear-gradient(90deg,#5c9b70,#d5b66f)!important}
+.weekday-hour-row b{color:#f0dba7!important}
+.weekday-top-products>div{color:#e0eadf!important;border-bottom-color:#354e3b!important}
+.weekday-top-products small{color:#aebfae!important}
+.actionable-insight{cursor:pointer;transition:transform .2s,border-color .2s,background .2s}
+.actionable-insight:hover,.actionable-insight:focus-visible{transform:translateY(-3px);border-color:#c8aa6a;background:rgba(255,255,255,.09);outline:none}
+.actionable-insight:after{content:"Open details ↗";display:block;margin-top:9px;color:#e0c98f;font-size:10px;font-weight:800}
+.report-accordion .simple-panel{min-width:0;max-width:100%}
+.report-accordion table{display:table;table-layout:auto}
+.report-accordion .simple-panel>div{min-width:0;max-width:100%}
+@media(max-width:760px){
+ .weekday-detail-grid{grid-template-columns:minmax(0,1fr)!important}
+ .weekday-kpis{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .weekday-insight-card>summary{grid-template-columns:minmax(0,1fr) auto!important}
+ .weekday-summary-sales,.weekday-summary-value{white-space:nowrap}
+ .report-accordion .simple-panel{padding:12px!important}
+ .report-accordion table{min-width:560px}
+}
