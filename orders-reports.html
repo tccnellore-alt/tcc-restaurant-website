@@ -170,6 +170,15 @@
 @media(max-width:900px){.dash-pie-grid{grid-template-columns:1fr 1fr}.dash-pie-content{grid-template-columns:1fr}.dash-pie-svg{max-width:145px}}
 @media(max-width:700px){.tcc-sidebar{position:relative;top:auto;min-height:0}.dash-pie-grid{grid-template-columns:1fr}.dash-pie-content{grid-template-columns:minmax(115px,.8fr) minmax(0,1.2fr)}.dash-pie-svg{max-width:160px}.dash-daily-customers>header{align-items:flex-start;flex-direction:column}.dash-modal-card{padding:14px}}
 @media(prefers-reduced-motion:reduce){.dash-bar-track i,.dash-rank-row,.dash-modal-card{animation:none!important}.dash-kpi,.dash-panel,.dash-bar-row,.dash-rank-row,.dash-quick-item{transition:none!important}}
+</style><style>/* TCC interactive dashboard finishing details */
+.dash-bar-row,.dash-rank-row,.dash-quick-item{width:100%;border:0;background:transparent;color:inherit;text-align:left;font:inherit}
+.dash-rank-row{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:8px;align-items:center;padding:7px 5px;border-bottom:1px solid rgba(195,218,192,.1)}
+.dash-quick-item{display:grid;gap:4px;padding:10px;border:1px solid rgba(213,182,111,.18);background:rgba(255,255,255,.035);border-radius:10px;text-align:left}
+.dash-quick-item strong{color:#f0dfb2}.dash-quick-item span{color:#c2d2c2;font-size:10px;line-height:1.5}
+.dash-bar-row{grid-template-columns:minmax(65px,1fr) minmax(35px,1.5fr) auto}
+.dash-panel[role=button]:focus-visible{outline:2px solid #d5b66f;outline-offset:2px}
+.dash-pie-legend button b{font-variant-numeric:tabular-nums}
+@media(max-width:700px){.report-shell{width:calc(100% - 12px);margin:8px auto 26px}.report-content{width:100%;min-width:0}.tcc-sidebar{width:100%;padding:8px;display:flex;align-items:center;gap:8px}.tcc-sidebar .tcc-brand{display:none}.tcc-sidebar nav{display:flex;gap:5px;overflow:auto;width:100%}.tcc-sidebar nav a{white-space:nowrap;flex:0 0 auto}.tcc-sidebar-foot{display:none}.dash-section-heading h3{font-size:20px}}
 </style></head>
 <body>
 <main class="report-shell" id="reportTop">
@@ -200,12 +209,12 @@
 <article class="dash-kpi aov"><span>Average order value</span><strong id="dashAov">₹0</strong><small>Revenue ÷ valid orders</small></article>
 </div>
 <div class="dashboard-grid">
-<section class="dash-panel dash-weekday"><header><h3>Revenue by weekday</h3><span>Selected period</span></header><div id="dashWeekdayBars" class="dash-bars"><p>Fetch latest data to view trends.</p></div></section>
-<section class="dash-panel dash-category"><header><h3>Sales by category</h3><span>Revenue share</span></header><div id="dashCategoryBars" class="dash-bars"><p>Category data will appear here.</p></div></section>
-<section class="dash-panel dash-retention"><header><h3>New vs returning</h3><span>Customer visits</span></header><div class="retention-values"><div><strong id="dashNew">0</strong><span>New customers</span></div><div><strong id="dashReturning">0</strong><span>Returning customers</span></div></div><div class="retention-track"><i id="dashRetentionBar"></i></div><p id="dashRetentionNote">Based on identified customer visits.</p></section>
-<section class="dash-panel dash-top"><header><h3>Top selling products</h3><span>By units sold</span></header><div id="dashTopProducts" class="dash-rank-list"><p>Product data will appear here.</p></div></section>
-<section class="dash-panel dash-low"><header><h3>Products needing attention</h3><span>Menu signals</span></header><div id="dashLowProducts" class="dash-rank-list"><p>Product movement data will appear here.</p></div></section>
-<section class="dash-panel dash-quick"><header><h3>Quick insights</h3><span>Actionable signals</span></header><div id="dashQuickInsights" class="dash-quick-list"><p>Insights will appear after data loads.</p></div></section>
+<section class="dash-panel dash-weekday" data-insight="weekdayList" tabindex="0" role="button" aria-label="Open all weekday sales details"><header><h3>Revenue by weekday</h3><span>Selected period</span></header><div id="dashWeekdayBars" class="dash-bars"><p>Fetch latest data to view trends.</p></div></section>
+<section class="dash-panel dash-category" data-insight="categoryList" tabindex="0" role="button" aria-label="Open all category sales details"><header><h3>Sales by category</h3><span>Revenue share</span></header><div id="dashCategoryBars" class="dash-bars"><p>Category data will appear here.</p></div></section>
+<section class="dash-panel dash-retention" data-insight="customerMix" tabindex="0" role="button" aria-label="Open customer mix details"><header><h3>New vs returning</h3><span>Customer visits</span></header><div class="retention-values"><div><strong id="dashNew">0</strong><span>New customers</span></div><div><strong id="dashReturning">0</strong><span>Returning customers</span></div></div><div class="retention-track"><i id="dashRetentionBar"></i></div><p id="dashRetentionNote">Based on identified customer visits.</p></section>
+<section class="dash-panel dash-top" data-insight="productList" tabindex="0" role="button" aria-label="Open top selling product details"><header><h3>Top selling products</h3><span>By units sold</span></header><div id="dashTopProducts" class="dash-rank-list"><p>Product data will appear here.</p></div></section>
+<section class="dash-panel dash-low" data-insight="movementList" tabindex="0" role="button" aria-label="Open product attention details"><header><h3>Products needing attention</h3><span>Menu signals</span></header><div id="dashLowProducts" class="dash-rank-list"><p>Product movement data will appear here.</p></div></section>
+<section class="dash-panel dash-quick" data-insight="quick" tabindex="0" role="button" aria-label="Open quick insights"><header><h3>Quick insights</h3><span>Actionable signals</span></header><div id="dashQuickInsights" class="dash-quick-list"><p>Insights will appear after data loads.</p></div></section>
 </div><section class="dash-interactive-zone" aria-label="Interactive sales intelligence">
 <div class="dash-section-heading"><div><span>EXPLORE THE NUMBERS</span><h3>Sales mix &amp; customer patterns</h3><p>Tap any slice or legend to inspect the underlying data.</p></div><span class="dash-live-pulse">INTERACTIVE</span></div>
 <div class="dash-pie-grid">
