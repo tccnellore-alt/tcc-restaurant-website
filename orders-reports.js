@@ -152,7 +152,7 @@ function renderPie(hostId,chartId,segments,centerLabel){
  const host=$(hostId);if(!host)return;const valid=segments.filter(x=>Number(x.value)>0),sum=valid.reduce((n,x)=>n+Number(x.value),0);
  if(!sum){host.innerHTML='<p class="dash-empty">No data available for this chart.</p>';return;}
  const colors=["#72b77d","#d7b66c","#67a6a0","#9b83c5","#d77f68","#8aa6d5","#b3c58a","#c18fba"];
- let angle=-Math.PI/2;const paths=valid.map((s,i)=>{const start=angle,end=angle+2*Math.PI*Number(s.value)/sum;angle=end;return '<path d="'+piePath(100,100,88,start,end)+'" fill="'+colors[i%colors.length]+'" tabindex="0" role="button" aria-label="'+esc(s.label)+': '+money(s.value)+'" data-insight="pie" data-chart="'+chartId+'" data-index="'+i+'"><title>'+esc(s.label)+' · '+money(s.value)+'</title></path>';}).join("");
+ let angle=-Math.PI/2;const paths=valid.map((s,i)=>{const start=angle,end=angle+2*Math.PI*Number(s.value)/sum;angle=end;return '<path d="'+piePath(100,100,88,start,end)+'" fill="'+colors[i%colors.length]+'" tabindex="0" role="button" aria-label="'+esc(s.label)+': '+(s.display!==undefined?esc(s.display):money(s.value))+'" data-insight="pie" data-chart="'+chartId+'" data-index="'+i+'"><title>'+esc(s.label)+' · '+money(s.value)+'</title></path>';}).join("");
  const legend=valid.map((s,i)=>'<button type="button" data-insight="pie" data-chart="'+chartId+'" data-index="'+i+'"><i style="background:'+colors[i%colors.length]+'"></i><span>'+esc(s.label)+'</span><b>'+(s.display!==undefined?esc(s.display):s.percent!==undefined?Number(s.percent).toFixed(1)+"%":money(s.value)) +'</b></button>').join("");
  const svg='<svg class="dash-pie-svg" viewBox="0 0 200 200" role="group" aria-label="'+esc(centerLabel)+' chart">'+paths+'<circle cx="100" cy="100" r="53" fill="#11291c" pointer-events="none"/><text x="100" y="94" text-anchor="middle" fill="#f2e4be" font-size="12" font-weight="700" pointer-events="none">'+esc(centerLabel)+'</text><text x="100" y="111" text-anchor="middle" fill="#b8cbb8" font-size="9" pointer-events="none">'+valid.length+' segments</text></svg>';
  host.innerHTML='<div class="dash-pie-visual">'+svg+'</div><div class="dash-pie-legend">'+legend+'</div>';
@@ -332,7 +332,7 @@ $("exportMenuIntelligence").addEventListener("click",()=>{
 
 addReportSearch();bindProductSearch();
 $("tccDashboard").addEventListener("click",dashboardClickHandler);
-$("tccDashboard").addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.matches("path[data-insight]")){e.preventDefault();e.target.dispatchEvent(new MouseEvent("click",{bubbles:true}));}});
+$("tccDashboard").addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.matches("path[data-insight],.dash-panel[role=button],.dash-kpi[role=button]")){e.preventDefault();e.target.dispatchEvent(new MouseEvent("click",{bubbles:true}));}});
 $("dashModalClose").addEventListener("click",closeDashModal);
 $("dashInsightModal").addEventListener("click",e=>{if(e.target.matches("[data-modal-close]"))closeDashModal();});
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeDashModal();});
