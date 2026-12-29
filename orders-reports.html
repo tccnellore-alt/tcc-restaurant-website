@@ -132,10 +132,10 @@
 .dashboard-heading h2{margin:5px 0;color:#f3f6ed;font:600 25px Georgia,serif}
 .dashboard-heading p{margin:0;color:#b3c6b6;font-size:11px}
 .dashboard-period{padding:7px 10px;border:1px solid rgba(211,190,140,.3);border-radius:99px;color:#e6d3a6;font-size:10px;font-weight:800}
-.dashboard-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px;margin-bottom:12px}
+.dashboard-kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:11px;margin-bottom:12px}
 .dash-kpi{min-width:0;padding:15px;border:1px solid rgba(195,218,192,.16);border-radius:14px;background:linear-gradient(145deg,#1b4430,#153624);box-shadow:0 7px 20px rgba(0,0,0,.16)}
 .dash-kpi span,.dash-kpi small{display:block;color:#c0d1c1;font-size:10px}.dash-kpi strong{display:block;margin:8px 0;color:#fff9e9;font-size:clamp(20px,2.5vw,29px);font-weight:850;letter-spacing:-.03em;overflow-wrap:anywhere}.dash-kpi small{color:#a9bda9}
-.dash-kpi.orders{background:linear-gradient(145deg,#253a50,#172d40)}.dash-kpi.customers{background:linear-gradient(145deg,#24483f,#17362e)}.dash-kpi.aov{background:linear-gradient(145deg,#4b4025,#302b1c)}
+.dash-kpi.orders{background:linear-gradient(145deg,#253a50,#172d40)}.dash-kpi.customers{background:linear-gradient(145deg,#24483f,#17362e)}.dash-kpi.aov{background:linear-gradient(145deg,#4b4025,#302b1c)}.dash-kpi.visits{background:linear-gradient(145deg,#3d3654,#28243d)}
 .dashboard-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:11px}
 .dash-panel{min-width:0;padding:15px;border:1px solid rgba(195,218,192,.14);border-radius:15px;background:linear-gradient(145deg,rgba(23,49,35,.98),rgba(17,38,27,.98));}
 .dash-panel header{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:12px}.dash-panel h3{margin:0;color:#f0f5e9;font-size:13px;font-weight:850}.dash-panel header>span{color:#9fb5a1;font-size:9px;white-space:nowrap}
@@ -293,6 +293,7 @@
 <div class="dashboard-kpis">
 <article class="dash-kpi revenue"><span>Total revenue</span><strong id="dashRevenue">₹0</strong><small>Valid online orders</small></article>
 <article class="dash-kpi orders"><span>Total orders</span><strong id="dashOrders">0</strong><small>Excludes cancelled / rejected</small></article>
+<article class="dash-kpi visits"><span>Total visits</span><strong id="dashVisits">0</strong><small>4-hour visit grouping</small></article>
 <article class="dash-kpi customers"><span>Unique customers</span><strong id="dashCustomers">0</strong><small>Identified customers</small></article>
 <article class="dash-kpi aov"><span>Average order value</span><strong id="dashAov">₹0</strong><small>Revenue ÷ valid orders</small></article>
 </div>
