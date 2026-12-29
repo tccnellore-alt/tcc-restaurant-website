@@ -82,6 +82,32 @@
 .report-header .header-actions{display:flex;gap:10px;align-items:center}
 @media(max-width:600px){.report-header .header-actions{width:100%;justify-content:flex-end}.report-header .header-actions .button{min-height:42px}}
 
+
+/* Customer lifetime visit history: actual generated markup uses customer-insight-visit */
+.customer-insight-panel{background:#142b1d!important;color:#eef4e9!important;border:1px solid #49634c!important}
+.customer-insight-panel h3{color:#f0dba7!important}
+.customer-insight-panel .customer-insight-visit,
+.customer-insight-panel details.customer-insight-visit,
+.customer-insight-panel .customer-insight-visit[open],
+.customer-insight-panel .customer-insight-visit>summary,
+.customer-insight-panel .customer-insight-visit[open]>summary,
+.customer-insight-panel .customer-insight-visit>p,
+.customer-insight-panel .customer-insight-order,
+.customer-insight-panel .customer-insight-order strong,
+.customer-insight-panel .customer-insight-order p{
+ background:#1b3928!important;background-color:#1b3928!important;background-image:none!important;
+ color:#f0f5ec!important;text-shadow:none!important;opacity:1!important;
+}
+.customer-insight-panel .customer-insight-visit{border:1px solid #55704f!important;border-radius:12px!important;overflow:hidden}
+.customer-insight-panel .customer-insight-visit>summary{min-height:48px!important;align-items:center!important}
+.customer-insight-panel .customer-insight-visit>summary strong{color:#f3f5ed!important;font-weight:800!important}
+.customer-insight-panel .customer-insight-visit>summary span{color:#f1d99e!important;font-weight:850!important}
+.customer-insight-panel .customer-insight-visit>p{padding:8px 12px!important;color:#dce8d9!important}
+.customer-insight-panel .customer-insight-order{border-top:1px solid #49634c!important}
+.customer-insight-panel .customer-insight-order strong{color:#f0dba7!important}
+.customer-insight-panel .customer-insight-order p{color:#e0eade!important}
+.customer-insight-panel .customer-insight-visit summary::-webkit-details-marker{display:none}
+
 </style>
 <style>
 .tcc-actionable-panel{margin:16px 0;padding:20px;border:1px solid rgba(211,179,112,.28);border-radius:18px;background:linear-gradient(145deg,#102d22,#173c2c 58%,#10291f);color:#f4f0e4;box-shadow:0 16px 38px rgba(5,20,13,.16)}
