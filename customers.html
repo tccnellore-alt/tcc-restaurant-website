@@ -29,7 +29,7 @@ body{background:radial-gradient(ellipse at 10% -10%,rgba(65,112,78,.24),transpar
 @media(max-width:760px){.shell{padding:14px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 <style>
-.customer-intelligence{margin:16px 0;padding:18px;border:1px solid rgba(194,166,106,.25);border-radius:17px;background:linear-gradient(145deg,#102d22,#173c2c 58%,#10291f);box-shadow:0 14px 34px rgba(0,0,0,.2)}
+.action-plan-live{padding:6px 9px;border:1px solid rgba(222,194,137,.35);border-radius:999px;color:#e3c98e;font-size:9px;font-weight:850;letter-spacing:.1em;white-space:nowrap}.customer-intelligence{margin:16px 0;padding:18px;border:1px solid rgba(194,166,106,.25);border-radius:17px;background:linear-gradient(145deg,#102d22,#173c2c 58%,#10291f);box-shadow:0 14px 34px rgba(0,0,0,.2)}
 .customer-intelligence-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:13px}
 .customer-intelligence h2{margin:0;color:#f2f2e7;font:600 21px Georgia,serif}
 .customer-intelligence-head p{margin:5px 0 0;color:#b9c9bb;font-size:11px}
@@ -77,7 +77,7 @@ function esc(v){return String(v??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt
 function daysSinceOrder(value){if(!value)return Infinity;const last=localDay(value),today=localDay(new Date());const a=Date.parse(last+"T00:00:00Z"),b=Date.parse(today+"T00:00:00Z");return Number.isFinite(a)&&Number.isFinite(b)?Math.max(0,Math.floor((b-a)/86400000)):Infinity;}
 function buildCustomerSegments(){
  customerSegments.clear();const ranked=[...customers].sort((a,b)=>Number(b.spend||0)-Number(a.spend||0));const high=Math.ceil(ranked.length*.2),core=Math.ceil(ranked.length*.5);
- ranked.forEach((c,i)=>{const age=daysSinceOrder(c.last_order),value=i<high?"high":i<core?"core":"regular",recency=age<14?"recent":age<30?"atrisk":"inactive";customerSegments.set(phoneNorm(c.phone),{value,recency,age,rank:i+1});});
+ ranked.forEach((c,i)=>{const age=daysSinceOrder(c.last_order),value=i<high?"high":i<core?"core":"regular",recency=!Number.isFinite(age)?"unknown":age<14?"recent":age<30?"atrisk":"inactive";customerSegments.set(phoneNorm(c.phone),{value,recency,age,rank:i+1});});
  const count=fn=>customers.filter(c=>fn(customerSegments.get(phoneNorm(c.phone))||{})).length;
  $("#segHigh").textContent=count(s=>s.value==="high");$("#segCore").textContent=count(s=>s.value==="core");$("#segRecent").textContent=count(s=>s.recency==="recent");$("#segInactive").textContent=count(s=>s.recency==="inactive");$("#exportFollowups").disabled=!customers.length;
 }
@@ -95,8 +95,8 @@ function renderCustomerList(){
   let row=document.createElement("div"),visitCount=Number(c.visit_count||0),lastVisit=c.last_order?new Date(c.last_order).toLocaleDateString("en-IN",{day:"2-digit",month:"short"}):"No visit date",isOpen=phoneNorm(c.phone)===expandedPhone;
   row.className="customer"+(isOpen?" active":"");row.dataset.phone=c.phone;
   const seg=customerSegments.get(phoneNorm(c.phone))||{},ageLabel=Number.isFinite(seg.age)?(seg.age===0?"Today":seg.age+" days ago"):"No date";
-  const badge=seg.recency==="inactive"?"Needs re-engagement":seg.recency==="atrisk"?"At risk":"Recent";
-  const waPhone=phoneNorm(c.phone),waHref=/^\\d{10}$/.test(waPhone)?"https://wa.me/91"+waPhone+"?text="+encodeURIComponent(followupMessage(c)):"#";
+  const badge=seg.recency==="inactive"?"Needs re-engagement":seg.recency==="atrisk"?"At risk":seg.recency==="unknown"?"No order date":"Recent";
+  const waPhone=phoneNorm(c.phone),waHref=/^\d{10}$/.test(waPhone)?"https://wa.me/91"+waPhone+"?text="+encodeURIComponent(followupMessage(c)):"#";
   row.innerHTML="<div class=\\"customer-main\\"><strong class=\\"customer-name\\">"+esc(c.name||"Guest")+"</strong><div class=\\"customer-sub\\"><span>"+esc(c.phone)+"</span><span>·</span><span>"+Number(c.orders||0)+" orders</span><span>·</span><span>"+esc(lastVisit)+"</span></div><div class=\\"customer-sub\\"><span class=\\"customer-pill "+(visitCount>=2?"repeat":"")+"\\">"+visitCount+" "+(visitCount===1?"visit":"visits")+"</span><span class=\\"customer-pill\\">"+(visitCount>=2?"Repeat customer":"First-time customer")+"</span><span class=\\"segment-badge "+(seg.recency==="inactive"?"inactive":seg.recency==="atrisk"?"at-risk":"")+"\\">"+badge+" · "+ageLabel+"</span><span class=\\"segment-badge high-value\\">"+(seg.value==="high"?"High value":seg.value==="core"?"Core":"Regular")+"</span></div><div class=\\"customer-row-actions\\"><a class=\\"followup\\" target=\\"_blank\\" rel=\\"noopener\\" href=\\""+waHref+"\\">WhatsApp follow-up ↗</a></div></div><div class=\\"customer-value\\"><strong>"+money(c.spend)+"</strong><small>Lifetime spend</small><br><button class=\\"customer-expand\\" type=\\"button\\">"+(isOpen?"Hide details ▲":"View visits ▼")+"</button></div>";
   row.querySelector(".customer-main").addEventListener("click",e=>{if(e.target.closest("a"))return;toggleCustomer(c.phone);});
   row.querySelector(".customer-expand").addEventListener("click",e=>{e.stopPropagation();toggleCustomer(c.phone);});
