@@ -182,7 +182,7 @@ function getFoodBeverageDessertMix(){
  const classify=(category,name)=>{
   const c=String(category||"").toLowerCase().trim(),n=String(name||"").toLowerCase().trim(),v=c+" "+n;
   // TCC Specials are signature beverages, even if their menu category is generic.
-  if(/tcc\\s*specials?/.test(c))return "Beverages";
+  if(/tcc\s*specials?/.test(c))return "Beverages";
   // Explicit product overrides for items whose names do not identify their menu type.
   if(/^(chilli guava blast|forget blue|emerald kiss)$/.test(n))return "Beverages";
   if(/^(malai mishti|bun maska)$/.test(n))return "Desserts";
