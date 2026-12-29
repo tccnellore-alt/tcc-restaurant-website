@@ -133,7 +133,7 @@ function renderActionableInsights(){
  host.innerHTML=cards.map(c=>'<article class="actionable-insight"><small>'+esc(c.label)+'</small><strong>'+esc(c.value)+'</strong><p>'+esc(c.detail)+'</p><div><b>Suggested action</b><span>'+esc(c.action)+'</span></div></article>').join("");
 }
 function render(){
- bindProductSearch();renderSales();renderAnalytics();renderMenuIntelligence();renderActionableInsights();}
+ bindProductSearch();renderSales();renderAnalytics();renderMenuIntelligence();renderActionableInsights();renderTccDashboard();}
 function renderAnalytics(){
  if(!analyticsData)return;
  const a=analyticsData;
