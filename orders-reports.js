@@ -179,28 +179,49 @@ async function loadDashboardCustomers(){
 }
 function getFoodBeverageDessertMix(){
  const categoryRows=analyticsData?.menu_intelligence?.categories||[],map=new Map();
+ const normalizeName=value=>String(value||"").toLowerCase().replace(/&#x27;|&#39;|&apos;/g,"'").replace(/[’‘]/g,"'").replace(/[🍈🌶️]/gu,"").replace(/\s*\([^)]*\)/g,"").replace(/\s+/g," ").trim();
  const classify=(category,name)=>{
-  const c=String(category||"").toLowerCase(),n=String(name||"").toLowerCase(),v=c+" "+n;
+  const c=String(category||"").toLowerCase().trim(),n=normalizeName(name),v=c+" "+n;
+  if(/tcc\s*specials?/.test(c))return "Beverages";
+  if(/^(chilli guava blast|forget blue|emerald kiss|sunset bliss|forest blue|strawberry ocean|strawberry santa|blueberry mojito|orange fizzy)$/.test(n))return "Beverages";
+  if(/^(malai mishti|malai masti|bun maska|maska bun)$/.test(n))return "Desserts";
   if(/dessert|ice[ -]?cream|gelato|sundae|cake|brownie|cookie|churro|waffle|pancake|cheesecake|pudding|mousse|pastr(y|ies)|sweet treat/.test(v))return "Desserts";
   if(/beverage|drink|coffee|tea|shake|latte|espresso|cappuccino|americano|mocha|cold brew|juice|smoothie|soda|fizz|fizzy|mojito|cooler|matcha|water|frappe|frappé|hot chocolate|milk/.test(v))return "Beverages";
   return "Food";
  };
+ const comboOrders=analyticsData?.combo_orders||[],comboParentNames=new Set();
+ comboOrders.forEach(o=>(o.items||[]).forEach(i=>{if(i.combo_id&&i.combo_included)comboParentNames.add(normalizeName(i.name));}));
  categoryRows.forEach(cat=>(cat.products||[]).forEach(p=>{
-  const name=String(p.name||"").trim();if(!name)return;
-  const key=name.toLowerCase()+"|"+String(cat.category||"").toLowerCase();
-  if(map.has(key))return;
+  const name=String(p.name||"").trim();if(!name||comboParentNames.has(normalizeName(name)))return;
+  const key=normalizeName(name)+"|"+String(cat.category||"").toLowerCase();if(map.has(key))return;
   map.set(key,{name,category:cat.category||"Uncategorised",group:classify(cat.category,name),units:Number(p.units||0),orders:Number(p.orders||0),sales:Number(p.sales||0)});
  }));
  if(!map.size)(salesSummary.products||[]).forEach(p=>{
-  const name=String(p.name||"").trim();if(!name)return;
-  map.set(name.toLowerCase(),{name,category:p.category||"Uncategorised",group:classify(p.category,name),units:Number(p.quantity||p.units||0),orders:Number(p.orders||0),sales:Number(p.sales||0)});
+  const name=String(p.name||"").trim();if(!name||comboParentNames.has(normalizeName(name)))return;
+  map.set(normalizeName(name),{name,category:p.category||"Uncategorised",group:classify(p.category,name),units:Number(p.quantity||p.units||0),orders:Number(p.orders||0),sales:Number(p.sales||0)});
  });
+ const priceLookup={"espresso":99,"hot americano":149,"latte":239,"cappuccino":249,"mocha":259,"hot chocolate":315,"spanish latte":299,"affogato":249,"apple pie latte":280,"biscoff latte":280,"nutella latte":280,"vietnamese coffee":269,"tcc's signature cold coffee":275,"tiramisu latte":299,"iced americano":190,"iced latte":249,"iced mocha":279,"spanish iced latte":299,"cranberry cold brew":299,"maska bun":105,"bun maska":105,"sunset bliss":249,"strawberry ocean":269,"emerald kiss":329,"forest blue":289,"strawberry santa":289,"chilli guava blast":249,"virgin mojito":219,"blueberry mojito":219,"orange fizzy":249,"classic matcha hot":249,"classic matcha cold":269,"avo banana smoothie":299,"biscoff shake":279,"nutella shake":249,"peach iced tea":200,"lemon iced tea":200,"berry iced tea":200,"avocado toast":199,"avocado egg toast":249,"chilli cheese toast":149,"pineapple salad":179,"broccoli aop":179,"french fries classic":169,"peri peri french fries":189,"potato cheese balls":158,"corn ribs":159,"tuscan honey chicken":299,"butter garlic chicken":279,"penne alfredo":289,"italian margherita":249,"the farmer's pizza":299,"bbq chicken pizza":399,"grilled paneer burger":248,"crispy chicken burger":248,"cheese grilled sandwich":169,"bombay street sandwich":169,"crispy chicken sandwich":209,"penne alfredo with grilled chicken":329,"moist chocolate slice":249,"malai mishti":199,"malai masti":199,"choco brownie":159,"butter croissant":152,"chocolate croissant":199};
+ comboOrders.forEach(order=>(order.items||[]).forEach(item=>{
+  if(!item.combo_id||!item.combo_included)return;
+  const quantity=Math.max(1,Number(item.quantity)||1),components=String(item.combo_included).split(/\s*\+\s*/).map(name=>name.trim()).filter(Boolean);
+  const addons=(item.addons||[]).filter(a=>a.name).map(a=>({name:String(a.name),price:Math.max(0,Number(a.price)||0),addon:true}));
+  const priced=components.map(name=>({name,weight:Number(priceLookup[normalizeName(name)]||0)}));
+  addons.forEach(a=>priced.push({name:a.name,weight:a.price,addon:true}));
+  const known=priced.filter(x=>x.weight>0),fallback=known.length?known.reduce((sum,x)=>sum+x.weight,0)/known.length:1;
+  priced.forEach(x=>{if(!x.weight)x.weight=fallback;});
+  const weightTotal=priced.reduce((sum,x)=>sum+x.weight,0)||1;
+  const comboRevenue=((Number(item.unit_price)||0)+addons.reduce((sum,a)=>sum+a.price,0))*quantity;
+  priced.forEach(x=>{
+   const name=x.name,group=classify(x.addon?"Food":"",name),key=normalizeName(name)+"|combo component",allocated=comboRevenue*x.weight/weightTotal;
+   const existing=map.get(key)||{name,category:"Combo component",group,units:0,orders:0,sales:0,_orderIds:new Set()};
+   existing.units+=quantity;existing.sales+=allocated;existing._orderIds.add(order.id);existing.orders=existing._orderIds.size;map.set(key,existing);
+  });
+ }));
  const groups=["Food","Beverages","Desserts"].map(label=>{
   const items=[...map.values()].filter(p=>p.group===label).sort((a,b)=>b.sales-a.sales);
   return {label,items,products:items.length,units:items.reduce((s,p)=>s+p.units,0),orders:items.reduce((s,p)=>s+p.orders,0),sales:items.reduce((s,p)=>s+p.sales,0)};
  });
- const total=groups.reduce((s,g)=>s+g.sales,0);
- groups.forEach(g=>g.percent=total?100*g.sales/total:0);
+ const total=groups.reduce((s,g)=>s+g.sales,0);groups.forEach(g=>g.percent=total?100*g.sales/total:0);
  return {groups,total};
 }
 function renderInteractivePies(){
@@ -243,15 +264,15 @@ function dashboardClickHandler(event){
  if(kind==="product"){const p=(salesSummary.products||[]).find(x=>x.name===key);if(p)openDashModal(p.name,'<div class="modal-stat-grid"><div class="modal-stat"><small>Units sold</small><strong>'+Number(p.quantity||0)+'</strong></div><div class="modal-stat"><small>Orders</small><strong>'+Number(p.orders||0)+'</strong></div><div class="modal-stat"><small>Revenue</small><strong>'+money(p.sales)+'</strong></div><div class="modal-stat"><small>Average price / unit</small><strong>'+money(Number(p.quantity||0)?Number(p.sales||0)/Number(p.quantity||0):0)+'</strong></div></div><p>Open the Product-wise sales section for weekday and hourly details.</p>');return;}
  if(kind==="movement"){const p=(analyticsData?.menu_intelligence?.products||[]).find(x=>x.name===key);if(p)openDashModal(p.name,detailTable([[p.category,p.units,p.previous_units,p.movement,p.last_sale||"—"]],["Category","Current units","Previous units","Movement","Last sale"]));return;}
  if(kind==="quick"){const x=(analyticsData?.menu_intelligence?.categories||[]).slice().sort((a,b)=>Number(b.sales||0)-Number(a.sales||0))[0];openDashModal("Quick insight",'<p>'+esc(el.dataset.title||"Insight")+'</p><p>'+esc(el.dataset.body||"")+'</p>'+(x?detailTable([[x.category,money(x.sales)]],["Leading category","Revenue"]):""));return;}
- if(kind==="kpi"){const map={revenue:["Revenue",money(salesSummary.sales),salesSummary.orders+" valid online orders"],orders:["Orders",Number(salesSummary.orders||0).toLocaleString("en-IN"),"Cancelled and rejected orders excluded"],customers:["Customers",Number(analyticsData?.unique_customers||0).toLocaleString("en-IN"),"Identified customers in selected period"],aov:["Average order value",money(salesSummary.orders?salesSummary.sales/salesSummary.orders:0),"Revenue divided by valid orders"]},x=map[key];if(x)openDashModal(x[0],'<div class="modal-stat-grid"><div class="modal-stat"><small>'+esc(x[0])+'</small><strong>'+esc(x[1])+'</strong></div><div class="modal-stat"><small>Context</small><strong>'+esc(x[2])+'</strong></div></div>');}
+ if(kind==="kpi"){const map={revenue:["Revenue",money(salesSummary.sales),salesSummary.orders+" valid online orders"],orders:["Orders",Number(salesSummary.orders||0).toLocaleString("en-IN"),"Cancelled and rejected orders excluded"],customers:["Customers",Number(analyticsData?.unique_customers||0).toLocaleString("en-IN"),"Identified customers in selected period"],visits:["Total visits",Number(analyticsData?.total_visits_in_period||0).toLocaleString("en-IN"),"Visit sessions in the selected period; repeat orders within 4 hours count as one visit"],aov:["Average order value",money(salesSummary.orders?salesSummary.sales/salesSummary.orders:0),"Revenue divided by valid orders"]},x=map[key];if(x)openDashModal(x[0],'<div class="modal-stat-grid"><div class="modal-stat"><small>'+esc(x[0])+'</small><strong>'+esc(x[1])+'</strong></div><div class="modal-stat"><small>Context</small><strong>'+esc(x[2])+'</strong></div></div>');}
 }
 
 function renderTccDashboard(){
  if(!analyticsData)return;
  const a=analyticsData,m=a.menu_intelligence||{},categories=m.categories||[],days=a.weekday_details||[],products=[...(salesSummary.products||[])];
  const total=Number(salesSummary.sales||0),orders=Number(salesSummary.orders||0),customers=Number(a.unique_customers||salesSummary.customers||0),aov=orders?total/orders:0;
- $("dashRevenue").textContent=money(total);$("dashOrders").textContent=orders.toLocaleString("en-IN");$("dashCustomers").textContent=customers.toLocaleString("en-IN");$("dashAov").textContent=money(aov);
- const period=$("reportPeriod"),label=period.options[period.selectedIndex]?.textContent||"Selected period";$("dashboardPeriodLabel").textContent=label;["revenue","orders","customers","aov"].forEach(k=>{const el=document.querySelector(".dash-kpi."+k);if(el){el.dataset.insight="kpi";el.dataset.key=k;el.tabIndex=0;el.setAttribute("role","button");}});
+ const visits=Number(a.total_visits_in_period||0);$("dashRevenue").textContent=money(total);$("dashOrders").textContent=orders.toLocaleString("en-IN");$("dashVisits").textContent=visits.toLocaleString("en-IN");$("dashCustomers").textContent=customers.toLocaleString("en-IN");$("dashAov").textContent=money(aov);
+ const period=$("reportPeriod"),label=period.options[period.selectedIndex]?.textContent||"Selected period";$("dashboardPeriodLabel").textContent=label;["revenue","orders","visits","customers","aov"].forEach(k=>{const el=document.querySelector(".dash-kpi."+k);if(el){el.dataset.insight="kpi";el.dataset.key=k;el.tabIndex=0;el.setAttribute("role","button");}});
  const mix=getFoodBeverageDessertMix(),mixMax=Math.max(1,...mix.groups.map(g=>g.sales));
  $("dashFoodMixBars").innerHTML=mix.total?mix.groups.map(g=>'<button type="button" class="dash-bar-row" data-insight="foodMix" data-key="'+g.label+'"><span>'+g.label+'</span><div class="dash-bar-track"><i style="width:'+Math.max(0,Math.min(100,100*g.sales/mixMax))+'%"></i></div><b class="dash-bar-value">'+money(g.sales)+' · '+g.percent.toFixed(1)+'%</b></button>').join(""):'<p>No food, beverage or dessert sales found for this period.</p>';
  const dayMax=Math.max(1,...days.map(x=>Number(x.sales||0)));
