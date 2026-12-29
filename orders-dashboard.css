@@ -851,3 +851,19 @@ footer{color:#819487!important}
 .order-table-highlight strong{
  color:#f5e7c1!important;
 }
+
+
+/* Final specificity fix: discount is a small nested inside .order-item */
+.order-card .order-item .order-combo-discount,
+.order-card .order-item small.order-combo-discount,
+.order-card .order-item .order-combo-discount *{
+ color:#30230f!important;
+ -webkit-text-fill-color:#30230f!important;
+ opacity:1!important;
+ text-shadow:none!important;
+}
+.order-card .order-item .order-combo-discount{
+ background:#f2dfb5!important;
+ border:1px solid #c5a15b!important;
+ font-weight:900!important;
+}
