@@ -153,7 +153,7 @@ function renderPie(hostId,chartId,segments,centerLabel){
  if(!sum){host.innerHTML='<p class="dash-empty">No data available for this chart.</p>';return;}
  const colors=["#72b77d","#d7b66c","#67a6a0","#9b83c5","#d77f68","#8aa6d5","#b3c58a","#c18fba"];
  let angle=-Math.PI/2;const paths=valid.map((s,i)=>{const start=angle,end=angle+2*Math.PI*Number(s.value)/sum;angle=end;return '<path d="'+piePath(100,100,88,start,end)+'" fill="'+colors[i%colors.length]+'" tabindex="0" role="button" aria-label="'+esc(s.label)+': '+money(s.value)+'" data-insight="pie" data-chart="'+chartId+'" data-index="'+i+'"><title>'+esc(s.label)+' · '+money(s.value)+'</title></path>';}).join("");
- const legend=valid.map((s,i)=>'<button type="button" data-insight="pie" data-chart="'+chartId+'" data-index="'+i+'"><i style="background:'+colors[i%colors.length]+'"></i><span>'+esc(s.label)+'</span><b>'+(s.percent!==undefined?Number(s.percent).toFixed(1)+"%":money(s.value))+'</b></button>').join("");
+ const legend=valid.map((s,i)=>'<button type="button" data-insight="pie" data-chart="'+chartId+'" data-index="'+i+'"><i style="background:'+colors[i%colors.length]+'"></i><span>'+esc(s.label)+'</span><b>'+(s.display!==undefined?esc(s.display):s.percent!==undefined?Number(s.percent).toFixed(1)+"%":money(s.value)) +'</b></button>').join("");
  const svg='<svg class="dash-pie-svg" viewBox="0 0 200 200" role="group" aria-label="'+esc(centerLabel)+' chart">'+paths+'<circle cx="100" cy="100" r="53" fill="#11291c" pointer-events="none"/><text x="100" y="94" text-anchor="middle" fill="#f2e4be" font-size="12" font-weight="700" pointer-events="none">'+esc(centerLabel)+'</text><text x="100" y="111" text-anchor="middle" fill="#b8cbb8" font-size="9" pointer-events="none">'+valid.length+' segments</text></svg>';
  host.innerHTML='<div class="dash-pie-visual">'+svg+'</div><div class="dash-pie-legend">'+legend+'</div>';
  window.tccPieData=window.tccPieData||{};window.tccPieData[chartId]=valid;
@@ -180,26 +180,31 @@ async function loadDashboardCustomers(){
 function renderInteractivePies(){
  const a=analyticsData||{},cats=(a.menu_intelligence?.categories||[]).slice().sort((x,y)=>Number(y.sales||0)-Number(x.sales||0));
  const catSegments=cats.map(x=>({label:x.category,value:Number(x.sales||0),rows:(x.products||[]).map(p=>[p.name,p.units,p.orders,money(p.sales)])}));
- const n=Number(a.new_customers_in_period||0),r=Number(a.returning_customers_in_period||0);
+ const n=Number(a.new_customers_in_period||0),r=Number(a.returning_customers_in_period||0),customerTotal=n+r;
  const products=[...(salesSummary.products||[])].sort((x,y)=>Number(y.sales||0)-Number(x.sales||0)),top=products.slice(0,5),rest=products.slice(5);
- const productSegments=top.map(x=>({label:x.name,value:Number(x.sales||0),rows:[[x.name,x.quantity,x.orders,money(x.sales)]]}));
- if(rest.length)productSegments.push({label:"All other products",value:rest.reduce((s,x)=>s+Number(x.sales||0),0),rows:rest.map(x=>[x.name,x.quantity,x.orders,money(x.sales)])});
+ const productSegments=top.map(x=>({label:x.name,value:Number(x.sales||0),display:money(x.sales),rows:[[x.name,x.quantity,x.orders,money(x.sales)]]}));
+ if(rest.length)productSegments.push({label:"All other products",value:rest.reduce((s,x)=>s+Number(x.sales||0),0),display:money(rest.reduce((s,x)=>s+Number(x.sales||0),0)),rows:rest.map(x=>[x.name,x.quantity,x.orders,money(x.sales)])});
  const movements=a.menu_intelligence?.products||[],counts={};movements.forEach(x=>{const key=x.movement||"unclassified";counts[key]=(counts[key]||0)+1;});
- const movementSegments=Object.entries(counts).map(([label,value])=>({label:({inactive:"Previously selling · idle",declining:"Declining",growing:"Growing",new:"New",emerging:"Emerging",steady:"Steady",no_comparison:"No comparison"}[label]||label),value,rows:movements.filter(x=>(x.movement||"unclassified")===label).map(x=>[x.name,x.category,x.units+" units",x.movement])}));
+ const movementSegments=Object.entries(counts).map(([label,value])=>({label:({inactive:"Previously selling · idle",declining:"Declining",growing:"Growing",new:"New",emerging:"Emerging",steady:"Steady",no_comparison:"No comparison"}[label]||label),value,display:value+" products",rows:movements.filter(x=>(x.movement||"unclassified")===label).map(x=>[x.name,x.category,x.units+" units",x.movement])}));
  const categoryShare=cats.map(x=>({...x,percent:Number(salesSummary.sales||0)?100*Number(x.sales||0)/Number(salesSummary.sales||0):0}));
  renderPie("dashCategoryPie","category",categoryShare.map(x=>({label:x.category,value:x.sales,percent:x.percent,rows:catSegments.find(s=>s.label===x.category)?.rows||[]})),"Categories");
- renderPie("dashCustomerPie","customerMix",[{label:"First-time customers",value:n,rows:[["First-time customers",n]]},{label:"Returning customers",value:r,rows:[["Returning customers",r]]}],"Customers");
+ renderPie("dashCustomerPie","customerMix",[{label:"First-time customers",value:n,percent:customerTotal?100*n/customerTotal:0,display:n+" customers",rows:[["First-time customers",n,"—","—"]]},{label:"Returning customers",value:r,percent:customerTotal?100*r/customerTotal:0,display:r+" customers",rows:[["Returning customers",r,"—","—"]]}],"Customers");
  renderPie("dashProductPie","products",productSegments,"Products");
  renderPie("dashMovementPie","movement",movementSegments,"Signals");
  window.tccPieData=window.tccPieData||{};
  window.tccPieData.category=categoryShare.map(x=>({label:x.category,value:x.sales,rows:(x.products||[]).map(p=>[p.name,p.units,p.orders,money(p.sales)])}));
- window.tccPieData.customerMix=[{label:"First-time customers",value:n,rows:[["First-time customers",n]]},{label:"Returning customers",value:r,rows:[["Returning customers",r]]}];
+ window.tccPieData.customerMix=[{label:"First-time customers",value:n,display:n+" customers",rows:[["First-time customers",n,"—","—"]]},{label:"Returning customers",value:r,display:r+" customers",rows:[["Returning customers",r,"—","—"]]}];
  window.tccPieData.products=productSegments;window.tccPieData.movement=movementSegments;
 }
 function dashboardClickHandler(event){
  const el=event.target.closest("[data-insight]");if(!el)return;
  const kind=el.dataset.insight,key=el.dataset.key||"",index=Number(el.dataset.index||0);
  if(kind==="pie"){const s=(window.tccPieData?.[el.dataset.chart]||[])[index];if(s)openDashModal(s.label,detailTable(s.rows||[[s.label,money(s.value)]],["Item","Units","Orders","Sales"]));return;}
+ if(kind==="weekdayList"){const rows=(analyticsData?.weekday_details||[]).map(d=>[d.day,money(d.sales),d.orders]);openDashModal("Revenue by weekday",detailTable(rows,["Day","Revenue","Orders"]));return;}
+ if(kind==="categoryList"){const rows=(analyticsData?.menu_intelligence?.categories||[]).map(d=>[d.category,money(d.sales),d.orders||"—"]);openDashModal("Sales by category",detailTable(rows,["Category","Revenue","Orders"]));return;}
+ if(kind==="productList"){const rows=[...(salesSummary.products||[])].sort((a,b)=>Number(b.quantity||0)-Number(a.quantity||0)).map(p=>[p.name,p.quantity,p.orders,money(p.sales)]);openDashModal("Top selling products",detailTable(rows,["Product","Units","Orders","Revenue"]));return;}
+ if(kind==="movementList"){const rows=(analyticsData?.menu_intelligence?.products||[]).filter(p=>["inactive","declining"].includes(p.movement)).map(p=>[p.name,p.category,p.movement,p.units]);openDashModal("Products needing attention",detailTable(rows,["Product","Category","Signal","Current units"]));return;}
+ if(kind==="customerMix"){const n=Number(analyticsData?.new_customers_in_period||0),r=Number(analyticsData?.returning_customers_in_period||0);openDashModal("Customer mix",detailTable([["First-time customers",n,"—","—"],["Returning customers",r,"—","—"]],["Segment","Customers","Visits","Notes"]));return;}
  if(kind==="weekday"){const d=(analyticsData?.weekday_details||[]).find(x=>x.day===key);if(d){const rows=(d.hourly||[]).map(x=>[String(x.hour).padStart(2,"0")+":00",x.orders,money(x.sales)]);openDashModal(d.day+" sales detail",'<div class="modal-stat-grid"><div class="modal-stat"><small>Revenue</small><strong>'+money(d.sales)+'</strong></div><div class="modal-stat"><small>Orders</small><strong>'+Number(d.orders||0)+'</strong></div><div class="modal-stat"><small>Customers</small><strong>'+Number(d.customers||0)+'</strong></div><div class="modal-stat"><small>Avg. visit</small><strong>'+money(d.average_visit_value)+'</strong></div></div><h4>Hourly activity</h4>'+detailTable(rows,["Hour","Orders","Sales"]));}return;}
  if(kind==="category"){const x=(analyticsData?.menu_intelligence?.categories||[]).find(v=>v.category===key);if(x)openDashModal(x.category,detailTable((x.products||[]).map(p=>[p.name,p.units,p.orders,money(p.sales)]),["Product","Units","Orders","Sales"]));return;}
  if(kind==="product"){const p=(salesSummary.products||[]).find(x=>x.name===key);if(p)openDashModal(p.name,'<div class="modal-stat-grid"><div class="modal-stat"><small>Units sold</small><strong>'+Number(p.quantity||0)+'</strong></div><div class="modal-stat"><small>Orders</small><strong>'+Number(p.orders||0)+'</strong></div><div class="modal-stat"><small>Revenue</small><strong>'+money(p.sales)+'</strong></div><div class="modal-stat"><small>Average price / unit</small><strong>'+money(Number(p.quantity||0)?Number(p.sales||0)/Number(p.quantity||0):0)+'</strong></div></div><p>Open the Product-wise sales section for weekday and hourly details.</p>');return;}
@@ -327,6 +332,7 @@ $("exportMenuIntelligence").addEventListener("click",()=>{
 
 addReportSearch();bindProductSearch();
 $("tccDashboard").addEventListener("click",dashboardClickHandler);
+$("tccDashboard").addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.matches("path[data-insight]")){e.preventDefault();e.target.dispatchEvent(new MouseEvent("click",{bubbles:true}));}});
 $("dashModalClose").addEventListener("click",closeDashModal);
 $("dashInsightModal").addEventListener("click",e=>{if(e.target.matches("[data-modal-close]"))closeDashModal();});
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeDashModal();});
