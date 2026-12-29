@@ -212,7 +212,7 @@
 .dash-section-heading h3{margin:5px 0;color:#f3eddf;font:600 23px Georgia,serif}
 .dash-section-heading p{margin:0;color:#9fb3a2;font-size:11px}
 .dash-live-pulse{padding:6px 10px;border:1px solid rgba(213,182,111,.4);border-radius:30px;color:#e6d29b;font-size:9px;font-weight:900;letter-spacing:.12em}
-.dash-pie-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.dash-pie-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.dash-food-mix{grid-column:span 3}.dash-mix-footnote{margin:10px 0 0;color:#a9bba9;font-size:10px;line-height:1.4}.dash-food-mix .dash-bar-row{grid-template-columns:minmax(95px,1fr) minmax(45px,1.5fr) auto}.dash-food-mix .dash-bar-track{height:11px}.dash-food-mix .dash-bar-row:nth-child(1) .dash-bar-track i{background:linear-gradient(90deg,#4da86b,#a8d58e)}.dash-food-mix .dash-bar-row:nth-child(2) .dash-bar-track i{background:linear-gradient(90deg,#5e9eaa,#9ccbd0)}.dash-food-mix .dash-bar-row:nth-child(3) .dash-bar-track i{background:linear-gradient(90deg,#b68a55,#e2c47e)}@media(max-width:760px){.dash-food-mix{grid-column:span 6}.dash-pie-grid{grid-template-columns:1fr}.dash-pie-content{grid-template-columns:minmax(100px,.8fr) minmax(0,1.2fr)}}
 .dash-pie-card{min-width:0;overflow:hidden}
 .dash-pie-content{display:grid;grid-template-columns:minmax(110px,.9fr) minmax(0,1.1fr);align-items:center;gap:10px;padding-top:10px}
 .dash-pie-svg{width:100%;max-width:190px;justify-self:center;overflow:visible}
@@ -297,6 +297,7 @@
 <article class="dash-kpi aov"><span>Average order value</span><strong id="dashAov">₹0</strong><small>Revenue ÷ valid orders</small></article>
 </div>
 <div class="dashboard-grid">
+<section class="dash-panel dash-food-mix" data-insight="foodMix" tabindex="0" role="button" aria-label="Open food, beverage and dessert sales details"><header><h3>Food vs beverages vs desserts</h3><span>Item revenue share</span></header><div id="dashFoodMixBars" class="dash-bars"><p>Fetch latest data to view the sales mix.</p></div><p class="dash-mix-footnote">Desserts include all dessert and ice-cream items.</p></section>
 <section class="dash-panel dash-weekday" data-insight="weekdayList" tabindex="0" role="button" aria-label="Open all weekday sales details"><header><h3>Revenue by weekday</h3><span>Selected period</span></header><div id="dashWeekdayBars" class="dash-bars"><p>Fetch latest data to view trends.</p></div></section>
 <section class="dash-panel dash-category" data-insight="categoryList" tabindex="0" role="button" aria-label="Open all category sales details"><header><h3>Sales by category</h3><span>Revenue share</span></header><div id="dashCategoryBars" class="dash-bars"><p>Category data will appear here.</p></div></section>
 <section class="dash-panel dash-retention" data-insight="customerMix" tabindex="0" role="button" aria-label="Open customer mix details"><header><h3>New vs returning</h3><span>Customer visits</span></header><div class="retention-values"><div><strong id="dashNew">0</strong><span>New customers</span></div><div><strong id="dashReturning">0</strong><span>Returning customers</span></div></div><div class="retention-track"><i id="dashRetentionBar"></i></div><p id="dashRetentionNote">Based on identified customer visits.</p></section>
@@ -306,6 +307,7 @@
 </div><section class="dash-interactive-zone" aria-label="Interactive sales intelligence">
 <div class="dash-section-heading"><div><span>EXPLORE THE NUMBERS</span><h3>Sales mix &amp; customer patterns</h3><p>Tap any slice or legend to inspect the underlying data.</p></div><span class="dash-live-pulse">INTERACTIVE</span></div>
 <div class="dash-pie-grid">
+<article class="dash-panel dash-pie-card dash-food-mix-pie"><header><h3>Food · beverages · desserts</h3><span>Revenue share</span></header><div id="dashFoodMixPie" class="dash-pie-content"><p>Load report data.</p></div></article>
 <article class="dash-panel dash-pie-card"><header><h3>Revenue by category</h3><span>Share of sales</span></header><div id="dashCategoryPie" class="dash-pie-content"><p>Load report data.</p></div></article>
 <article class="dash-panel dash-pie-card"><header><h3>New vs returning</h3><span>Customer mix</span></header><div id="dashCustomerPie" class="dash-pie-content"><p>Load report data.</p></div></article>
 <article class="dash-panel dash-pie-card"><header><h3>Product revenue mix</h3><span>Top products + other</span></header><div id="dashProductPie" class="dash-pie-content"><p>Load report data.</p></div></article>
