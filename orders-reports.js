@@ -134,6 +134,26 @@ function renderActionableInsights(){
 }
 function render(){
  bindProductSearch();renderSales();renderAnalytics();renderMenuIntelligence();renderActionableInsights();renderTccDashboard();}
+function renderTccDashboard(){
+ if(!analyticsData)return;
+ const a=analyticsData,m=a.menu_intelligence||{},categories=m.categories||[],days=a.weekday_details||[],products=[...(salesSummary.products||[])];
+ const total=Number(salesSummary.sales||0),orders=Number(salesSummary.orders||0),customers=Number(a.unique_customers||salesSummary.customers||0),aov=orders?total/orders:0;
+ $("dashRevenue").textContent=money(total);$("dashOrders").textContent=orders.toLocaleString("en-IN");$("dashCustomers").textContent=customers.toLocaleString("en-IN");$("dashAov").textContent=money(aov);
+ const period=$("reportPeriod"),label=period.options[period.selectedIndex]?.textContent||"Selected period";$("dashboardPeriodLabel").textContent=label;
+ const dayMax=Math.max(1,...days.map(x=>Number(x.sales||0)));
+ $("dashWeekdayBars").innerHTML=days.length?days.map(d=>'<div class="dash-bar-row"><span>'+esc(d.day)+'</span><div class="dash-bar-track"><i style="width:'+Math.max(0,Math.min(100,100*Number(d.sales||0)/dayMax))+'%"></i></div><b class="dash-bar-value">'+money(d.sales)+'</b></div>').join(""):'<p>No weekday sales data available.</p>';
+ const catMax=Math.max(1,...categories.map(x=>Number(x.sales||0)));
+ $("dashCategoryBars").innerHTML=categories.length?categories.slice().sort((x,y)=>Number(y.sales||0)-Number(x.sales||0)).slice(0,7).map(x=>'<div class="dash-bar-row"><span>'+esc(x.category)+'</span><div class="dash-bar-track"><i style="width:'+Math.max(0,Math.min(100,100*Number(x.sales||0)/catMax))+'%"></i></div><b class="dash-bar-value">'+money(x.sales)+'</b></div>').join(""):'<p>Category data is not available for this period.</p>';
+ const newC=Number(a.new_customers_in_period||0),returnC=Number(a.returning_customers_in_period||0),identified=newC+returnC,retPct=identified?100*returnC/identified:0;
+ $("dashNew").textContent=newC.toLocaleString("en-IN");$("dashReturning").textContent=returnC.toLocaleString("en-IN");$("dashRetentionBar").style.width=retPct+"%";$("dashRetentionNote").textContent=identified?retPct.toFixed(1)+"% returning · "+(100-retPct).toFixed(1)+"% first-time":"Customer split unavailable for this period.";
+ const best=products.slice().sort((x,y)=>Number(y.quantity||0)-Number(x.quantity||0)).slice(0,5);
+ $("dashTopProducts").innerHTML=best.length?best.map((p,i)=>'<div class="dash-rank-row"><i>'+(i+1)+'</i><div><strong>'+esc(p.name)+'</strong><small>'+Number(p.orders||0)+' orders · '+Number(p.quantity||0)+' units</small></div><b>'+money(p.sales)+'</b></div>').join(""):'<p>No product sales found.</p>';
+ const attention=(m.products||[]).filter(x=>["inactive","declining"].includes(x.movement)).sort((x,y)=>({inactive:0,declining:1}[x.movement]-({inactive:0,declining:1}[y.movement]))||Number(y.previous_units||0)-Number(x.previous_units||0)).slice(0,5);
+ $("dashLowProducts").innerHTML=attention.length?attention.map(p=>'<div class="dash-rank-row"><i>!</i><div><strong>'+esc(p.name)+'</strong><small>'+esc(p.category||"")+' · '+(p.movement==="inactive"?"Previously selling, now idle":"Declining")+'</small></div><b>'+Number(p.units||0)+' units</b></div>').join(""):'<p>No declining or idle products flagged.</p>';
+ const topCategory=categories.slice().sort((x,y)=>Number(y.sales||0)-Number(x.sales||0))[0],peak=a.peak_hour;
+ const insights=[{title:"Strongest category",body:topCategory?topCategory.category+" leads with "+money(topCategory.sales)+" in sales.":"Category sales are not available."},{title:"Peak ordering hour",body:peak?String(peak.hour).padStart(2,"0")+":00 · "+Number(peak.orders||0)+" orders · "+money(peak.sales):"No peak-hour data available."},{title:"Customer mix",body:identified?newC+" first-time and "+returnC+" returning customers.":"Customer mix is unavailable."}];
+ $("dashQuickInsights").innerHTML=insights.map(x=>'<div class="dash-quick-item"><strong>'+esc(x.title)+'</strong><span>'+esc(x.body)+'</span></div>').join("");
+}
 function renderAnalytics(){
  if(!analyticsData)return;
  const a=analyticsData;
