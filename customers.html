@@ -82,6 +82,23 @@ button,input,select{max-width:100%}
 }
 @media(max-width:380px){.customer-detail-meta{grid-template-columns:1fr 1fr}.customer-filter-row{grid-template-columns:1fr}}
 
+
+/* Contrast correction: force every visit-history surface into the dark theme */
+.customer-profile .customer-visit-card,
+.customer-profile details.customer-visit-card,
+.customer-profile .customer-visit-card>summary,
+.customer-profile .customer-visit-body,
+.customer-profile .customer-visit-card[open]>summary{
+ background:#142b1d!important;background-image:none!important;color:#edf4e9!important;
+}
+.customer-profile .customer-visit-card{border:1px solid #49654d!important;box-shadow:0 4px 14px rgba(0,0,0,.16)!important}
+.customer-profile .customer-visit-card>summary{color:#f1f5ed!important}
+.customer-profile .customer-visit-card>summary span{color:#e8efe5!important}
+.customer-profile .customer-visit-card>summary strong{color:#f0dca8!important}
+.customer-profile .customer-visit-body,.customer-profile .customer-visit-body *{color:#d5e1d3!important}
+.customer-profile .customer-visit-body .items{background:transparent!important;color:#d5e1d3!important}
+.customer-profile .customer-visit-card summary:after{color:#d5b66f!important}
+
 </style>
 <style>
 .action-plan-live{padding:6px 9px;border:1px solid rgba(222,194,137,.35);border-radius:999px;color:#e3c98e;font-size:9px;font-weight:850;letter-spacing:.1em;white-space:nowrap}.customer-intelligence{margin:16px 0;padding:18px;border:1px solid rgba(194,166,106,.25);border-radius:17px;background:linear-gradient(145deg,#102d22,#173c2c 58%,#10291f);box-shadow:0 14px 34px rgba(0,0,0,.2)}
