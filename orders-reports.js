@@ -179,33 +179,49 @@ async function loadDashboardCustomers(){
 }
 function getFoodBeverageDessertMix(){
  const categoryRows=analyticsData?.menu_intelligence?.categories||[],map=new Map();
+ const normalizeName=value=>String(value||"").toLowerCase().replace(/&#x27;|&#39;|&apos;/g,"'").replace(/[🍈🌶️]/gu,"").replace(/\s*\([^)]*\)/g,"").replace(/\s+/g," ").trim();
  const classify=(category,name)=>{
-  const c=String(category||"").toLowerCase().trim(),n=String(name||"").toLowerCase().trim(),v=c+" "+n;
-  // TCC Specials are signature beverages, even if their menu category is generic.
+  const c=String(category||"").toLowerCase().trim(),n=normalizeName(name),v=c+" "+n;
   if(/tcc\s*specials?/.test(c))return "Beverages";
-  // Explicit product overrides for items whose names do not identify their menu type.
-  if(/^(chilli guava blast|forget blue|emerald kiss)$/.test(n))return "Beverages";
-  if(/^(malai mishti|bun maska)$/.test(n))return "Desserts";
+  if(/^(chilli guava blast|forget blue|emerald kiss|sunset bliss|forest blue|strawberry ocean|strawberry santa|blueberry mojito|orange fizzy)$/.test(n))return "Beverages";
+  if(/^(malai mishti|malai masti|bun maska|maska bun)$/.test(n))return "Desserts";
   if(/dessert|ice[ -]?cream|gelato|sundae|cake|brownie|cookie|churro|waffle|pancake|cheesecake|pudding|mousse|pastr(y|ies)|sweet treat/.test(v))return "Desserts";
   if(/beverage|drink|coffee|tea|shake|latte|espresso|cappuccino|americano|mocha|cold brew|juice|smoothie|soda|fizz|fizzy|mojito|cooler|matcha|water|frappe|frappé|hot chocolate|milk/.test(v))return "Beverages";
   return "Food";
  };
+ const comboOrders=analyticsData?.combo_orders||[],comboParentNames=new Set();
+ comboOrders.forEach(o=>(o.items||[]).forEach(i=>{if(i.combo_id&&i.combo_included)comboParentNames.add(normalizeName(i.name));}));
  categoryRows.forEach(cat=>(cat.products||[]).forEach(p=>{
-  const name=String(p.name||"").trim();if(!name)return;
-  const key=name.toLowerCase()+"|"+String(cat.category||"").toLowerCase();
-  if(map.has(key))return;
+  const name=String(p.name||"").trim();if(!name||comboParentNames.has(normalizeName(name)))return;
+  const key=normalizeName(name)+"|"+String(cat.category||"").toLowerCase();if(map.has(key))return;
   map.set(key,{name,category:cat.category||"Uncategorised",group:classify(cat.category,name),units:Number(p.units||0),orders:Number(p.orders||0),sales:Number(p.sales||0)});
  }));
  if(!map.size)(salesSummary.products||[]).forEach(p=>{
-  const name=String(p.name||"").trim();if(!name)return;
-  map.set(name.toLowerCase(),{name,category:p.category||"Uncategorised",group:classify(p.category,name),units:Number(p.quantity||p.units||0),orders:Number(p.orders||0),sales:Number(p.sales||0)});
+  const name=String(p.name||"").trim();if(!name||comboParentNames.has(normalizeName(name)))return;
+  map.set(normalizeName(name),{name,category:p.category||"Uncategorised",group:classify(p.category,name),units:Number(p.quantity||p.units||0),orders:Number(p.orders||0),sales:Number(p.sales||0)});
  });
+ const priceLookup={"espresso":99,"hot americano":149,"latte":239,"cappuccino":249,"mocha":259,"hot chocolate":315,"spanish latte":299,"affogato":249,"apple pie latte":280,"biscoff latte":280,"nutella latte":280,"vietnamese coffee":269,"tcc's signature cold coffee":275,"tiramisu latte":299,"iced americano":190,"iced latte":249,"iced mocha":279,"spanish iced latte":299,"cranberry cold brew":299,"maska bun":105,"bun maska":105,"sunset bliss":249,"strawberry ocean":269,"emerald kiss":329,"forest blue":289,"strawberry santa":289,"chilli guava blast":249,"virgin mojito":219,"blueberry mojito":219,"orange fizzy":249,"classic matcha hot":249,"classic matcha cold":269,"avo banana smoothie":299,"biscoff shake":279,"nutella shake":249,"peach iced tea":200,"lemon iced tea":200,"berry iced tea":200,"avocado toast":199,"avocado egg toast":249,"chilli cheese toast":149,"pineapple salad":179,"broccoli aop":179,"french fries classic":169,"peri peri french fries":189,"potato cheese balls":158,"corn ribs":159,"tuscan honey chicken":299,"butter garlic chicken":279,"penne alfredo":289,"italian margherita":249,"the farmer's pizza":299,"bbq chicken pizza":399,"grilled paneer burger":248,"crispy chicken burger":248,"cheese grilled sandwich":169,"bombay street sandwich":169,"crispy chicken sandwich":209,"moist chocolate slice":249,"malai mishti":199,"malai masti":199,"choco brownie":159,"butter croissant":152,"chocolate croissant":199};
+ comboOrders.forEach(order=>(order.items||[]).forEach(item=>{
+  if(!item.combo_id||!item.combo_included)return;
+  const quantity=Math.max(1,Number(item.quantity)||1),components=String(item.combo_included).split(/\s*\+\s*/).map(name=>name.trim()).filter(Boolean);
+  const addons=(item.addons||[]).filter(a=>a.name).map(a=>({name:String(a.name),price:Math.max(0,Number(a.price)||0),addon:true}));
+  const priced=components.map(name=>({name,weight:Number(priceLookup[normalizeName(name)]||0)}));
+  addons.forEach(a=>priced.push({name:a.name,weight:a.price,addon:true}));
+  const known=priced.filter(x=>x.weight>0),fallback=known.length?known.reduce((sum,x)=>sum+x.weight,0)/known.length:1;
+  priced.forEach(x=>{if(!x.weight)x.weight=fallback;});
+  const weightTotal=priced.reduce((sum,x)=>sum+x.weight,0)||1;
+  const comboRevenue=((Number(item.unit_price)||0)+addons.reduce((sum,a)=>sum+a.price,0))*quantity;
+  priced.forEach(x=>{
+   const name=x.name,group=classify(x.addon?"Food":"",name),key=normalizeName(name)+"|combo component",allocated=comboRevenue*x.weight/weightTotal;
+   const existing=map.get(key)||{name,category:"Combo component",group,units:0,orders:0,sales:0,_orderIds:new Set()};
+   existing.units+=quantity;existing.sales+=allocated;existing._orderIds.add(order.id);existing.orders=existing._orderIds.size;map.set(key,existing);
+  });
+ }));
  const groups=["Food","Beverages","Desserts"].map(label=>{
   const items=[...map.values()].filter(p=>p.group===label).sort((a,b)=>b.sales-a.sales);
   return {label,items,products:items.length,units:items.reduce((s,p)=>s+p.units,0),orders:items.reduce((s,p)=>s+p.orders,0),sales:items.reduce((s,p)=>s+p.sales,0)};
  });
- const total=groups.reduce((s,g)=>s+g.sales,0);
- groups.forEach(g=>g.percent=total?100*g.sales/total:0);
+ const total=groups.reduce((s,g)=>s+g.sales,0);groups.forEach(g=>g.percent=total?100*g.sales/total:0);
  return {groups,total};
 }
 function renderInteractivePies(){
