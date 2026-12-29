@@ -146,8 +146,92 @@ details.customer-visit-card,
 .customer-tools .customer-filter-row{grid-template-columns:repeat(2,minmax(0,1fr))}
 @media(max-width:760px){.customer-segment-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:420px){.customer-segment-grid{grid-template-columns:1fr}.customer-intelligence{padding:13px}}
-</style></head><body><main class="shell">
-<header class="top"><div><p class="eyebrow">TCC · THE COFFEE CLUB · NELLORE</p><h1>Customer Directory</h1><p class="muted" id="updated">Customer data has not been loaded.</p></div><div><a class="light" href="orders.html">← Back to New Orders</a> <button class="light" id="export" disabled>Export CSV</button> <button class="light" id="logout">Log out</button></div></header>
+</style>
+<style id="tcc-shared-app-shell">
+/* Customer Management now shares the Desk Report application shell */
+:root{color-scheme:dark}
+body{background:radial-gradient(ellipse at 12% -10%,rgba(65,112,78,.24),transparent 38%),radial-gradient(ellipse at 92% 8%,rgba(174,145,82,.10),transparent 32%),#0b1712!important;color:#edf3ed!important}
+.report-shell.customer-report-shell{display:grid;grid-template-columns:190px minmax(0,1fr);gap:20px;width:min(1500px,calc(100% - 28px));max-width:none;margin:16px auto 50px;padding:0}
+.customer-report-shell .tcc-sidebar{position:sticky;top:14px;align-self:start;min-height:calc(100vh - 28px);display:flex;flex-direction:column;padding:18px 12px;border:1px solid rgba(213,182,111,.22);border-radius:20px;background:linear-gradient(180deg,#0c2418,#07170f);box-shadow:0 18px 55px rgba(0,0,0,.3)}
+.customer-report-shell .tcc-brand{display:grid;justify-items:center;padding:8px 5px 22px;border-bottom:1px solid rgba(210,226,205,.13);text-align:center}
+.customer-report-shell .tcc-brand strong{color:#f2f4e9;font:700 35px Georgia,serif;letter-spacing:.05em}
+.customer-report-shell .tcc-brand span{margin-top:2px;color:#dce8d9;font-size:11px;font-weight:800}
+.customer-report-shell .tcc-brand small{margin-top:13px;color:#d1bd83;font-size:10px;line-height:1.5}
+.customer-report-shell .tcc-sidebar nav{display:grid;gap:6px;margin-top:18px}
+.customer-report-shell .tcc-sidebar nav a{display:flex;align-items:center;gap:11px;padding:12px 10px;border-radius:11px;color:#c1d1c2;text-decoration:none;font-size:12px;font-weight:750;transition:background .22s,transform .22s,color .22s}
+.customer-report-shell .tcc-sidebar nav a:hover,.customer-report-shell .tcc-sidebar nav a.selected{background:linear-gradient(100deg,rgba(89,150,88,.36),rgba(213,182,111,.09));color:#f4e8c6;transform:translateX(3px);box-shadow:inset 0 0 0 1px rgba(177,216,148,.18)}
+.customer-report-shell .tcc-sidebar-foot{margin-top:auto;padding:18px 4px 4px;color:#849c89;font-size:9px;letter-spacing:.15em;text-align:center}
+.customer-report-content{min-width:0;width:100%}
+.customer-report-content>.shell{width:100%;max-width:none;margin:0;padding:0;color:#edf3ed}
+.customer-report-header{display:flex;justify-content:space-between;align-items:center;gap:18px;margin:0 0 14px}
+.customer-report-header h1{margin:0;color:#f2f5ed;font:700 29px Arial,sans-serif;letter-spacing:-.035em}
+.customer-report-header .eyebrow{margin:0 0 7px;color:#d1bd83;font-size:10px;font-weight:800;letter-spacing:.16em}
+.customer-report-header .muted{color:#91a398;font-size:12px}
+.customer-report-header .header-actions{display:flex;gap:8px;flex-wrap:wrap}
+.customer-report-header .button{display:inline-flex;align-items:center;justify-content:center;min-height:39px;padding:10px 13px;border:1px solid rgba(213,182,111,.35);border-radius:10px;background:#203b2a;color:#f0e7ce;font-size:12px;font-weight:800;text-decoration:none;cursor:pointer}
+.customer-report-header .button:hover{background:#31573a;border-color:#d5b66f;transform:translateY(-1px)}
+.customer-report-header .button:disabled{opacity:.55;cursor:not-allowed}
+.customer-report-shell .report-fetch-hero{margin:0 0 12px;padding:12px 15px;background:linear-gradient(115deg,#1c3928,#253326);border:1px solid #48654a;border-radius:16px;box-shadow:0 12px 30px rgba(0,0,0,.24)}
+.customer-report-shell .report-fetch-copy strong{color:#f0f4e8}
+.customer-report-shell .report-fetch-copy span{color:#bdcdbd}
+.customer-report-shell .report-fetch-primary{min-height:44px;padding:0 17px;background:#b99b5d;color:#172117;box-shadow:0 4px 0 #826b3c,0 8px 20px rgba(0,0,0,.25)}
+.customer-report-shell .report-fetch-primary:hover{background:#c9ad70}
+.customer-report-shell .secondary-nav{display:none!important}
+.customer-report-shell .stats{margin:12px 0 16px;gap:10px}
+.customer-report-shell .stat,.customer-report-shell .panel{background:linear-gradient(145deg,rgba(24,43,33,.96),rgba(16,31,24,.96));border:1px solid rgba(173,205,177,.14);border-radius:15px;color:#e9f1e9;box-shadow:0 12px 32px rgba(0,0,0,.18)}
+.customer-report-shell .stat span,.customer-report-shell .stat small{color:#9aada0}
+.customer-report-shell .stat strong{color:#e4eee0}
+.customer-report-shell .customer-intelligence{margin:14px 0;padding:16px}
+.customer-report-shell .customer-tools{background:#17291f;border-color:#344c39}
+.customer-report-shell .customer-tools>input,.customer-report-shell .customer-filter-row select,.customer-report-shell .search input{background:#0e1c15;color:#edf3ed;border-color:#3a5443}
+.customer-report-shell .customer-search-label,.customer-report-shell .customer-filter-row label span{color:#c5d5c7}
+.customer-report-shell .customer{background:linear-gradient(145deg,#1b3526,#14291d);border-color:#344e3a;color:#e9f1e9}
+.customer-report-shell .customer-name,.customer-report-shell .customer-value strong{color:#edf4e9}
+.customer-report-shell .customer-sub,.customer-report-shell .customer-value small{color:#9aada0}
+.customer-report-shell .customer-details{border-top-color:#3d5943}
+.customer-report-shell .customer-detail-stat{background:linear-gradient(145deg,#23412d,#1a3424);border:1px solid #35533c}
+.customer-report-shell .customer-detail-stat span{color:#a9b9aa}
+.customer-report-shell .customer-detail-stat strong{color:#f2dfac}
+.customer-report-shell .customer-visit{border-top-color:#3d5943;color:#e9f1e9}
+.customer-report-shell .customer-visit-head{color:#f0dba7}
+.customer-report-shell .customer-visit-body,.customer-report-shell .items{color:#d0ddcf}
+.customer-report-shell .error{color:#ffb5a8}
+@media(max-width:820px){
+ .report-shell.customer-report-shell{display:block;width:calc(100% - 18px);margin:9px auto 30px;padding:0}
+ .customer-report-shell .tcc-sidebar{position:static;min-height:0;display:block;padding:8px 10px;margin-bottom:12px;border-radius:13px}
+ .customer-report-shell .tcc-brand,.customer-report-shell .tcc-sidebar-foot{display:none}
+ .customer-report-shell .tcc-sidebar nav{display:flex;gap:6px;overflow-x:auto;margin:0;padding:2px 0;scrollbar-width:thin}
+ .customer-report-shell .tcc-sidebar nav a{flex:0 0 auto;padding:9px 11px;font-size:11px}
+ .customer-report-header{display:flex;flex-direction:row;align-items:center;flex-wrap:wrap;gap:8px}
+ .customer-report-header h1{font-size:25px}
+ .customer-report-header .header-actions{width:auto}
+ .customer-report-shell .report-fetch-hero{align-items:center;flex-direction:row}
+}
+@media(max-width:520px){
+ .report-shell.customer-report-shell{width:calc(100% - 14px)}
+ .customer-report-header h1{font-size:23px}
+ .customer-report-header .header-actions{width:100%;justify-content:flex-start}
+ .customer-report-header .button{min-height:38px;padding:9px 10px}
+ .customer-report-shell .report-fetch-hero{padding:11px}
+ .customer-report-shell .report-fetch-primary{min-height:44px;padding:0 12px;font-size:12px}
+ .customer-report-shell .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(prefers-reduced-motion:reduce){.customer-report-shell *{transition-duration:.01ms!important;animation-duration:.01ms!important}}
+</style></head><body><main class="report-shell customer-report-shell" id="customerTop">
+<aside class="tcc-sidebar" aria-label="TCC navigation">
+<div class="tcc-brand"><strong>TCC</strong><span>The Coffee Club</span><small>Good Food, Brighter Days.</small></div>
+<nav>
+<a href="orders.html">⌂ <span>Orders</span></a>
+<a href="orders-reports.html">▥ <span>Desk Report</span></a>
+<a class="selected" href="customers.html" aria-current="page">♙ <span>Customer Management</span></a>
+<a href="orders-reports.html#section-products">▤ <span>Product Insights</span></a>
+<a href="table-qr-admin.html">▦ <span>Table QR Codes</span></a>
+</nav><div class="tcc-sidebar-foot">TCC · NELLORE</div>
+</aside><div class="report-content customer-report-content"><div class="shell">
+<header class="report-header customer-report-header">
+<div><p class="eyebrow">THE COFFEE CLUB · NELLORE</p><h1>Customer Management</h1><p class="muted" id="updated">Customer data has not been loaded.</p></div>
+<div class="header-actions"><a class="button secondary" href="orders.html">← Order Desk</a><button class="button secondary" id="export" disabled>Export CSV</button><button class="button secondary" id="logout" type="button">Log out</button></div>
+</header>
 <div class="report-fetch-hero"><div class="report-fetch-copy"><strong>Refresh customer directory</strong><span>Load the latest customer profiles, visit history and lifetime insights.</span></div><button class="report-fetch-primary" id="fetchLatest" type="button"><span class="fetch-icon">↻</span><span class="fetch-label">Fetch Latest Data</span></button></div>
 <nav class="secondary-nav" aria-label="Order Desk sections"><a href="orders.html">← New Orders</a><a href="orders-reports.html">Reports</a><a class="active" href="customers.html">Customers</a><a href="table-qr-admin.html">Table QR Codes</a></nav>
 <section class="stats"><article class="stat"><span>Total identified customers</span><strong id="count">—</strong><small>Unique mobile numbers</small></article><article class="stat"><span>Repeat customers</span><strong id="repeatLifetime">—</strong><small>2+ visits using the 4-hour gap rule</small></article><article class="stat"><span>One-time customers</span><strong id="oneTimeLifetime">—</strong><small>Only one recorded visit</small></article><article class="stat"><span>Total customer visits</span><strong id="visitsLifetime">—</strong><small>New visit after 4 hours without an order</small></article><article class="stat"><span>Top billing customer</span><strong id="top">—</strong><small id="topSpend">Lifetime spend</small></article><article class="stat"><span>New customers today</span><strong id="newToday">—</strong><small>First recorded order today</small></article><article class="stat"><span>Returning customers today</span><strong id="returnToday">—</strong><small>Previously ordered customers</small></article></section>
@@ -163,7 +247,7 @@ details.customer-visit-card,
 <p class="customer-followup-note">Value tiers are relative to the currently loaded customer list (top 20%, next 30%, remaining 50%). Recency is based on last recorded online order. WhatsApp links open a pre-filled draft; nothing is sent automatically.</p>
 </section><section class="grid"><article class="panel"><h2>Find a customer</h2><p class="muted">Search by mobile number or select a customer below.</p><div class="customer-tools"><label class="customer-search-label" for="customerFilterSearch">Search customers</label><input id="customerFilterSearch" type="search" placeholder="Name or mobile number"><div class="customer-filter-row"><label><span>Order date</span><select id="customerDayFilter"><option value="all">All days</option></select></label><label><span>Customer type</span><select id="customerTypeFilter"><option value="all">All customers</option><option value="new">New · 1 visit</option><option value="returning">Returning · 2+ visits</option></select></label><label><span>Sort by</span><select id="customerSort"><option value="recent">Recently active</option><option value="spend">Highest spend</option><option value="orders">Most orders</option><option value="visits">Most visits</option><option value="name">Name A–Z</option></select></label><label><span>Customer segment</span><select id="customerSegmentFilter"><option value="all">All segments</option><option value="high">High-value · top 20%</option><option value="core">Core · next 30%</option><option value="regular">Regular · remaining 50%</option><option value="recent">Ordered in last 14 days</option><option value="atrisk">14–29 days inactive</option><option value="inactive">30+ days inactive</option></select></label></div><p class="customer-result-count" id="customerResultCount">Loading customers…</p></div><form class="search" id="searchForm"><input id="phone" inputmode="numeric" maxlength="14" placeholder="Open customer by 10-digit mobile" aria-label="Customer mobile number"><button class="btn">Open</button></form><div class="list" id="customerList"><p class="empty">Loading…</p></div></article>
 </section>
-</main><script>
+</div></div></main><script>
 const API="https://pcxsdypqlavtulidpydn.supabase.co/functions/v1/tcc-orders",KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBjeHNkeXBxbGF2dHVsaWRweWRuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQ2NzM3MjcsImV4cCI6MjExMDI0OTcyN30.RJ6Q8gcGbC-cfX93oG-6Y7-YGpNkUCDzkrDioTHgM_A",TOKEN="tccOrderDeskSessionV1";let token=localStorage.getItem(TOKEN)||"",customers=[],customersLoaded=false,loading=false,expandedPhone="",customerSegments=new Map();
 const $=s=>document.querySelector(s),money=v=>"₹"+Number(v||0).toLocaleString("en-IN",{maximumFractionDigits:2}),phoneNorm=v=>String(v||"").replace(/\D/g,"").replace(/^91(?=\d{10}$)/,"");
 async function request(action,params={}){let u=new URL(API);u.searchParams.set("action",action);Object.entries(params).forEach(([k,v])=>u.searchParams.set(k,v));let r=await fetch(u,{headers:{apikey:KEY,Authorization:"Bearer "+KEY,"x-tcc-admin-session":token}}),d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.error||"Unable to load customer data.");return d;}
