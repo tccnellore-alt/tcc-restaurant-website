@@ -803,3 +803,51 @@ footer{color:#819487!important}
  .bill-request-attend{width:100%}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+
+/* Contrast repair: combo breakdown, savings and order-type labels on dark cards */
+.order-combo-includes-label{
+ color:#e4d19e!important;
+}
+.order-combo-products{
+ background:linear-gradient(135deg,#3b3322,#2d291e)!important;
+ border:1px solid #a88a4d!important;
+}
+.order-combo-product,
+.order-combo-product.is-addon{
+ color:#f2e7c9!important;
+}
+.order-combo-product-marker{
+ color:#e2c47f!important;
+}
+.order-combo-discount,
+.order-combo-discount-total{
+ background:linear-gradient(135deg,#f2e3bd,#e6d2a2)!important;
+ border:1px solid #c5a15b!important;
+ color:#382b16!important;
+}
+.order-combo-discount *,
+.order-combo-discount-total *,
+.order-combo-discount-total strong{
+ color:#382b16!important;
+}
+.order-combo-price-details{
+ color:#d7e4d6!important;
+}
+.order-type-badge.dine-in,
+.item-fulfillment.fulfillment-dine-in{
+ background:#dce8df!important;
+ color:#193b29!important;
+ border-color:#8eaa94!important;
+}
+.order-type-badge.takeaway,
+.item-fulfillment.fulfillment-takeaway{
+ background:#f2dfb8!important;
+ color:#59390e!important;
+ border-color:#c69a4e!important;
+}
+.order-table-highlight,
+.order-table-highlight span,
+.order-table-highlight strong{
+ color:#f5e7c1!important;
+}
