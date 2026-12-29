@@ -867,3 +867,20 @@ footer{color:#819487!important}
  border:1px solid #c5a15b!important;
  font-weight:900!important;
 }
+
+
+/* Per-item product name copy controls */
+.order-item-heading{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0}
+.order-item-description{min-width:0;flex:0 1 auto}
+.order-product-copy,.order-combo-copy{
+ display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;
+ min-height:27px;padding:4px 9px;border:1px solid rgba(207,185,126,.55);
+ border-radius:7px;background:rgba(226,207,160,.13);color:#f1dfb7!important;
+ -webkit-text-fill-color:#f1dfb7!important;font:800 10px/1 Arial,sans-serif;
+ letter-spacing:.04em;cursor:pointer;transition:background .18s ease,border-color .18s ease,transform .18s ease;
+}
+.order-product-copy:hover,.order-combo-copy:hover{background:rgba(226,207,160,.25);border-color:#d9bd78;transform:translateY(-1px)}
+.order-product-copy.is-copied,.order-combo-copy.is-copied{background:#dcebdc;color:#17432b!important;-webkit-text-fill-color:#17432b!important;border-color:#9ab99c}
+.order-combo-product{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.order-combo-product-text{flex:1 1 auto;min-width:0}
+@media(max-width:600px){.order-product-copy,.order-combo-copy{min-height:25px;padding:4px 7px;font-size:9px}}
