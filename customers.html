@@ -285,7 +285,34 @@ function renderCustomerList(){
  });
  if(!rows.length)list.innerHTML='<p class="empty">No customers match these filters.</p>';
 }
-function toggleCustomer(phone){phone=phoneNorm(phone);expandedPhone=expandedPhone===phone?"":phone;renderCustomerList();}
+function toggleCustomer(phone){
+ phone=phoneNorm(phone);
+ const list=$("#customerList");
+ if(!list)return;
+ /* Update only the two affected rows; do not rebuild the entire customer directory. */
+ const previous=expandedPhone;
+ if(previous){
+  const oldRow=Array.from(list.querySelectorAll(".customer")).find(el=>phoneNorm(el.dataset.phone)===previous);
+  if(oldRow){
+   oldRow.querySelector(".customer-details")?.remove();
+   oldRow.classList.remove("active");
+   const oldButton=oldRow.querySelector(".customer-expand");
+   if(oldButton)oldButton.textContent="View visits ▼";
+  }
+ }
+ if(previous===phone){expandedPhone="";return;}
+ expandedPhone=phone;
+ const row=Array.from(list.querySelectorAll(".customer")).find(el=>phoneNorm(el.dataset.phone)===phone);
+ const customer=customers.find(c=>phoneNorm(c.phone)===phone);
+ if(!row||!customer){expandedPhone="";return;}
+ row.classList.add("active");
+ const button=row.querySelector(".customer-expand");
+ if(button)button.textContent="Hide details ▲";
+ const detail=document.createElement("div");
+ detail.className="customer-details";
+ renderCustomerDetails(customer,detail);
+ row.append(detail);
+}
 function renderCustomerDetails(customer,host){
  const visits=customer.visits||[],dates=visits.map(v=>new Date(v.visit_start||v.date+"T12:00:00")).sort((a,b)=>a-b),gaps=dates.slice(1).map((d,i)=>(d-dates[i])/3600000),avgGap=gaps.length?(gaps.reduce((a,b)=>a+b,0)/gaps.length).toFixed(1):"—",favourites=(customer.favourite_products||[]).map(p=>p.name+" ("+p.quantity+")").join(", ")||"Not available";
  host.classList.add("customer-profile");
