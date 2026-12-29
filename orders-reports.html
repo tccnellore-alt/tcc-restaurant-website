@@ -21,6 +21,33 @@
 .product-search-tools input,.product-search-tools select{min-height:40px;padding:8px 11px;border:1px solid #d8ddcf;border-radius:9px;background:#fff;color:#24392d}
 .product-search-tools input{flex:1 1 220px;min-width:0}
 @media(max-width:520px){.report-search-count{width:100%}.report-search-tools{align-items:stretch}}
+
+/* Contrast correction: report cards inherit the same dark surfaces as their parent */
+.product-top-sellers,.product-performance-card,.product-performance-card>summary,
+.product-performance-card[open],.product-insight-body,
+.weekday-insight-card,.weekday-insight-card>summary,.weekday-insight-card[open],
+.weekday-insight-body,.weekday-detail-grid,.weekday-hour-bars,.weekday-top-products{
+ background-color:#142b1d!important;background-image:none!important;color:#e8f0e7!important;
+}
+.product-top-sellers{border:1px solid #49634c!important;color:#f0e7d0!important}
+.product-top-sellers span{color:#c5d3c4!important}
+.product-performance-card,.weekday-insight-card{border:1px solid #405b45!important;box-shadow:0 5px 18px rgba(0,0,0,.16)!important}
+.product-performance-card summary,.weekday-insight-card summary{color:#edf4e9!important}
+.product-performance-card summary *,.weekday-insight-card summary *{color:#e5eee3!important}
+.product-rank,.product-mini-kpis>div,.weekday-kpis>div{background:#294332!important;color:#f0dfb2!important;border-color:#49634c!important}
+.product-main strong,.product-revenue strong,.weekday-card-name,.weekday-summary-sales{color:#f0f4eb!important}
+.product-main small,.product-revenue small,.weekday-summary-value{color:#b8c8b8!important}
+.product-insight-body,.weekday-insight-body{border-top:1px solid #405b45!important}
+.product-mini-kpis strong,.weekday-kpis strong{color:#f0dfb2!important}
+.weekday-extra span{background:#294332!important;color:#e7d7ad!important;border:1px solid #49634c!important}
+.weekday-detail-grid h3{color:#f0dfb2!important}
+.weekday-hour-row{background:transparent!important;color:#dbe7da!important}
+.weekday-hour-row>span,.weekday-hour-row>b{color:#e4eddf!important}
+.weekday-hour-row>div{background:#344b38!important}
+.weekday-top-products>div{background:transparent!important;color:#e4eddf!important;border-color:#405b45!important}
+.weekday-top-products small{color:#b8c8b8!important}
+.weekday-top-products b{color:#f0dfb2!important}
+
 </style>
 <style>
 .tcc-actionable-panel{margin:16px 0;padding:20px;border:1px solid rgba(211,179,112,.28);border-radius:18px;background:linear-gradient(145deg,#102d22,#173c2c 58%,#10291f);color:#f4f0e4;box-shadow:0 16px 38px rgba(5,20,13,.16)}
