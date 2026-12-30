@@ -1085,3 +1085,69 @@ footer{color:#77837a!important}
  #dashboardView .filters{display:flex!important;flex-wrap:wrap!important;gap:7px!important}
  #dashboardView .filter{padding:9px 11px!important}
 }
+
+
+/* TCC New Order Desk: clearly partition every ordered product inside each order card. */
+#dashboardView .order-items{
+ display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:9px!important;
+ padding:13px 0!important;margin:0!important;
+ border-top:1px solid #e5e9e3!important;border-bottom:1px solid #e5e9e3!important;
+ background:transparent!important;
+}
+#dashboardView .order-item{
+ display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;
+ align-items:start!important;column-gap:10px!important;row-gap:7px!important;
+ padding:11px 12px!important;margin:0!important;
+ border:1px solid #e0e7e0!important;border-radius:11px!important;
+ background:linear-gradient(180deg,#fff 0%,#fbfcfa 100%)!important;
+ box-shadow:0 2px 6px rgba(27,52,34,.035)!important;
+}
+#dashboardView .order-item-name{
+ display:block!important;min-width:0!important;flex:initial!important;
+ color:#233b2b!important;font-size:14px!important;font-weight:750!important;line-height:1.4!important;
+}
+#dashboardView .order-item-heading{
+ display:flex!important;flex-wrap:wrap!important;align-items:center!important;
+ gap:7px!important;min-width:0!important;
+}
+#dashboardView .order-item-quantity{
+ flex:0 0 auto!important;min-width:30px!important;min-height:30px!important;
+ border-radius:8px!important;background:#e5f2e8!important;border:1px solid #c4ddc9!important;
+}
+#dashboardView .order-item-quantity-number{color:#205b38!important}
+#dashboardView .order-item-quantity-times{color:#7b877e!important}
+#dashboardView .order-item-description{flex:1 1 120px!important;min-width:0!important;color:#26392d!important}
+#dashboardView .order-item>strong{
+ grid-column:2!important;grid-row:1!important;align-self:center!important;
+ padding:2px 0!important;color:#344b3a!important;font-size:13px!important;
+ font-weight:850!important;white-space:nowrap!important;
+}
+#dashboardView .order-item .item-addons,
+#dashboardView .order-item .item-note,
+#dashboardView .order-item .item-fulfillment{
+ grid-column:1/-1!important;justify-self:start!important;
+ margin:0!important;max-width:100%!important;
+}
+#dashboardView .order-item .item-addons{
+ padding:5px 8px!important;border-radius:7px!important;
+ background:#f4f0e5!important;border:1px solid #e7dcc0!important;
+ color:#66532c!important;font-size:10px!important;font-weight:750!important;
+}
+#dashboardView .order-item .item-fulfillment{
+ padding:6px 9px!important;border-radius:7px!important;
+ background:#edf4ee!important;border:1px solid #cbdccb!important;
+ color:#315c3d!important;font-size:10px!important;font-weight:800!important;
+}
+#dashboardView .order-item .item-note{
+ padding:7px 9px!important;border-radius:7px!important;
+ background:#fff3f0!important;border:1px solid #efd0ca!important;
+ color:#8b4137!important;font-size:11px!important;
+}
+#dashboardView .order-item:last-child{margin-bottom:0!important}
+@media(max-width:600px){
+ #dashboardView .order-items{gap:8px!important;padding:11px 0!important}
+ #dashboardView .order-item{padding:10px!important;column-gap:7px!important;row-gap:6px!important}
+ #dashboardView .order-item-name{font-size:13px!important}
+ #dashboardView .order-item>strong{font-size:12px!important}
+ #dashboardView .order-item-quantity{min-width:28px!important;min-height:28px!important}
+}
