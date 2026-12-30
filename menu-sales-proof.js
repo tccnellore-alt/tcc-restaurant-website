@@ -1,0 +1,17 @@
+/* TCC customer-facing product social proof — Best Sellers and TCC Specials. */
+(function(){
+ const API="https://pcxsdypqlavtulidpydn.supabase.co/functions/v1/tcc-orders?action=menu-sales-proof";
+ const KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBjeHNkeXBxbGF2dHVsaWRweWRuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQ2NzM3MjcsImV4cCI6MjExMDI0OTcyN30.RJ6Q8gcGbC-cfX93oG-6Y7-YGpNkUCDzkrDioTHgM_A";
+ const clean=s=>String(s||"").replace(/\s+/g," ").trim();
+ const normalise=s=>clean(s).toLowerCase().replace(/[^a-z0-9]+/g," ").trim();
+ const displayCount=n=>{if(n<10)return n;const steps=[10,15,20,25,30,40,50,100,150,200,250,500,1000,1500,2000,2500,5000];let shown=10;for(const step of steps){if(n>=step)shown=step;else break;}if(n>=5000)shown=Math.floor(n/1000)*1000;return shown;};
+ const style=document.createElement("style");
+ style.textContent='.menu-page .tcc-sales-proof-badge{display:inline-flex!important;align-items:center!important;gap:4px!important;margin:5px 0 0 6px!important;padding:4px 8px!important;border:1px solid rgba(141,115,55,.24)!important;border-radius:999px!important;background:#f6f0df!important;color:#735b2d!important;font:800 9px/1.2 Manrope,Arial,sans-serif!important;white-space:nowrap!important;vertical-align:middle!important}.menu-page .tcc-sales-proof-badge::before{content:"↗";font-size:10px;color:#3d7651}body.menu-text-mode .menu-page .tcc-sales-proof-badge{margin:4px 0 0 0!important;font-size:9px!important}';
+ document.head.append(style);
+ const cards=[...document.querySelectorAll(".menu-page .m-item")];
+ const eligible=cards.filter(card=>card.querySelector("h3 .tcc-bestseller-badge,h3 .tcc-special-badge,h3 [aria-label='TCC Special']")||card.classList.contains("tcc-best-seller-gold-card")||card.classList.contains("tcc-bestseller-card"));
+ if(!eligible.length)return;
+ const keyOf=card=>{const heading=card.querySelector("h3")?.cloneNode(true);heading?.querySelectorAll(".tcc-bestseller-badge,.tcc-special-badge,.tcc-sales-proof-badge,.availability-status,[aria-label='TCC Special']").forEach(el=>el.remove());const name=clean(heading?.textContent),category=clean(card.closest(".menu-group[data-group],.menu-section[data-group]")?.getAttribute("data-group")||"Menu"),legacy=name==="Coleslaw Sandwich"?"Cold Sandwich":name;return normalise(category)+"|"+normalise(legacy);};
+ const apply=async()=>{try{const response=await fetch(API,{headers:{apikey:KEY,Authorization:"Bearer "+KEY}});if(!response.ok)throw new Error("Sales count request failed: "+response.status);const data=await response.json(),counts=new Map((data.products||[]).map(item=>[String(item.product_key||""),Number(item.quantity)||0]));eligible.forEach(card=>{const actual=counts.get(keyOf(card))||0;let badge=card.querySelector(".tcc-sales-proof-badge");if(actual<1){badge?.remove();return;}if(!badge){badge=document.createElement("span");badge.className="tcc-sales-proof-badge";badge.setAttribute("aria-label","Product sales in the last 7 days");card.querySelector("h3")?.append(" ",badge);}badge.textContent=displayCount(actual)+"+ sold · last 7 days";badge.title="Based on completed orders in the last 7 days. Updated every 6 hours.";});}catch(error){console.warn("TCC sales proof unavailable; product cards remain unchanged.",error);}};
+ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",apply,{once:true});else apply();
+})();
