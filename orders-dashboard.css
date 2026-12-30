@@ -1006,3 +1006,82 @@ footer{color:#77837a!important}
 .order-combo-product{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
 .order-combo-product-text{flex:1 1 auto;min-width:0}
 @media(max-width:600px){.order-product-copy,.order-combo-copy{min-height:25px;padding:4px 7px;font-size:9px}}
+
+
+/* New Order Desk polish pass: repair remaining dark-theme leftovers and mobile contrast */
+#dashboardView .analytics-panel,
+#dashboardView .analytics-grid article,
+#dashboardView .ops-panel,
+#dashboardView .ops-metric{
+ background:#fff!important;
+ color:#24352a!important;
+ border:1px solid #dce5dd!important;
+ box-shadow:0 3px 14px rgba(28,49,34,.055)!important;
+}
+#dashboardView .analytics-grid article span,
+#dashboardView .ops-metric small,
+#dashboardView .ops-metric .sub{color:#68766c!important}
+#dashboardView .analytics-grid article strong,
+#dashboardView .ops-metric strong{color:#17452f!important}
+#dashboardView .order-table-highlight,
+#dashboardView .order-table-highlight span,
+#dashboardView .order-table-highlight strong{
+ background:#f6edd8!important;
+ border-color:#c8a85f!important;
+ color:#604817!important;
+ -webkit-text-fill-color:#604817!important;
+ text-shadow:none!important;opacity:1!important;
+}
+#dashboardView .order-product-copy,
+#dashboardView .order-combo-copy{
+ background:#edf4ee!important;
+ color:#245238!important;
+ -webkit-text-fill-color:#245238!important;
+ border:1px solid #bfd3c2!important;
+ opacity:1!important;
+}
+#dashboardView .order-product-copy:hover,
+#dashboardView .order-combo-copy:hover{background:#dfece1!important;color:#17452f!important;-webkit-text-fill-color:#17452f!important}
+#dashboardView .order-card{
+ border-radius:18px!important;
+ border:1px solid #dce4dc!important;
+ box-shadow:0 7px 22px rgba(25,53,34,.065)!important;
+}
+#dashboardView .order-card.delay-red{border-left:4px solid #c94b43!important}
+#dashboardView .order-card.delay-amber{border-left:4px solid #d49a3a!important}
+#dashboardView .order-customer-insights{
+ background:#f5f8f5!important;border:1px solid #dce6dd!important;
+}
+#dashboardView .customer-visit-tile{
+ background:#edf6ef!important;border:1px solid #c9dfce!important;
+}
+#dashboardView .order-type-badge.dine-in,
+#dashboardView .item-fulfillment.fulfillment-dine-in{
+ background:#e7f1e9!important;color:#245238!important;border-color:#bfd4c3!important;
+}
+#dashboardView .order-type-badge.takeaway,
+#dashboardView .item-fulfillment.fulfillment-takeaway{
+ background:#fff2dc!important;color:#765015!important;border-color:#e8d1a3!important;
+}
+#dashboardView .filter.active{background:#174d32!important;color:#fff!important}
+#dashboardView .orders{gap:14px}
+@media(max-width:600px){
+ #dashboardView .desk-main{padding:13px 12px 28px!important}
+ #dashboardView .ops-panel{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important;margin:10px 0 16px!important;padding:0!important;background:transparent!important;border:0!important;box-shadow:none!important}
+ #dashboardView .ops-metric{min-width:0!important;min-height:94px!important;padding:13px!important;border-radius:14px!important}
+ #dashboardView .ops-metric:last-child{grid-column:1/-1}
+ #dashboardView .ops-metric strong{font-size:21px!important;overflow-wrap:anywhere}
+ #dashboardView .stats{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important}
+ #dashboardView .stat-tile{min-width:0!important;min-height:105px!important;padding:12px 10px!important;border-radius:14px!important}
+ #dashboardView .stat-tile span{font-size:11px!important;line-height:1.25}
+ #dashboardView .stat-tile strong{font-size:24px!important}
+ #dashboardView .stat-tile small{font-size:9px!important;line-height:1.35}
+ #dashboardView .order-card{padding:15px!important;border-radius:17px!important}
+ #dashboardView .order-table-highlight{min-width:0!important;width:min(100%,270px)!important;min-height:65px!important;padding:12px 15px!important}
+ #dashboardView .order-table-highlight span,#dashboardView .order-table-highlight strong{color:#604817!important;-webkit-text-fill-color:#604817!important}
+ #dashboardView .order-item-heading{gap:7px!important}
+ #dashboardView .order-product-copy,#dashboardView .order-combo-copy{min-height:29px!important;padding:5px 9px!important;font-size:10px!important}
+ #dashboardView .toolbar{padding:10px!important}
+ #dashboardView .filters{display:flex!important;flex-wrap:wrap!important;gap:7px!important}
+ #dashboardView .filter{padding:9px 11px!important}
+}
