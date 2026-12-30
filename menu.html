@@ -3296,7 +3296,7 @@ body:not(.menu-text-mode) .menu-section .m-item{
         </div>
         <strong>259</strong>
       </article>
-      <article class="m-item tcc-best-seller-gold-card">
+      <article class="m-item tcc-best-seller-gold-card tcc-hot-chocolate-card">
         <div>
           <h3>Hot Chocolate <span class="tcc-bestseller-badge" role="img" aria-label="Best Seller"><span class="tcc-bestseller-crown" aria-hidden="true">♛</span><span class="tcc-bestseller-label">BEST SELLER</span></span></h3>
           <p class="menu-item-description-force"><strong>DARK &amp; CHOCOLATE</strong>Rich, velvety hot chocolate with a deep dark chocolate flavour, served with or without a scoop of ice cream.</p>
@@ -5839,6 +5839,33 @@ body:not(.menu-text-mode) .menu-group .m-photo[src*="potato-cheese-balls"]{
 </style>
 </style>
 
+
+<style id="tcc-hot-chocolate-tasting-note-fix">
+/* Match the Hot Chocolate tasting-note pill to the DAVIDOFF flavour-label treatment. */
+body:not(.menu-text-mode) .menu-section .tcc-hot-chocolate-card>div{
+  display:flex!important;flex-direction:column!important;align-items:stretch!important;
+  text-align:left!important;min-width:0!important;
+}
+body:not(.menu-text-mode) .menu-section .tcc-hot-chocolate-card h3{
+  width:100%!important;text-align:left!important;
+}
+body:not(.menu-text-mode) .menu-section .tcc-hot-chocolate-card p{
+  display:block!important;width:100%!important;min-width:0!important;
+  text-align:left!important;line-height:1.5!important;overflow-wrap:break-word!important;
+}
+body:not(.menu-text-mode) .menu-section .tcc-hot-chocolate-card p strong{
+  display:table!important;width:auto!important;max-width:100%!important;
+  white-space:normal!important;margin:0 0 7px!important;padding:5px 10px!important;
+  border:1px solid rgba(183,154,90,.28)!important;border-radius:999px!important;
+  background:#f8f1e3!important;color:#80632c!important;-webkit-text-fill-color:#80632c!important;
+  opacity:1!important;font:700 11px/1.25 Manrope,Arial,sans-serif!important;text-shadow:none!important;
+}
+@media(max-width:480px){
+  body:not(.menu-text-mode) .menu-section .tcc-hot-chocolate-card>div{padding:12px 12px 7px!important}
+  body:not(.menu-text-mode) .menu-section .tcc-hot-chocolate-card p{font-size:11px!important}
+  body:not(.menu-text-mode) .menu-section .tcc-hot-chocolate-card p strong{font-size:10px!important;margin-bottom:6px!important}
+}
+</style>
 </body>
 </html>
 
