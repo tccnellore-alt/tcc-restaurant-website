@@ -5939,6 +5939,21 @@ body.menu-text-mode .tcc-new-arrival-card>strong{
   background:#d8eafa!important;color:#0a2b4c!important;border:1px solid #9fc5e8!important;
 }
 </style>
+<style id="tcc-new-arrival-title-visibility-fix">
+/* Keep the product name clearly visible below the full-width New Launch plaque. */
+body:not(.menu-text-mode) .menu-section .tcc-new-arrival-card h3,
+body:not(.menu-text-mode) .menu-group .tcc-new-arrival-card h3{
+  position:relative!important;display:block!important;visibility:visible!important;opacity:1!important;
+  min-height:0!important;padding-top:35px!important;margin:0!important;
+  color:#f3f8ff!important;-webkit-text-fill-color:#f3f8ff!important;
+  font-size:13px!important;line-height:1.35!important;
+}
+body:not(.menu-text-mode) .menu-section .tcc-new-arrival-card .tcc-new-arrival-badge,
+body:not(.menu-text-mode) .menu-group .tcc-new-arrival-card .tcc-new-arrival-badge{
+  top:0!important;left:0!important;right:0!important;
+}
+body.menu-text-mode .tcc-new-arrival-card h3{display:block!important;visibility:visible!important;opacity:1!important}
+</style>
 </body>
 </html>
 
