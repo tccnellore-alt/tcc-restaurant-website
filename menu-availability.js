@@ -13,7 +13,7 @@
   function nameOf(card) {
     const heading = card.querySelector("h3");
     const clone = heading?.cloneNode(true);
-    clone?.querySelectorAll(".tcc-bestseller-badge,.tcc-new-arrival-badge,.tcc-special-badge,.food-badge,.availability-status,[aria-label='TCC Special'],[class*='bestseller'],[class*='best-seller']").forEach(node => node.remove());
+    clone?.querySelectorAll(".tcc-bestseller-badge,.tcc-new-arrival-badge,.tcc-special-badge,.tcc-sales-proof-badge,.food-badge,.availability-status,[aria-label='TCC Special'],[class*='bestseller'],[class*='best-seller']").forEach(node => node.remove());
     return clean(clone?.textContent || heading?.textContent);
   }
 
