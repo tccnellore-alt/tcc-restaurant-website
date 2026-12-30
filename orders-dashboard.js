@@ -92,7 +92,11 @@ function applyDeskTheme(theme){
  const classic=theme==="classic";
  document.body.classList.toggle("tcc-classic-theme",classic);
  const button=$("#deskThemeToggle");
- if(button){button.setAttribute("aria-pressed",String(classic));button.textContent=classic?"◐ Light Premium":"◐ Classic Green";button.title=classic?"Switch to Light Premium":"Switch to Classic Green";}
+ if(button){
+  button.setAttribute("aria-checked",String(classic));
+  button.classList.toggle("is-green",classic);
+  button.title=classic?"Classic Green is active. Switch to Light Premium.":"Light Premium is active. Switch to Classic Green.";
+ }
 }
 applyDeskTheme(localStorage.getItem(DESK_THEME_KEY)||"light");
 $("#deskThemeToggle")?.addEventListener("click",()=>{
