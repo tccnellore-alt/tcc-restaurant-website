@@ -3340,7 +3340,7 @@ body:not(.menu-text-mode) .menu-section .m-item{
       </article>
       <article class="m-item tcc-new-arrival-card">
         <div>
-          <h3>Biscoff Latte <span class="tcc-new-arrival-badge" role="img" aria-label="New Arrival">✦ NEW ARRIVAL</span></h3>
+          <h3>Biscoff Latte <span class="tcc-new-arrival-badge" role="img" aria-label="New Launch">✦ NEW LAUNCH ✦</span></h3>
           <p>Espresso and steamed milk blended with the rich, caramelised taste of Biscoff.</p>
           
         </div>
@@ -5868,34 +5868,75 @@ body:not(.menu-text-mode) .menu-section .tcc-hot-chocolate-card p strong{
 </style>
 
 <style id="tcc-new-arrival-biscoff-card">
-/* New Arrival plaque: premium metallic treatment like Best Seller, with its own burgundy identity. */
+/* Midnight-blue New Launch identity — full product card treatment, Biscoff Latte only. */
 body:not(.menu-text-mode) .menu-section .m-item.tcc-new-arrival-card,
 body:not(.menu-text-mode) .menu-group .m-item.tcc-new-arrival-card{
-  border-color:#b79a5a!important;
-  outline:0!important;
-  background:inherit!important;
-  box-shadow:inherit!important;
+  position:relative!important;
+  background:linear-gradient(145deg,#071b35 0%,#0b2c50 54%,#102f52 100%)!important;
+  border:1.5px solid #9fc5e8!important;
+  box-shadow:inset 0 0 0 1px rgba(224,242,255,.16),0 0 0 1px rgba(80,151,209,.42),0 12px 28px rgba(4,27,54,.25)!important;
+}
+body:not(.menu-text-mode) .tcc-new-arrival-card .m-item-info,
+body:not(.menu-text-mode) .tcc-new-arrival-card>div:not(.m-photo-wrap){
+  position:relative!important;
+  background:linear-gradient(145deg,#071b35 0%,#0b2c50 54%,#102f52 100%)!important;
+}
+body:not(.menu-text-mode) .tcc-new-arrival-card .m-item-info:after,
+body:not(.menu-text-mode) .tcc-new-arrival-card>div:not(.m-photo-wrap):after{
+  content:"✦  ✧  ✦"!important;display:block!important;
+  margin-top:10px!important;text-align:right!important;
+  color:rgba(167,211,246,.58)!important;font:12px/1 Arial,sans-serif!important;
+  letter-spacing:7px!important;pointer-events:none!important;
+}
+body:not(.menu-text-mode) .tcc-new-arrival-card h3{
+  color:#f3f8ff!important;-webkit-text-fill-color:#f3f8ff!important;
+  text-shadow:0 1px 3px rgba(0,0,0,.24)!important;
+}
+body:not(.menu-text-mode) .tcc-new-arrival-card p{
+  color:#c7d9eb!important;-webkit-text-fill-color:#c7d9eb!important;
 }
 body:not(.menu-text-mode) .menu-section .tcc-new-arrival-card .tcc-new-arrival-badge,
 body:not(.menu-text-mode) .menu-group .tcc-new-arrival-card .tcc-new-arrival-badge{
   position:absolute!important;top:0!important;left:0!important;right:0!important;z-index:24!important;
-  display:flex!important;align-items:center!important;justify-content:center!important;gap:7px!important;
-  box-sizing:border-box!important;width:100%!important;margin:0!important;padding:7px 10px!important;
-  border:1px solid rgba(255,246,218,.82)!important;
-  border-bottom:1px solid #9b7536!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;gap:8px!important;
+  box-sizing:border-box!important;width:100%!important;margin:0!important;padding:8px 10px!important;
+  border:1px solid rgba(232,246,255,.92)!important;border-bottom:1px solid #8db8dc!important;
   border-radius:16px 16px 0 0!important;
-  background:linear-gradient(90deg,#b79a5a 0%,#f0d99a 48%,#b79a5a 100%)!important;
-  color:#762633!important;-webkit-text-fill-color:#762633!important;
-  box-shadow:0 3px 12px rgba(0,0,0,.16),inset 0 1px 0 rgba(255,250,225,.65)!important;
-  font:800 10px/1.2 Manrope,Arial,sans-serif!important;letter-spacing:.16em!important;
+  background:linear-gradient(90deg,#d8eafa 0%,#f4f9ff 48%,#c4def4 100%)!important;
+  color:#0a2b4c!important;-webkit-text-fill-color:#0a2b4c!important;
+  box-shadow:0 3px 12px rgba(0,0,0,.2),inset 0 1px 0 #fff!important;
+  font:900 10px/1.2 Manrope,Arial,sans-serif!important;letter-spacing:.17em!important;
   text-transform:uppercase!important;white-space:nowrap!important;
 }
+body:not(.menu-text-mode) .tcc-new-arrival-card>strong{
+  background:linear-gradient(135deg,#d9ecfb,#a9d0ef)!important;
+  border:1px solid #eff8ff!important;
+  color:#082b4d!important;-webkit-text-fill-color:#082b4d!important;
+  box-shadow:0 3px 10px rgba(0,0,0,.16)!important;
+}
+body:not(.menu-text-mode) .tcc-new-arrival-card .tcc-wish-add{
+  background:#dceeff!important;color:#0a2b4c!important;
+  -webkit-text-fill-color:#0a2b4c!important;border:1px solid #a7cce9!important;
+}
+body:not(.menu-text-mode) .tcc-new-arrival-card .m-photo-wrap,
+body:not(.menu-text-mode) .tcc-new-arrival-card .m-photo-placeholder{
+  background:linear-gradient(135deg,#0b2c50,#071b35)!important;
+}
+body:not(.menu-text-mode) .tcc-new-arrival-card .m-photo-placeholder{color:#eff8ff!important}
+body:not(.menu-text-mode) .tcc-new-arrival-card .m-photo-placeholder small{color:#bfd8ed!important}
+body.menu-text-mode .tcc-new-arrival-card{
+  background:#0b2c50!important;border:1px solid #9fc5e8!important;
+}
+body.menu-text-mode .tcc-new-arrival-card h3,
+body.menu-text-mode .tcc-new-arrival-card p{color:#f3f8ff!important}
 body.menu-text-mode .tcc-new-arrival-card .tcc-new-arrival-badge{
   display:inline-flex!important;position:static!important;width:auto!important;margin-left:6px!important;
-  padding:4px 7px!important;border:1px solid #d9b66d!important;border-radius:999px!important;
-  background:linear-gradient(90deg,#b79a5a,#f0d99a,#b79a5a)!important;
-  color:#762633!important;-webkit-text-fill-color:#762633!important;
-  font-size:8px!important;letter-spacing:.04em!important;
+  padding:4px 7px!important;border:1px solid #9fc5e8!important;border-radius:999px!important;
+  background:#d8eafa!important;color:#0a2b4c!important;-webkit-text-fill-color:#0a2b4c!important;
+  font-size:8px!important;letter-spacing:.06em!important;
+}
+body.menu-text-mode .tcc-new-arrival-card>strong{
+  background:#d8eafa!important;color:#0a2b4c!important;border:1px solid #9fc5e8!important;
 }
 </style>
 </body>
