@@ -13,6 +13,7 @@ const sessionCache=new Map<string,{validUntil:number,expiresAt:number}>();
 const configCache=new Map<string,{expiresAt:number,value:any}>();
 const configInFlight=new Map<string,Promise<any>>();
 const tableQrResolveCache=new Map<string,{expiresAt:number,table_number:string}>();
+let menuSalesProofCache:{expiresAt:number,payload:any}|null=null;
 const cachedConfig=async(key:string,ttlMs:number,path:string)=>{const now=Date.now(),cached=configCache.get(key);if(cached&&cached.expiresAt>now)return cached.value;const pending=configInFlight.get(key);if(pending)return pending;const request=db(path);configInFlight.set(key,request);try{const value=await request;if(configInFlight.get(key)===request){if(configCache.size>=100){for(const [k,v] of configCache)if(v.expiresAt<=now)configCache.delete(k);if(configCache.size>=100)configCache.delete(configCache.keys().next().value!);}configCache.set(key,{expiresAt:Date.now()+ttlMs,value});}return value;}finally{if(configInFlight.get(key)===request)configInFlight.delete(key);}};
 const invalidateConfig=(key:string)=>{configCache.delete(key);configInFlight.delete(key);};
 
@@ -55,6 +56,28 @@ if(req.method==="GET"&&action==="table-assistance-status"){
  const tableNumber=String(qrRows[0].table_number||"").trim().toUpperCase();
  const rows=await db("tcc_table_assistance_requests?table_number=eq."+encodeURIComponent(tableNumber)+"&status=eq.pending&select=id,table_number,request_type,status,created_at&order=created_at.desc&limit=10");
  return json({requests:rows||[]});
+}
+if(req.method==="GET"&&action==="menu-sales-proof"){
+ const now=Date.now();
+ if(menuSalesProofCache&&menuSalesProofCache.expiresAt>now)return new Response(JSON.stringify(menuSalesProofCache.payload),{headers:{...corsHeaders,"Cache-Control":"public, max-age=21600, s-maxage=21600"}});
+ const since=new Date(now-7*24*60*60*1000).toISOString(),orders:any[]=[];
+ for(let offset=0;offset<20000;offset+=1000){
+  const page=await db("tcc_orders?status=eq.completed&archived_at=is.null&created_at=gte."+encodeURIComponent(since)+"&select=items&order=created_at.asc&limit=1000&offset="+offset);
+  if(!Array.isArray(page)||!page.length)break;
+  orders.push(...page);
+  if(page.length<1000)break;
+ }
+ const totals=new Map<string,number>(),normalise=(value:string)=>String(value||"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim();
+ for(const order of orders)for(const item of Array.isArray(order.items)?order.items:[]){
+  if(String(item?.item_status||"").toLowerCase()==="cancelled")continue;
+  const category=normalise(String(item?.category||"Menu")),name=normalise(String(item?.name||""));
+  if(!name)continue;
+  const raw=Number(item?.quantity),quantity=Number.isFinite(raw)&&raw>0?raw:1,key=category+"|"+name;
+  totals.set(key,(totals.get(key)||0)+quantity);
+ }
+ const payload={period_days:7,generated_at:new Date(now).toISOString(),refresh_after:new Date(now+6*60*60*1000).toISOString(),products:[...totals].map(([product_key,quantity])=>({product_key,quantity}))};
+ menuSalesProofCache={expiresAt:now+6*60*60*1000,payload};
+ return new Response(JSON.stringify(payload),{headers:{...corsHeaders,"Cache-Control":"public, max-age=21600, s-maxage=21600"}});
 }
 if(req.method==="GET"&&action==="menu-availability"){const rows=await cachedConfig("menu-availability",10000,"tcc_menu_item_overrides?select=product_key,availability");return json({overrides:(rows||[]).map((r:any)=>({product_key:r.product_key,availability:r.availability,}))});}
 if(!(await session(req)))return json({error:"Please log in again."},401);
