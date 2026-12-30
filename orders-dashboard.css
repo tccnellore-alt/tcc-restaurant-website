@@ -1448,3 +1448,49 @@ body.tcc-classic-theme .glance-grid span,
 body.tcc-classic-theme .today-glance span{color:#b4c4b3!important}
 body.tcc-classic-theme .order-card .order-item{color:#e8f0e6!important}
 body.tcc-classic-theme .order-card .order-item .order-item-description{color:#e8f0e6!important}
+
+
+/* High-specificity override: dark theme must win over #dashboardView light-card rules. */
+body.tcc-classic-theme #dashboardView .order-customer-insights,
+body.tcc-classic-theme #dashboardView .customer-visit-row .order-customer-insights{
+ background:linear-gradient(145deg,#203629 0%,#182c20 100%)!important;
+ border:1px solid #49664d!important;color:#edf4eb!important;
+}
+body.tcc-classic-theme #dashboardView .order-customer-insights *,
+body.tcc-classic-theme #dashboardView .order-customer-insights strong,
+body.tcc-classic-theme #dashboardView .order-customer-insights span,
+body.tcc-classic-theme #dashboardView .order-customer-insights small{
+ color:#edf4eb!important;-webkit-text-fill-color:#edf4eb!important;opacity:1!important;
+}
+body.tcc-classic-theme #dashboardView .order-customer-insights small{color:#b9cbb8!important;-webkit-text-fill-color:#b9cbb8!important}
+body.tcc-classic-theme #dashboardView .customer-visit-row .customer-visit-tile,
+body.tcc-classic-theme #dashboardView .customer-visit-tile.new{
+ background:linear-gradient(145deg,#21432d 0%,#183322 100%)!important;
+ border:1px solid #527b58!important;color:#e6f2e2!important;
+}
+body.tcc-classic-theme #dashboardView .customer-visit-tile.returning{
+ background:linear-gradient(145deg,#403722 0%,#2d281b 100%)!important;
+ border:1px solid #927b47!important;color:#f1dfb5!important;
+}
+body.tcc-classic-theme #dashboardView .customer-visit-tile *,
+body.tcc-classic-theme #dashboardView .customer-visit-tile .customer-visit-label,
+body.tcc-classic-theme #dashboardView .customer-visit-tile .customer-visit-number{
+ color:inherit!important;-webkit-text-fill-color:currentColor!important;opacity:1!important;
+}
+body.tcc-classic-theme #dashboardView .customer-visit-icon{
+ background:rgba(225,240,220,.14)!important;color:#e7f2e3!important;
+}
+body.tcc-classic-theme #dashboardView .stats .stat-tile,
+body.tcc-classic-theme #dashboardView .stat-tile{
+ background:linear-gradient(145deg,#203629 0%,#172b1f 100%)!important;
+ border:1px solid #3d5b43!important;color:#e7f0e5!important;
+ box-shadow:0 4px 12px rgba(0,0,0,.16)!important;
+}
+body.tcc-classic-theme #dashboardView .stat-tile *,
+body.tcc-classic-theme #dashboardView .stat-tile span,
+body.tcc-classic-theme #dashboardView .stat-tile small{
+ color:#b9cbb8!important;-webkit-text-fill-color:#b9cbb8!important;opacity:1!important;
+}
+body.tcc-classic-theme #dashboardView .stat-tile strong{
+ color:#f0e4c2!important;-webkit-text-fill-color:#f0e4c2!important;
+}
