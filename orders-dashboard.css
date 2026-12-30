@@ -1268,3 +1268,137 @@ footer{color:#77837a!important}
   min-height:24px!important;padding:3px 7px!important;font-size:10px!important;
  }
 }
+
+
+/* Classic Green theme switch — scoped to the Order Desk page only. */
+body.tcc-classic-theme{
+ color-scheme:dark!important;background:#0b1712!important;color:#eaf1e9!important;
+}
+body.tcc-classic-theme .dashboard,
+body.tcc-classic-theme .desk-main{background:transparent!important;color:#eaf1e9!important}
+body.tcc-classic-theme .desk-sidebar{
+ background:linear-gradient(180deg,#10251a 0%,#0b1b13 100%)!important;
+ border-right:1px solid rgba(177,205,180,.15)!important;
+}
+body.tcc-classic-theme .sidebar-brand strong,
+body.tcc-classic-theme .sidebar-caption,
+body.tcc-classic-theme .sidebar-live{color:#d9e6d9!important}
+body.tcc-classic-theme .topbar{border-color:rgba(177,205,180,.14)!important}
+body.tcc-classic-theme .topbar h1,
+body.tcc-classic-theme .topbar .eyebrow{color:#e8efdf!important}
+body.tcc-classic-theme .topbar .muted{color:#a6b6a7!important}
+body.tcc-classic-theme .live-status{background:#1b3525!important;border-color:#3c6545!important;color:#d7e8d5!important}
+body.tcc-classic-theme .quiet,
+body.tcc-classic-theme .topbar-actions .quiet{
+ background:#203629!important;border:1px solid #3a5440!important;color:#e3ede1!important;
+}
+body.tcc-classic-theme #billAssistancePanel,
+body.tcc-classic-theme .assistance-panel,
+body.tcc-classic-theme .toolbar,
+body.tcc-classic-theme .quick-search,
+body.tcc-classic-theme .date-filter-panel,
+body.tcc-classic-theme .advanced-filters,
+body.tcc-classic-theme .filter-panel{
+ background:linear-gradient(145deg,rgba(24,43,33,.97),rgba(16,31,24,.97))!important;
+ border-color:rgba(173,205,177,.17)!important;color:#e6efe5!important;
+}
+body.tcc-classic-theme #billAssistancePanel h2,
+body.tcc-classic-theme .assistance-heading h2,
+body.tcc-classic-theme #billAssistancePanel p,
+body.tcc-classic-theme .assistance-heading p{color:#dce8db!important}
+body.tcc-classic-theme .bill-request-card,
+body.tcc-classic-theme .assistance-card{
+ background:#203629!important;border-color:#3a5440!important;color:#e3ede1!important;
+}
+body.tcc-classic-theme .bill-request-card strong,
+body.tcc-classic-theme .assistance-card strong{color:#e8f1e6!important}
+body.tcc-classic-theme .bill-request-card span,
+body.tcc-classic-theme .assistance-card span{color:#a8b9a9!important}
+body.tcc-classic-theme .stats .stat-tile{
+ background:linear-gradient(145deg,#1a3022,#14261b)!important;border-color:#3a5540!important;
+}
+body.tcc-classic-theme .stat-tile span{color:#c3d5c3!important}
+body.tcc-classic-theme .stat-tile strong{color:#f0e6c9!important}
+body.tcc-classic-theme .stat-tile small{color:#9eafa0!important}
+body.tcc-classic-theme .workflow-stages .stage-new.selected{background:linear-gradient(135deg,#315b3c,#1e3d29)!important;border-color:#8ba77c!important}
+body.tcc-classic-theme .workflow-stages .stage-preparing.selected{background:#263d30!important;border-color:#78977a!important}
+body.tcc-classic-theme .workflow-stages .stage-finished.selected{background:#3c3524!important;border-color:#a88c50!important}
+body.tcc-classic-theme .filter,
+body.tcc-classic-theme .date-range-chip,
+body.tcc-classic-theme .order-view-tab{
+ background:#1c3224!important;border:1px solid #405a44!important;color:#d7e5d6!important;
+}
+body.tcc-classic-theme .filter.active,
+body.tcc-classic-theme .date-range-chip.active{background:#b99b5d!important;color:#152116!important}
+body.tcc-classic-theme .filter-row label,
+body.tcc-classic-theme .date-control,
+body.tcc-classic-theme .quick-search label{color:#c4d5c5!important}
+body.tcc-classic-theme .filter-row select,
+body.tcc-classic-theme .filter-row input,
+body.tcc-classic-theme .date-control select,
+body.tcc-classic-theme .date-control input,
+body.tcc-classic-theme .quick-search input{
+ background:#0e1c15!important;color:#edf3ed!important;border-color:#405b45!important;
+}
+body.tcc-classic-theme .order-card{
+ background:linear-gradient(150deg,#192e21 0%,#12251a 100%)!important;
+ border-color:#38513d!important;box-shadow:0 12px 30px rgba(0,0,0,.22)!important;
+}
+body.tcc-classic-theme .order-card.delay-amber{border-left-color:#d4a34f!important}
+body.tcc-classic-theme .order-card.delay-red{border-left-color:#d36b60!important}
+body.tcc-classic-theme .order-ref,
+body.tcc-classic-theme .order-total,
+body.tcc-classic-theme .order-item-name{color:#e8f0e6!important}
+body.tcc-classic-theme .order-time,
+body.tcc-classic-theme .order-meta,
+body.tcc-classic-theme .order-item,
+body.tcc-classic-theme .order-item small{color:#b1c0b1!important}
+body.tcc-classic-theme .order-items{border-color:#3a5140!important}
+body.tcc-classic-theme .order-item{
+ background:linear-gradient(145deg,#203629,#182c20)!important;
+ border-color:#3a5440!important;border-left-color:#527b58!important;
+}
+body.tcc-classic-theme .order-item-quantity-number{background:#244b35!important;border-color:#527b58!important;color:#d7ead5!important}
+body.tcc-classic-theme .order-item-quantity-times{color:#b1c0b1!important}
+body.tcc-classic-theme .order-product-copy,
+body.tcc-classic-theme .order-combo-copy{
+ background:rgba(226,207,160,.13)!important;border-color:rgba(207,185,126,.55)!important;
+ color:#f1dfb7!important;-webkit-text-fill-color:#f1dfb7!important;
+}
+body.tcc-classic-theme .order-product-copy.is-copied,
+body.tcc-classic-theme .order-combo-copy.is-copied{background:#dcebdc!important;color:#17432b!important;-webkit-text-fill-color:#17432b!important}
+body.tcc-classic-theme .order-item .item-addons,
+body.tcc-classic-theme .order-combo-products{background:#3a3020!important;border-color:#8e713b!important;color:#f2d69d!important}
+body.tcc-classic-theme .order-item .item-fulfillment{background:#1e3b2a!important;border-color:#527b58!important;color:#c9e8c8!important}
+body.tcc-classic-theme .order-item .item-note{background:#482925!important;border-color:#8c5148!important;color:#f0b7ad!important}
+body.tcc-classic-theme .order-table-highlight,
+body.tcc-classic-theme .order-table-highlight span,
+body.tcc-classic-theme .order-table-highlight strong{background:#3a3322!important;border-color:#b99b5d!important;color:#f0dfb2!important;-webkit-text-fill-color:#f0dfb2!important}
+body.tcc-classic-theme .order-customer-insights{background:#1b3325!important;border-color:#49634a!important;color:#e2eee0!important}
+body.tcc-classic-theme .customer-visit-tile{background:linear-gradient(135deg,#1d3b29,#173022)!important;border-color:#45684b!important;color:#cde5ca!important}
+body.tcc-classic-theme .continuation-badge{background:#263d2d!important;border-color:#49634a!important;color:#d6e7d3!important}
+body.tcc-classic-theme .continuation-info{background:#1b2d43!important;border-color:#3d5a7d!important;color:#c9dcf1!important}
+body.tcc-classic-theme .status-preparing,
+body.tcc-classic-theme .status-accepted{background:#243b50!important;color:#b8d5f0!important}
+body.tcc-classic-theme .status-ready,
+body.tcc-classic-theme .status-completed{background:#244331!important;color:#bfe2c2!important}
+body.tcc-classic-theme .status-cancelled,
+body.tcc-classic-theme .status-rejected{background:#482925!important;color:#f0b7ad!important}
+body.tcc-classic-theme .action{background:#263d2e!important;color:#dce9dc!important;border-color:#405b45!important}
+body.tcc-classic-theme .action.primary-action,
+body.tcc-classic-theme .bill-request-attend{background:#b99b5d!important;color:#142116!important}
+body.tcc-classic-theme .ops-panel,
+body.tcc-classic-theme .ops-metric,
+body.tcc-classic-theme .analytics-grid article{
+ background:#203629!important;border-color:#3a5440!important;color:#e3ede1!important;
+}
+body.tcc-classic-theme .ops-metric strong,
+body.tcc-classic-theme .analytics-grid strong{color:#e8d9ad!important}
+body.tcc-classic-theme .ops-metric small,
+body.tcc-classic-theme .analytics-grid span{color:#a7b8a8!important}
+body.tcc-classic-theme .empty,
+body.tcc-classic-theme .assistance-empty{background:#17291e!important;border-color:#405a44!important;color:#a9baaa!important}
+body.tcc-classic-theme .results-summary,
+body.tcc-classic-theme footer{color:#a9baaa!important}
+body.tcc-classic-theme .theme-toggle{background:#b99b5d!important;color:#142116!important;border-color:#d3b975!important}
+body.tcc-classic-theme .new-order-alert{background:#b99b5d!important;color:#142116!important}
