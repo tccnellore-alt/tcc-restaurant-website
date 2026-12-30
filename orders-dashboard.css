@@ -1611,3 +1611,34 @@ body:has(#loginView:not([hidden])) .login-card .error{min-height:18px;margin:0;c
  body:has(#loginView:not([hidden])) .login-card .primary,
  body:has(#loginView:not([hidden])) .login-card input{transition:none}
 }
+
+/* Clear two-position theme switch for Order Desk */
+#deskThemeToggle.theme-toggle{
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:9px!important;
+ min-height:42px!important;padding:7px 12px!important;border-radius:999px!important;
+ border:1px solid #d7dcd6!important;background:#f8faf7!important;color:#234331!important;
+ font:700 12px/1.1 inherit!important;cursor:pointer!important;white-space:nowrap!important;
+ box-shadow:0 2px 8px rgba(20,45,30,.08)!important;
+}
+#deskThemeToggle .theme-mode-label{opacity:.58;transition:opacity .18s ease,color .18s ease}
+#deskThemeToggle:not(.is-green) .theme-light-label,
+#deskThemeToggle.is-green .theme-green-label{opacity:1;color:#174b31}
+#deskThemeToggle .theme-switch-track{
+ position:relative;display:inline-flex;align-items:center;width:42px;height:24px;flex:0 0 42px;
+ padding:3px;border-radius:999px;background:#b9c6bb;border:1px solid #aab8ac;
+ transition:background .2s ease,border-color .2s ease;
+}
+#deskThemeToggle .theme-switch-thumb{
+ display:block;width:16px;height:16px;border-radius:50%;background:#fff;
+ box-shadow:0 1px 4px rgba(0,0,0,.24);transform:translateX(0);transition:transform .2s ease;
+}
+#deskThemeToggle.is-green .theme-switch-track{background:#17603d;border-color:#397c58}
+#deskThemeToggle.is-green .theme-switch-thumb{transform:translateX(18px)}
+#deskThemeToggle:focus-visible{outline:3px solid #c7a967!important;outline-offset:3px!important}
+body.tcc-classic-theme #deskThemeToggle.theme-toggle{
+ background:#183526!important;border-color:#55735d!important;color:#e8f1e7!important;
+}
+body.tcc-classic-theme #deskThemeToggle.is-green .theme-green-label{color:#f4e8c8!important}
+@media(max-width:640px){
+ #deskThemeToggle.theme-toggle{min-height:40px!important;padding:6px 10px!important;gap:7px!important}
+}
