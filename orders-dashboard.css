@@ -1402,3 +1402,49 @@ body.tcc-classic-theme .results-summary,
 body.tcc-classic-theme footer{color:#a9baaa!important}
 body.tcc-classic-theme .theme-toggle{background:#b99b5d!important;color:#142116!important;border-color:#d3b975!important}
 body.tcc-classic-theme .new-order-alert{background:#b99b5d!important;color:#142116!important}
+
+/* Classic theme contrast repair for customer tiles, quantities and compact metrics. */
+body.tcc-classic-theme .order-customer-insights{
+ background:linear-gradient(145deg,#203629,#182c20)!important;
+ border-color:#456047!important;color:#e5eee3!important;
+}
+body.tcc-classic-theme .order-customer-insights .order-customer-name,
+body.tcc-classic-theme .order-customer-insights .order-customer-phone,
+body.tcc-classic-theme .order-customer-insights small{
+ color:#e5eee3!important;-webkit-text-fill-color:#e5eee3!important;
+}
+body.tcc-classic-theme .customer-visit-tile,
+body.tcc-classic-theme .customer-visit-tile.new{
+ background:linear-gradient(135deg,#1d3b29,#173022)!important;
+ border-color:#45684b!important;color:#dcebd9!important;
+}
+body.tcc-classic-theme .customer-visit-tile.returning{
+ background:linear-gradient(135deg,#3b3322,#2e291c)!important;
+ border-color:#8d7542!important;color:#e7d3a1!important;
+}
+body.tcc-classic-theme .customer-visit-icon{background:rgba(190,220,190,.13)!important;color:#dcebd9!important}
+body.tcc-classic-theme .customer-visit-label,
+body.tcc-classic-theme .customer-visit-number{color:inherit!important;-webkit-text-fill-color:currentColor!important}
+body.tcc-classic-theme .order-item-quantity-number{
+ background:hsl(var(--quantity-hue,145) 35% 24%)!important;
+ border-color:hsl(var(--quantity-hue,145) 35% 48%)!important;
+ color:#f0f5ed!important;-webkit-text-fill-color:#f0f5ed!important;
+}
+body.tcc-classic-theme .order-item-quantity-times{color:#aebdad!important}
+body.tcc-classic-theme .ops-panel .ops-metric,
+body.tcc-classic-theme .analytics-grid article,
+body.tcc-classic-theme .glance-grid article,
+body.tcc-classic-theme .today-glance article{
+ background:linear-gradient(145deg,#203629,#182c20)!important;
+ border-color:#3a5440!important;color:#e3ede1!important;
+}
+body.tcc-classic-theme .ops-panel .ops-metric strong,
+body.tcc-classic-theme .analytics-grid strong,
+body.tcc-classic-theme .glance-grid strong,
+body.tcc-classic-theme .today-glance strong{color:#e8d9ad!important}
+body.tcc-classic-theme .ops-panel .ops-metric small,
+body.tcc-classic-theme .analytics-grid span,
+body.tcc-classic-theme .glance-grid span,
+body.tcc-classic-theme .today-glance span{color:#b4c4b3!important}
+body.tcc-classic-theme .order-card .order-item{color:#e8f0e6!important}
+body.tcc-classic-theme .order-card .order-item .order-item-description{color:#e8f0e6!important}
