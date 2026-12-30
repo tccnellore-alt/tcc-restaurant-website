@@ -1494,3 +1494,120 @@ body.tcc-classic-theme #dashboardView .stat-tile small{
 body.tcc-classic-theme #dashboardView .stat-tile strong{
  color:#f0e4c2!important;-webkit-text-fill-color:#f0e4c2!important;
 }
+
+
+/* Premium sign-in experience — scoped to the login screen only. */
+body:has(#loginView:not([hidden])){
+ min-height:100svh;
+ display:grid;
+ place-items:center;
+ padding:clamp(16px,4vw,42px);
+ overflow-x:hidden;
+ background:
+  radial-gradient(ellipse at 12% 12%,rgba(194,164,99,.18),transparent 32%),
+  radial-gradient(ellipse at 88% 82%,rgba(72,112,76,.25),transparent 34%),
+  linear-gradient(135deg,#09291c 0%,#103b29 48%,#071e15 100%);
+ color:#203b2c;
+}
+body:has(#loginView:not([hidden]))::before,
+body:has(#loginView:not([hidden]))::after{
+ content:"";
+ position:fixed;
+ z-index:0;
+ pointer-events:none;
+ border:1px solid rgba(222,199,145,.13);
+ border-radius:50%;
+}
+body:has(#loginView:not([hidden]))::before{
+ width:min(68vw,620px);aspect-ratio:1;left:-22vw;top:-28vw;
+ box-shadow:0 0 0 34px rgba(222,199,145,.025),0 0 0 70px rgba(222,199,145,.02);
+}
+body:has(#loginView:not([hidden]))::after{
+ width:min(54vw,500px);aspect-ratio:1;right:-19vw;bottom:-25vw;
+ box-shadow:0 0 0 30px rgba(222,199,145,.025),0 0 0 62px rgba(222,199,145,.02);
+}
+body:has(#loginView:not([hidden])) .shell{
+ position:relative;z-index:1;
+ width:min(100%,460px);
+ margin:0;
+ padding:0;
+}
+body:has(#loginView:not([hidden])) .login-card{
+ position:relative;
+ width:100%;
+ margin:0;
+ padding:clamp(28px,6vw,46px);
+ overflow:hidden;
+ border:1px solid rgba(255,255,255,.7);
+ border-radius:26px;
+ background:linear-gradient(155deg,#fffdf8 0%,#f8f5eb 100%);
+ box-shadow:0 28px 90px rgba(0,0,0,.3),inset 0 1px 0 #fff;
+}
+body:has(#loginView:not([hidden])) .login-card::before{
+ content:"";
+ position:absolute;right:-62px;top:-72px;width:190px;height:190px;
+ border:1px solid rgba(183,154,90,.2);border-radius:50%;
+ box-shadow:0 0 0 18px rgba(183,154,90,.045),0 0 0 38px rgba(183,154,90,.035);
+ pointer-events:none;
+}
+body:has(#loginView:not([hidden])) .brand-mark{
+ position:relative;z-index:1;
+ width:62px;height:62px;border-radius:19px;
+ background:linear-gradient(145deg,#1c5639,#0d3423);
+ box-shadow:0 8px 20px rgba(15,58,37,.2);
+ font-size:20px;letter-spacing:.02em;
+}
+body:has(#loginView:not([hidden])) .eyebrow{
+ position:relative;z-index:1;
+ margin:20px 0 9px;color:#987c43;
+ font-size:10px;letter-spacing:.2em;
+}
+body:has(#loginView:not([hidden])) .login-card h1{
+ position:relative;z-index:1;
+ font-size:clamp(34px,7vw,42px);line-height:1.08;
+ letter-spacing:-.035em;color:#143d29;
+}
+body:has(#loginView:not([hidden])) .login-card>.muted{
+ position:relative;z-index:1;margin:12px 0 0;
+ color:#69746b;font-size:14px;line-height:1.55;
+}
+body:has(#loginView:not([hidden])) .login-card form{
+ position:relative;z-index:1;gap:10px;margin-top:28px;
+}
+body:has(#loginView:not([hidden])) .login-card label{
+ margin:8px 0 1px;color:#244a34;font-size:12px;font-weight:800;letter-spacing:.025em;
+}
+body:has(#loginView:not([hidden])) .login-card input{
+ height:54px;padding:0 16px;
+ border:1px solid #d8d2c2;border-radius:12px;
+ background:#fffefa;color:#1c3325;font-size:15px;
+ box-shadow:inset 0 1px 2px rgba(34,48,36,.025);
+ transition:border-color .18s ease,box-shadow .18s ease,background .18s ease;
+}
+body:has(#loginView:not([hidden])) .login-card input:focus{
+ outline:none;border-color:#9d8958;background:#fff;
+ box-shadow:0 0 0 4px rgba(183,154,90,.16);
+}
+body:has(#loginView:not([hidden])) .login-card input::placeholder{color:#9a9d95}
+body:has(#loginView:not([hidden])) .login-card .primary{
+ min-height:54px;margin-top:14px;border-radius:12px;
+ background:linear-gradient(135deg,#1b5839,#0e3926);
+ color:#fff;font-size:15px;font-weight:800;letter-spacing:.025em;
+ box-shadow:0 9px 20px rgba(15,58,37,.2);
+ transition:transform .18s ease,box-shadow .18s ease,filter .18s ease;
+}
+body:has(#loginView:not([hidden])) .login-card .primary:hover{
+ transform:translateY(-1px);filter:brightness(1.06);
+ box-shadow:0 12px 24px rgba(15,58,37,.25);
+}
+body:has(#loginView:not([hidden])) .login-card .primary:active{transform:translateY(0)}
+body:has(#loginView:not([hidden])) .login-card .error{min-height:18px;margin:0;color:#a33c32}
+@media(max-width:520px){
+ body:has(#loginView:not([hidden])){padding:18px;place-items:center}
+ body:has(#loginView:not([hidden])) .login-card{padding:30px 24px;border-radius:22px}
+ body:has(#loginView:not([hidden])) .brand-mark{width:56px;height:56px}
+}
+@media(prefers-reduced-motion:reduce){
+ body:has(#loginView:not([hidden])) .login-card .primary,
+ body:has(#loginView:not([hidden])) .login-card input{transition:none}
+}
