@@ -1207,3 +1207,14 @@ footer{color:#77837a!important}
  #dashboardView .order-item-quantity-number{width:28px!important;min-width:28px!important;height:29px!important}
  #dashboardView .order-item>strong{font-size:12px!important;padding-top:5px!important}
 }
+
+
+/* Final quantity control clearance: reserve room for both the count and multiplier. */
+#dashboardView .order-item-heading{grid-template-columns:48px minmax(0,1fr)!important}
+#dashboardView .order-item-quantity{width:48px!important;min-width:48px!important;justify-content:flex-start!important;gap:3px!important}
+#dashboardView .order-item-quantity-number{width:30px!important;min-width:30px!important;flex:0 0 30px!important}
+#dashboardView .order-item-quantity-times{flex:0 0 auto!important}
+@media(max-width:600px){
+ #dashboardView .order-item-heading{grid-template-columns:46px minmax(0,1fr)!important}
+ #dashboardView .order-item-quantity{width:46px!important;min-width:46px!important}
+}
