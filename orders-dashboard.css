@@ -1218,3 +1218,53 @@ footer{color:#77837a!important}
  #dashboardView .order-item-heading{grid-template-columns:46px minmax(0,1fr)!important}
  #dashboardView .order-item-quantity{width:46px!important;min-width:46px!important}
 }
+
+
+/* Keep the Copy action on the same line as the product name. */
+#dashboardView .order-item-heading{
+ display:flex!important;flex-wrap:nowrap!important;align-items:center!important;
+ gap:7px!important;min-width:0!important;
+}
+#dashboardView .order-item-description{
+ display:flex!important;flex:1 1 auto!important;flex-wrap:wrap!important;
+ align-items:center!important;gap:7px!important;min-width:0!important;
+}
+#dashboardView .order-item-heading .order-product-copy,
+#dashboardView .order-item-heading .order-combo-copy{
+ display:inline-flex!important;grid-column:auto!important;grid-row:auto!important;
+ flex:0 0 auto!important;justify-self:auto!important;align-self:center!important;
+ min-height:25px!important;margin:0 0 0 2px!important;padding:4px 8px!important;
+ white-space:nowrap!important;
+}
+#dashboardView .order-item-description .order-product-copy,
+#dashboardView .order-item-description .order-combo-copy{
+ display:inline-flex!important;flex:0 0 auto!important;align-self:center!important;
+ min-height:25px!important;margin:0 0 0 2px!important;padding:4px 8px!important;
+ white-space:nowrap!important;
+}
+#dashboardView .order-item{
+ padding:12px 13px!important;
+ border:1px solid #dce5dc!important;
+ border-left:3px solid #c6d9c9!important;
+ border-radius:12px!important;
+ background:#fff!important;
+ box-shadow:0 2px 7px rgba(24,55,35,.045)!important;
+}
+#dashboardView .order-items{gap:10px!important;padding:14px 0!important}
+#dashboardView .order-item + .order-item{margin-top:0!important}
+#dashboardView .order-item .item-note,
+#dashboardView .order-item .item-addons,
+#dashboardView .order-item .item-fulfillment{
+ margin-top:7px!important;
+}
+@media(max-width:600px){
+ #dashboardView .order-item{padding:11px!important}
+ #dashboardView .order-item-heading{gap:6px!important}
+ #dashboardView .order-item-description{gap:6px!important}
+ #dashboardView .order-item-heading .order-product-copy,
+ #dashboardView .order-item-heading .order-combo-copy,
+ #dashboardView .order-item-description .order-product-copy,
+ #dashboardView .order-item-description .order-combo-copy{
+  min-height:24px!important;padding:3px 7px!important;font-size:10px!important;
+ }
+}
