@@ -13,15 +13,39 @@
 
     const mobile=window.matchMedia("(max-width:849px)");
     let searchOpen=false;
+    let searchAutoCloseTimer=null;
+    let quickAutoCloseTimer=null;
+    const SEARCH_IDLE_MS=30000;
+    const QUICK_IDLE_MS=6000;
+
+    const stopSearchAutoClose=()=>{
+      if(searchAutoCloseTimer!==null)window.clearTimeout(searchAutoCloseTimer);
+      searchAutoCloseTimer=null;
+    };
+    const scheduleSearchAutoClose=()=>{
+      stopSearchAutoClose();
+      if(!searchOpen)return;
+      searchAutoCloseTimer=window.setTimeout(()=>{
+        if(document.activeElement===searchInput)return;
+        clearSearch();
+        setSearchOpen(false,false);
+      },SEARCH_IDLE_MS);
+    };
 
     const setSearchOpen=(open,focus)=>{
       searchOpen=!!open&&mobile.matches;
+      if(!searchOpen)stopSearchAutoClose();
       searchToggle.hidden=searchOpen;
       searchPanel.hidden=!searchOpen;
       searchToggle.setAttribute("aria-expanded",String(searchOpen));
       searchToggle.setAttribute("aria-label",searchOpen?"Menu search open":"Open menu search");
       if(searchOpen&&focus){
-        window.setTimeout(()=>searchInput.focus({preventScroll:true}),80);
+        window.setTimeout(()=>{
+          searchInput.focus({preventScroll:true});
+          scheduleSearchAutoClose();
+        },80);
+      }else if(searchOpen){
+        scheduleSearchAutoClose();
       }
     };
 
@@ -35,6 +59,9 @@
     searchClose.addEventListener("click",()=>{
       clearSearch();
       setSearchOpen(false,false);
+    });
+    ["input","keydown","pointerdown","touchstart"].forEach(type=>{
+      searchInput.addEventListener(type,()=>scheduleSearchAutoClose(),{passive:true});
     });
     searchInput.addEventListener("keydown",event=>{
       if(event.key==="Escape"){
@@ -65,17 +92,32 @@
     syncSearchViewport();
     mobile.addEventListener?.("change",syncSearchViewport);
 
+    const stopQuickAutoClose=()=>{
+      if(quickAutoCloseTimer!==null)window.clearTimeout(quickAutoCloseTimer);
+      quickAutoCloseTimer=null;
+    };
+    const scheduleQuickAutoClose=()=>{
+      stopQuickAutoClose();
+      if(!quickBar.classList.contains("is-expanded"))return;
+      quickAutoCloseTimer=window.setTimeout(()=>setQuickBarOpen(false),QUICK_IDLE_MS);
+    };
+
     const setQuickBarOpen=open=>{
       const expanded=!!open&&mobile.matches;
+      if(!expanded)stopQuickAutoClose();
       quickBar.classList.toggle("is-expanded",expanded);
       document.body.classList.toggle("tcc-quick-actions-open",expanded);
       quickToggle.setAttribute("aria-expanded",String(expanded));
       quickToggle.setAttribute("aria-label",expanded?"Close quick actions":"Open quick actions");
       quickToggle.querySelector("span").textContent=expanded?"×":"☰";
+      if(expanded)scheduleQuickAutoClose();
     };
 
     quickToggle.addEventListener("click",()=>{
       setQuickBarOpen(!quickBar.classList.contains("is-expanded"));
+    });
+    ["pointermove","pointerdown","touchstart","keydown"].forEach(type=>{
+      quickBar.addEventListener(type,scheduleQuickAutoClose,{passive:true});
     });
     quickBar.addEventListener("click",event=>{
       if(event.target.closest(".mobile-bar-toggle"))return;
