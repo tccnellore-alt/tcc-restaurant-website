@@ -106,6 +106,7 @@ function init(){
  $("#customerVisitsRefresh")?.addEventListener("click",loadVisits);
  $("#customerVisitsStatus")?.addEventListener("change",renderList);
  $("#customerVisitsSearch")?.addEventListener("input",renderList);
+ $("#logoutButton")?.addEventListener("click",restoreOrderDesk);
 }
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
 })();
