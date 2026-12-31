@@ -63,7 +63,7 @@
   }else{
    table.innerHTML='<div class="customer-engagement-table-scroll"><table><thead><tr><th>Requested</th><th>Table</th><th>Status</th><th>Attended</th><th>Customer</th><th>Mobile</th></tr></thead><tbody>'+
     (rows.length?rows.map(r=>'<tr><td>'+esc(date(r.created_at))+'</td><td><strong>'+esc(r.table_number||"—")+'</strong></td><td><span class="engagement-status '+(r.status==="attended"?"attended":"pending")+'">'+(r.status==="attended"?"Attended":"Pending")+'</span></td><td>'+esc(r.attended_at?date(r.attended_at):"—")+'</td><td>'+esc(r.customer_name||"—")+'</td><td>'+esc(r.customer_phone||"—")+'</td></tr>').join(""):'<tr><td colspan="6" class="engagement-empty">No bill requests recorded yet.</td></tr>')+
-    '</tbody></table></div><p class="customer-engagement-note">Customer details are shown only when a recent checkout order could be matched to the same table. Otherwise, only the bill request is listed.</p>';
+    '</tbody></table></div><p class="customer-engagement-note">Customer details are shown only when the customer number was prefilled in checkout and available when the bill request was sent. Otherwise, only the bill request is listed.</p>';
   }
   renderMetrics();more.hidden=!hasMore;
  }
