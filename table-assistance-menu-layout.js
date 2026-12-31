@@ -305,6 +305,32 @@
  }
  `;
  document.head.append(introSpacingFix);
+ const billButtonStyle=document.createElement("style");
+ billButtonStyle.id="tcc-request-bill-premium-button-v9";
+ billButtonStyle.textContent=`
+ @media(max-width:849px){
+ body.tcc-menu-page .menu-intro .menu-intro-actions>.tcc-table-action.bill{
+ display:flex!important;align-items:center!important;justify-content:center!important;gap:9px!important;
+ background:linear-gradient(135deg,#174b35 0%,#0f3828 100%)!important;
+ color:#fffaf0!important;border:1.5px solid #c8ad69!important;
+ border-radius:18px!important;
+ box-shadow:0 4px 0 #09291d,0 7px 13px rgba(10,40,27,.2),inset 0 1px 0 rgba(255,255,255,.16)!important;
+ font:800 13px/1.15 Manrope,Arial,sans-serif!important;letter-spacing:.01em!important;
+ text-align:center!important;text-shadow:0 1px 1px rgba(0,0,0,.18)!important;
+ transition:transform .15s ease,box-shadow .15s ease!important;
+ }
+ body.tcc-menu-page .menu-intro .menu-intro-actions>.tcc-table-action.bill:before{
+ content:"";display:inline-block!important;flex:0 0 18px!important;width:18px!important;height:18px!important;
+ background:currentColor!important;
+ -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27black%27 stroke-width=%272%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01%27/%3E%3C/svg%3E") center/contain no-repeat!important;
+ mask:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27black%27 stroke-width=%272%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01%27/%3E%3C/svg%3E") center/contain no-repeat!important;
+ }
+ body.tcc-menu-page .menu-intro .menu-intro-actions>.tcc-table-action.bill:active{
+ transform:translateY(2px)!important;box-shadow:0 1px 0 #09291d,0 2px 5px rgba(10,40,27,.18)!important;
+ }
+ }
+ `;
+ document.head.append(billButtonStyle);
  let restored=false,billButton=null,note=null;
  function restore(){
   if(restored)return;
