@@ -42,14 +42,23 @@ if(req.method==="POST"&&action==="create-table-assistance"){
  const qrRows=await db("tcc_table_qr_tokens?token_hash=eq."+encodeURIComponent(await digest(qrToken))+"&is_active=eq.true&select=table_number&limit=1");
  if(!Array.isArray(qrRows)||!qrRows[0])return json({error:"This table QR is invalid or has been disabled."},403);
  const tableNumber=String(qrRows[0].table_number||"").trim().toUpperCase();
- const open=await db("tcc_table_assistance_requests?table_number=eq."+encodeURIComponent(tableNumber)+"&request_type=eq."+encodeURIComponent(requestType)+"&status=eq.pending&select=id,table_number,request_type,status,created_at&order=created_at.desc&limit=1");
- if(open?.[0])return json({request:open[0],duplicate:true});
+ const customerName=String(body.customer_name||"").trim().slice(0,120),customerPhone=String(body.customer_phone||"").replace(/\\D/g,"").replace(/^91(?=\\d{10}$)/,"");
+ const hasCheckoutPhone=requestType==="bill"&&/^\\d{10}$/.test(customerPhone);
  let linkedOrder:any=null;
- if(requestType==="bill"){
-  const recentOrders=await db("tcc_orders?table_number=eq."+encodeURIComponent(tableNumber)+"&created_at=gte."+encodeURIComponent(new Date(Date.now()-4*60*60*1000).toISOString())+"&archived_at=is.null&status=not.in.(cancelled,rejected)&select=id,order_number,customer_name,customer_phone&order=created_at.desc&limit=1");
+ if(hasCheckoutPhone){
+  const recentOrders=await db("tcc_orders?table_number=eq."+encodeURIComponent(tableNumber)+"&customer_phone=eq."+encodeURIComponent(customerPhone)+"&created_at=gte."+encodeURIComponent(new Date(Date.now()-4*60*60*1000).toISOString())+"&archived_at=is.null&status=not.in.(cancelled,rejected)&select=order_number,customer_name&order=created_at.desc&limit=1");
   linkedOrder=recentOrders?.[0]||null;
  }
- const rows=await db("tcc_table_assistance_requests?select=id,table_number,request_type,status,created_at,customer_name,customer_phone,order_number",{method:"POST",headers:{Prefer:"return=representation"},body:JSON.stringify({table_number:tableNumber,request_type:requestType,status:"pending",...(requestType==="bill"&&linkedOrder?{customer_name:linkedOrder.customer_name||null,customer_phone:linkedOrder.customer_phone||null,order_number:linkedOrder.order_number||null}:{})})});
+ const customerFields=hasCheckoutPhone?{customer_name:customerName||linkedOrder?.customer_name||null,customer_phone:customerPhone,order_number:linkedOrder?.order_number||null}:{};
+ const open=await db("tcc_table_assistance_requests?table_number=eq."+encodeURIComponent(tableNumber)+"&request_type=eq."+encodeURIComponent(requestType)+"&status=eq.pending&select=id,table_number,request_type,status,created_at,customer_name,customer_phone,order_number&order=created_at.desc&limit=1");
+ if(open?.[0]){
+  if(hasCheckoutPhone&&!open[0].customer_phone){
+   const patched=await db("tcc_table_assistance_requests?id=eq."+encodeURIComponent(open[0].id)+"&customer_phone=is.null&select=id,table_number,request_type,status,created_at,customer_name,customer_phone,order_number",{method:"PATCH",headers:{Prefer:"return=representation"},body:JSON.stringify(customerFields)});
+   return json({request:patched?.[0]||open[0],duplicate:true});
+  }
+  return json({request:open[0],duplicate:true});
+ }
+ const rows=await db("tcc_table_assistance_requests?select=id,table_number,request_type,status,created_at,customer_name,customer_phone,order_number",{method:"POST",headers:{Prefer:"return=representation"},body:JSON.stringify({table_number:tableNumber,request_type:requestType,status:"pending",...customerFields})});
  if(!rows?.[0])throw new Error("Unable to create table request.");
  return json({request:rows[0]},201);
 }
