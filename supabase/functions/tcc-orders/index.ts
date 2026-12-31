@@ -132,6 +132,35 @@ if(req.method==="PATCH"&&action==="close-order-visit"){
  const updated=await db("tcc_order_visits?id=eq."+encodeURIComponent(id)+"&closed_at=is.null&select=id,table_number,customer_name,customer_phone,started_at,last_order_at,closed_at,close_reason",{method:"PATCH",headers:{Prefer:"return=representation"},body:JSON.stringify({closed_at:new Date().toISOString(),close_reason:"manual",updated_at:new Date().toISOString()})});
  return json({visit:updated?.[0]||null});
 }
+if(req.method==="PATCH"&&action==="manage-visit-table"){
+ const b=await req.json(),id=String(b.id||""),table=String(b.table_number||"").trim().toUpperCase(),allowed=["S1","S2","S3","S4","S5","S6","C1","C2","C3","C4","P1","P2","P3","T1","T2","T3","T4"];
+ if(!/^[0-9a-f-]{36}$/i.test(id)||!allowed.includes(table))return json({error:"Choose a valid café table."},400);
+ const v=await db("tcc_order_visits?id=eq."+encodeURIComponent(id)+"&select=id&limit=1");if(!v?.[0])return json({error:"Visit not found."},404);
+ await db("tcc_order_visits?id=eq."+encodeURIComponent(id),{method:"PATCH",headers:{Prefer:"return=minimal"},body:JSON.stringify({table_number:table,updated_at:new Date().toISOString()})});
+ await db("tcc_orders?visit_id=eq."+encodeURIComponent(id)+"&archived_at=is.null",{method:"PATCH",headers:{Prefer:"return=minimal"},body:JSON.stringify({table_number:table,updated_at:new Date().toISOString()})});
+ return json({updated:true,table_number:table});
+}
+if(req.method==="PATCH"&&action==="merge-order-visits"){
+ const b=await req.json(),target=String(b.target_id||""),sources=[...new Set((Array.isArray(b.source_ids)?b.source_ids:[]).map(String).filter(x=>/^[0-9a-f-]{36}$/i.test(x)&&x!==target))].slice(0,20);
+ if(!/^[0-9a-f-]{36}$/i.test(target)||!sources.length)return json({error:"Choose visits to merge."},400);
+ const all=await db("tcc_order_visits?id=in.("+[target,...sources].map(encodeURIComponent).join(",")+")&select=id,table_number,customer_phone,last_order_at");
+ const dest=(all||[]).find((v:any)=>v.id===target);if(!dest||all.length!==sources.length+1)return json({error:"Visit not found. Refresh and try again."},409);
+ const phone=(v:any)=>String(v.customer_phone||"").replace(/\D/g,"");
+ if(phone(dest)&&all.some((v:any)=>v.id!==target&&phone(v)&&phone(v)!==phone(dest)))return json({error:"Visits with different mobile numbers cannot be merged."},409);
+ for(const sid of sources){
+  await db("tcc_orders?visit_id=eq."+encodeURIComponent(sid)+"&archived_at=is.null",{method:"PATCH",headers:{Prefer:"return=minimal"},body:JSON.stringify({visit_id:target,table_number:dest.table_number,updated_at:new Date().toISOString()})});
+  await db("tcc_order_visits?id=eq."+encodeURIComponent(sid),{method:"PATCH",headers:{Prefer:"return=minimal"},body:JSON.stringify({closed_at:new Date().toISOString(),close_reason:"merged:"+target,updated_at:new Date().toISOString()})});
+ }
+ return json({merged_count:sources.length,target_id:target});
+}
+if(req.method==="PATCH"&&action==="move-order-to-visit"){
+ const b=await req.json(),oid=String(b.order_id||""),vid=String(b.visit_id||"");
+ if(!/^[0-9a-f-]{36}$/i.test(oid)||!/^[0-9a-f-]{36}$/i.test(vid))return json({error:"Choose a valid order and visit."},400);
+ const v=await db("tcc_order_visits?id=eq."+encodeURIComponent(vid)+"&select=id,table_number,closed_at&limit=1");if(!v?.[0])return json({error:"Visit not found."},404);if(v[0].closed_at)return json({error:"Destination visit is closed."},409);
+ const o=await db("tcc_orders?id=eq."+encodeURIComponent(oid)+"&select=id,order_number&limit=1");if(!o?.[0])return json({error:"Order not found."},404);
+ const updated=await db("tcc_orders?id=eq."+encodeURIComponent(oid)+"&select=id,visit_id,table_number",{method:"PATCH",headers:{Prefer:"return=representation"},body:JSON.stringify({visit_id:vid,table_number:v[0].table_number,updated_at:new Date().toISOString()})});
+ return json({order:updated?.[0]||null});
+}
 
 if(req.method==="GET"&&action==="orderdesk-live-poll"){
  const rawSince=String(url.searchParams.get("since")||""),parsedSince=Date.parse(rawSince),since=new Date(Number.isFinite(parsedSince)?parsedSince:Date.now()-30000).toISOString();
