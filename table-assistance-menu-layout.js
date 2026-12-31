@@ -283,6 +283,18 @@
  }
  `;
  document.head.append(ratingButtonRefine);
+ const ratingArrowFix=document.createElement("style");
+ ratingArrowFix.id="tcc-google-review-arrow-position-v7";
+ ratingArrowFix.textContent=`
+ @media(max-width:849px){
+ body.tcc-menu-page .menu-intro .menu-intro-actions>a.tcc-google-review-tile{grid-template-columns:28px minmax(0,1fr)!important;grid-template-rows:minmax(0,1fr)!important;padding-right:23px!important}
+ body.tcc-menu-page .menu-intro .menu-intro-actions>a.tcc-google-review-tile>.tcc-google-copy{grid-column:2!important;grid-row:1!important;padding:0!important;margin:0!important;min-width:0!important;transform:none!important}
+ body.tcc-menu-page .menu-intro .menu-intro-actions>a.tcc-google-review-tile>.tcc-google-arrow{position:absolute!important;right:9px!important;top:50%!important;left:auto!important;bottom:auto!important;display:grid!important;place-items:center!important;width:12px!important;height:24px!important;margin:0!important;padding:0!important;transform:translateY(-50%)!important;grid-column:auto!important;grid-row:auto!important;z-index:2!important;font:700 24px/1 Arial,sans-serif!important;color:#173c2b!important}
+ body.tcc-menu-page .menu-intro .menu-intro-actions>a.tcc-google-review-tile .tcc-google-stars{margin:0 0 2px!important;line-height:1!important}
+ body.tcc-menu-page .menu-intro .menu-intro-actions>a.tcc-google-review-tile .tcc-google-copy strong{margin:0!important;line-height:1.1!important}
+ }
+ `;
+ document.head.append(ratingArrowFix);
  let restored=false,billButton=null,note=null;
  function restore(){
   if(restored)return;
