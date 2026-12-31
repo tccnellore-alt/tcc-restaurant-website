@@ -3,6 +3,36 @@
  const API="https://pcxsdypqlavtulidpydn.supabase.co/functions/v1/tcc-orders";
  const TOKEN_KEY="tccOrderDeskSessionV1";
  const $=id=>document.getElementById(id);
+ const style=document.createElement("style");
+ style.textContent=`
+ .customer-engagement-view{padding:22px 26px 34px;color:var(--text,#183b2b)}
+ .customer-engagement-heading{display:flex;align-items:center;justify-content:space-between;gap:18px;margin:8px 0 22px}
+ .customer-engagement-heading h2{margin:3px 0 5px;font:700 clamp(25px,3vw,34px)/1.1 Georgia,serif;color:var(--heading,#153b29)}
+ .customer-engagement-heading p:not(.assistance-kicker){margin:0;color:var(--muted,#667267)}
+ .customer-engagement-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:16px}
+ .customer-engagement-tab{min-height:54px;padding:12px 16px;border:1px solid #cdbb8c;border-radius:13px;background:#fffaf0;color:#294a35;font:800 14px/1.3 inherit;cursor:pointer}
+ .customer-engagement-tab.active{background:#173c2b;color:#fffaf0;border-color:#c9a85f;box-shadow:0 5px 14px rgba(23,60,43,.12)}
+ .customer-engagement-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 16px}
+ .customer-engagement-metrics article{padding:15px 17px;border:1px solid #e0d3b6;border-radius:13px;background:var(--panel,#fffdf8);display:grid;gap:6px}
+ .customer-engagement-metrics span{font-size:12px;color:var(--muted,#687268);font-weight:700}
+ .customer-engagement-metrics strong{font:800 27px/1.1 Georgia,serif;color:var(--heading,#153b29)}
+ .customer-engagement-status{font-size:12px;color:var(--muted,#687268);margin:8px 0}
+ .customer-engagement-table-wrap{border:1px solid #dfd2b7;border-radius:14px;background:var(--panel,#fffdf8);overflow:hidden}
+ .customer-engagement-table-scroll{overflow-x:auto}
+ .customer-engagement-table-scroll table{width:100%;min-width:680px;border-collapse:collapse;font-size:13px}
+ .customer-engagement-table-scroll th{padding:12px 13px;text-align:left;background:#173c2b;color:#fffaf0;font-weight:800;white-space:nowrap}
+ .customer-engagement-table-scroll td{padding:12px 13px;border-bottom:1px solid #eee6d6;color:var(--text,#243b2d);vertical-align:middle}
+ .customer-engagement-table-scroll tr:last-child td{border-bottom:0}
+ .engagement-source,.engagement-status{display:inline-flex;padding:5px 9px;border-radius:999px;font-size:11px;font-weight:800;white-space:nowrap}
+ .engagement-source.menu{background:#e5f0df;color:#275a32}.engagement-source.after-order{background:#eee4fa;color:#593b7e}
+ .engagement-status.pending{background:#fff0cf;color:#82570b}.engagement-status.attended{background:#e1f1e5;color:#235b37}
+ .engagement-empty,.engagement-loading{padding:24px!important;text-align:center;color:var(--muted,#687268)!important}
+ .customer-engagement-note{margin:10px 2px 0;color:var(--muted,#687268);font-size:12px;line-height:1.5}
+ .customer-engagement-more{margin-top:14px}
+ .customer-engagement-error{color:#a62d2d;font-size:13px}
+ @media(max-width:700px){.customer-engagement-view{padding:16px 13px 28px}.customer-engagement-heading{align-items:flex-start;flex-direction:column}.customer-engagement-heading #customerEngagementRefresh{width:100%}.customer-engagement-tabs{grid-template-columns:1fr}.customer-engagement-metrics{gap:7px}.customer-engagement-metrics article{padding:11px 9px}.customer-engagement-metrics span{font-size:10px}.customer-engagement-metrics strong{font-size:22px}}
+ `;
+ document.head.append(style);
  const view=$("customerEngagementView"),nav=$("sidebarCustomerEngagementButton");
  if(!view||!nav)return;
  const tabs={clicks:$("googleReviewClicksTab"),bills:$("billRequestHistoryTab")};
