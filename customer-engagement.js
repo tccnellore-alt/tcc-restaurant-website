@@ -84,6 +84,7 @@
  function open(){
   view.hidden=false;
   ["menuUpdatesView","billAssistancePanel","historyTabs","stats","historyTools","filters","resultsSummary","dashboardError","ordersList","loadMoreOrdersButton"].forEach(id=>{const el=$(id);if(el)el.hidden=true;});
+  const toolbar=document.querySelector(".toolbar");if(toolbar)toolbar.hidden=true;
   document.querySelectorAll(".sidebar-nav .sidebar-link").forEach(el=>el.classList.remove("active"));
   nav.classList.add("active");nav.setAttribute("aria-pressed","true");
   load(true);
@@ -97,6 +98,7 @@
   const hist=$("historyTools");if(hist)hist.hidden=!historyActive;
   const tabsEl=$("historyTabs");if(tabsEl)tabsEl.hidden=!historyActive||trashActive;
   const filters=$("filters");if(filters)filters.hidden=!!trashActive;
+  const toolbar=document.querySelector(".toolbar");if(toolbar)toolbar.hidden=!!trashActive;
  }
  nav.addEventListener("click",open);
  document.querySelector(".sidebar-nav")?.addEventListener("click",event=>{if(event.target.closest("#sidebarCustomerEngagementButton"))return;close(event.target.closest(".sidebar-link"));});
