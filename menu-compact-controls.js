@@ -16,12 +16,6 @@
 
     const setSearchOpen=(open,focus)=>{
       searchOpen=!!open&&mobile.matches;
-      if(searchOpen){
-        const tabs=document.getElementById("foodTabs");
-        const rect=tabs?.getBoundingClientRect();
-        const top=rect?Math.max(8,Math.min(rect.top,window.innerHeight-58)):160;
-        searchPanel.style.setProperty("--tcc-search-top",top+"px");
-      }
       searchToggle.hidden=searchOpen;
       searchPanel.hidden=!searchOpen;
       searchToggle.setAttribute("aria-expanded",String(searchOpen));
