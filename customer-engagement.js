@@ -10,7 +10,7 @@
  .customer-engagement-heading h2{margin:3px 0 5px;font:700 clamp(25px,3vw,34px)/1.1 Georgia,serif;color:var(--heading,#153b29)}
  .customer-engagement-heading p:not(.assistance-kicker){margin:0;color:var(--muted,#667267)}
  .customer-engagement-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:16px}
- .customer-engagement-tab{min-height:54px;padding:12px 16px;border:1px solid #cdbb8c;border-radius:13px;background:#fffaf0;color:#294a35;font:800 14px/1.3 inherit;cursor:pointer}
+ .customer-engagement-tab{min-height:54px;padding:12px 16px;border:1px solid #cdbb8c;border-radius:13px;background:#fffaf0;color:#294a35;font:inherit;font-weight:800;font-size:14px;line-height:1.3;cursor:pointer}
  .customer-engagement-tab.active{background:#173c2b;color:#fffaf0;border-color:#c9a85f;box-shadow:0 5px 14px rgba(23,60,43,.12)}
  .customer-engagement-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 16px}
  .customer-engagement-metrics article{padding:15px 17px;border:1px solid #e0d3b6;border-radius:13px;background:var(--panel,#fffdf8);display:grid;gap:6px}
@@ -88,15 +88,18 @@
   nav.classList.add("active");nav.setAttribute("aria-pressed","true");
   load(true);
  }
- function close(){
+ function close(target){
   view.hidden=true;nav.classList.remove("active");nav.setAttribute("aria-pressed","false");
-  ["billAssistancePanel","stats","filters","resultsSummary","dashboardError","ordersList"].forEach(id=>{const el=$(id);if(el)el.hidden=false;});
-  const hist=$("historyTools");if(hist)hist.hidden=true;
-  const tabsEl=$("historyTabs");if(tabsEl)tabsEl.hidden=false;
-  const moreOrders=$("loadMoreOrdersButton");if(moreOrders)moreOrders.hidden=true;
+  if(target?.id==="sidebarMenuUpdatesButton")return;
+  ["billAssistancePanel","stats","resultsSummary","dashboardError","ordersList"].forEach(id=>{const el=$(id);if(el)el.hidden=false;});
+  const historyActive=$("sidebarHistoryButton")?.classList.contains("active");
+  const trashActive=$("trashViewButton")?.classList.contains("trash-active");
+  const hist=$("historyTools");if(hist)hist.hidden=!historyActive;
+  const tabsEl=$("historyTabs");if(tabsEl)tabsEl.hidden=!historyActive||trashActive;
+  const filters=$("filters");if(filters)filters.hidden=!!trashActive;
  }
  nav.addEventListener("click",open);
- document.querySelector(".sidebar-nav")?.addEventListener("click",event=>{if(event.target.closest("#sidebarCustomerEngagementButton"))return;close();});
+ document.querySelector(".sidebar-nav")?.addEventListener("click",event=>{if(event.target.closest("#sidebarCustomerEngagementButton"))return;close(event.target.closest(".sidebar-link"));});
  tabs.clicks.addEventListener("click",()=>setTab("clicks"));
  tabs.bills.addEventListener("click",()=>setTab("bills"));
  $("customerEngagementRefresh").addEventListener("click",()=>load(true));
