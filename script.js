@@ -1157,7 +1157,18 @@ const body=document.body,toggle=document.querySelector('[data-toggle]'),close=do
       items=[];save();continuationOrder=null;continuationBox.hidden=true;render();close();
       try{sessionStorage.removeItem('tccPendingOrderRequestKey');sessionStorage.removeItem('tccPendingOrderSignature');}catch{}
       const notice=document.createElement('div');notice.className='tcc-order-send-notice';notice.setAttribute('role','status');
-      notice.textContent='Order placed successfully! Reference: '+order.ref+'. Your order has been sent to TCC’s kitchen.';
+      const confirmation=document.createElement('div');
+      confirmation.textContent='Order placed successfully! Reference: '+order.ref+'. Your order has been sent to TCC’s kitchen.';
+      notice.append(confirmation);
+      const googleReview=document.createElement('a');
+      googleReview.className='tcc-order-google-review';
+      googleReview.href='https://g.page/r/CTLF5lr7fxTIEBI/review';
+      googleReview.target='_blank';
+      googleReview.rel='noopener noreferrer';
+      googleReview.setAttribute('aria-label','Rate TCC on Google');
+      googleReview.textContent='★  Rate us on Google';
+      Object.assign(googleReview.style,{display:'flex',alignItems:'center',justifyContent:'center',gap:'8px',width:'100%',minHeight:'46px',marginTop:'12px',padding:'11px 16px',boxSizing:'border-box',border:'1px solid #d8bd7c',borderRadius:'999px',background:'#fff6df',color:'#173c2b',font:'800 14px/1.2 Arial,sans-serif',textDecoration:'none',boxShadow:'0 3px 10px rgba(0,0,0,.12)'});
+      notice.append(googleReview);
       document.body.append(notice);
       setTimeout(()=>notice.remove(),12000);
     }catch(error){tableError.textContent=error.message||'Unable to place your order. Your cart is saved — please retry.';}
