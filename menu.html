@@ -3178,8 +3178,16 @@ body:not(.menu-text-mode) .menu-section .m-item{
       <button class="menu-tab" data-target="tcc-combos" aria-label="TCC Combos menu">🎁 TCC Combos</button>
     </div>
     <div class="food-tabs" id="foodTabs" aria-label="Category sections"></div>
-    <input class="menu-search" id="menuSearch" type="search" placeholder="Search the entire menu…" aria-label="Search menu">
-<div class="menu-search-status" id="menuSearchStatus" aria-live="polite"></div>
+    <div class="menu-search-control">
+      <button class="menu-search-toggle" id="menuSearchToggle" type="button" aria-label="Open menu search" aria-expanded="false" aria-controls="menuSearchPanel">
+        <svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" focusable="false"><circle cx="10.8" cy="10.8" r="6.6" fill="none" stroke="currentColor" stroke-width="2"/><path d="m16 16 4.5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+      <div class="menu-search-panel" id="menuSearchPanel" hidden>
+        <input class="menu-search" id="menuSearch" type="search" placeholder="Search the entire menu…" aria-label="Search menu">
+        <button class="menu-search-close" id="menuSearchClose" type="button" aria-label="Close menu search">×</button>
+        <div class="menu-search-status" id="menuSearchStatus" aria-live="polite"></div>
+      </div>
+    </div>
   </div>
 </div>
 <div class="food-spotlight-backdrop" id="foodSpotlight" aria-hidden="true">
@@ -4351,12 +4359,22 @@ body:not(.menu-text-mode) .menu-section .m-item{
     </div>
   </div>
 </footer>
-<nav class="mobile-bar" aria-label="Quick actions"><a href="tel:+919059059553" aria-label="Call TCC">☎ Call</a><a class="accent" href="menu.html">☕ Menu</a><button type="button" class="tcc-mobile-history" aria-label="Order History">▤ Order History</button><a href="https://maps.app.goo.gl/LTdYTXNZPJU4qetv6?g_st=ac" target="_blank" rel="noopener" aria-label="Open TCC Map">⌖ Map</a><a href="https://search.google.com/local/writereview?placeid=ChIJRY3c3XnzTDoRMsXmWvt_FMg" target="_blank" rel="noopener" aria-label="Rate TCC on Google">★ Rate</a></nav>
+<nav class="mobile-bar" id="mobileQuickActions" aria-label="Quick actions">
+  <button class="mobile-bar-toggle" id="mobileBarToggle" type="button" aria-label="Open quick actions" aria-expanded="false" aria-controls="mobileQuickActions">
+    <span aria-hidden="true">☰</span>
+  </button>
+  <a href="tel:+919059059553" aria-label="Call TCC">☎ Call</a>
+  <a class="accent" href="menu.html">☕ Menu</a>
+  <button type="button" class="tcc-mobile-history" aria-label="Order History">▤ Order History</button>
+  <a href="https://maps.app.goo.gl/LTdYTXNZPJU4qetv6?g_st=ac" target="_blank" rel="noopener" aria-label="Open TCC Map">⌖ Map</a>
+  <a href="https://search.google.com/local/writereview?placeid=ChIJRY3c3XnzTDoRMsXmWvt_FMg" target="_blank" rel="noopener" aria-label="Rate TCC on Google">★ Rate</a>
+</nav>
 <script src="menu-availability.js?v=availability-recovery-2"></script>
 <script src="menu-sales-proof.js?v=seven-day-social-proof-1"></script>
 <script src="script.js?v=remember-customer-details-3"></script>
 <script src="table-assistance-menu.js?v=request-bill-image-2"></script>
-<script src="table-assistance-menu-layout.js?v=1"></script>\n
+<script src="table-assistance-menu-layout.js?v=1"></script>
+<script src="menu-compact-controls.js?v=1"></script>\n
 
 
 <script>
@@ -6080,5 +6098,214 @@ body:not(.menu-text-mode) .menu-group .m-item.tcc-best-seller-gold-card button:e
   display:none!important;
   appearance:none!important;
   -webkit-appearance:none!important;
+}
+</style>
+
+
+<style id="tcc-compact-menu-controls">
+/* Compact search and quick actions — scoped to the menu page only. */
+@media(max-width:849px){
+  .menu-page .menu-search-control{
+    display:flex!important;
+    justify-content:flex-end!important;
+    align-items:center!important;
+    width:100%!important;
+    min-height:38px!important;
+    margin-top:4px!important;
+  }
+  .menu-page .menu-search-toggle{
+    display:grid!important;
+    place-items:center!important;
+    width:40px!important;
+    height:40px!important;
+    min-width:40px!important;
+    min-height:40px!important;
+    padding:0!important;
+    border:1px solid rgba(183,154,90,.58)!important;
+    border-radius:50%!important;
+    background:#fffdf8!important;
+    color:#173c2b!important;
+    box-shadow:0 2px 7px rgba(23,60,43,.08)!important;
+    cursor:pointer!important;
+  }
+  .menu-page .menu-search-toggle:focus-visible,
+  .menu-page .menu-search-close:focus-visible,
+  .menu-page .mobile-bar-toggle:focus-visible{
+    outline:3px solid #b79a5a!important;
+    outline-offset:3px!important;
+  }
+  .menu-page .menu-search-panel[hidden]{display:none!important}
+  .menu-page .menu-search-panel:not([hidden]){
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr) 40px!important;
+    align-items:center!important;
+    gap:7px!important;
+    width:100%!important;
+  }
+  .menu-page .menu-search-panel .menu-search{
+    display:block!important;
+    width:100%!important;
+    min-width:0!important;
+    height:42px!important;
+    min-height:42px!important;
+    margin:0!important;
+    padding:0 12px!important;
+    border:1px solid rgba(183,154,90,.42)!important;
+    border-radius:12px!important;
+    background:#fff!important;
+    color:#173c2b!important;
+    font:14px Arial,sans-serif!important;
+    box-sizing:border-box!important;
+  }
+  .menu-page .menu-search-close{
+    display:grid!important;
+    place-items:center!important;
+    width:40px!important;
+    height:40px!important;
+    min-width:40px!important;
+    min-height:40px!important;
+    padding:0!important;
+    border:1px solid rgba(23,60,43,.16)!important;
+    border-radius:50%!important;
+    background:#f3ecdc!important;
+    color:#173c2b!important;
+    font:26px/1 Arial,sans-serif!important;
+    cursor:pointer!important;
+  }
+  .menu-page .menu-search-panel .menu-search-status{
+    grid-column:1/-1!important;
+    min-height:0!important;
+    margin:0 2px 1px!important;
+    color:#7b806f!important;
+    font:11px/1.3 Manrope,Arial,sans-serif!important;
+  }
+
+  /* Collapsed: one floating TCC-green action button. */
+  .menu-page .mobile-bar:not(.is-expanded){
+    position:fixed!important;
+    left:auto!important;
+    right:16px!important;
+    bottom:calc(14px + env(safe-area-inset-bottom))!important;
+    display:flex!important;
+    align-items:center!important;
+    justify-content:center!important;
+    width:50px!important;
+    height:50px!important;
+    min-height:50px!important;
+    padding:0!important;
+    border:1px solid rgba(183,154,90,.72)!important;
+    border-radius:50%!important;
+    background:#173c2b!important;
+    box-shadow:0 0 0 5px rgba(255,250,240,.94),0 7px 22px rgba(0,0,0,.2)!important;
+  }
+  .menu-page .mobile-bar:not(.is-expanded)>a,
+  .menu-page .mobile-bar:not(.is-expanded)>button:not(.mobile-bar-toggle){
+    display:none!important;
+  }
+  .menu-page .mobile-bar .mobile-bar-toggle{
+    display:grid!important;
+    place-items:center!important;
+    width:48px!important;
+    height:48px!important;
+    min-width:48px!important;
+    min-height:48px!important;
+    margin:0!important;
+    padding:0!important;
+    border:0!important;
+    border-radius:50%!important;
+    background:transparent!important;
+    color:#fffaf0!important;
+    font:22px/1 Arial,sans-serif!important;
+    cursor:pointer!important;
+  }
+  .menu-page .mobile-bar.is-expanded{
+    position:fixed!important;
+    left:16px!important;
+    right:16px!important;
+    bottom:calc(12px + env(safe-area-inset-bottom))!important;
+    display:grid!important;
+    grid-template-columns:repeat(5,minmax(0,1fr))!important;
+    align-items:stretch!important;
+    gap:2px!important;
+    width:auto!important;
+    height:auto!important;
+    min-height:0!important;
+    padding:6px!important;
+    border:1px solid rgba(183,154,90,.45)!important;
+    border-radius:18px!important;
+    background:#173c2b!important;
+    box-shadow:0 0 0 7px rgba(255,250,240,.96),0 8px 28px rgba(0,0,0,.18)!important;
+  }
+  .menu-page .mobile-bar.is-expanded .mobile-bar-toggle{
+    position:absolute!important;
+    top:-12px!important;
+    right:-8px!important;
+    z-index:2!important;
+    display:grid!important;
+    place-items:center!important;
+    width:28px!important;
+    height:28px!important;
+    min-width:28px!important;
+    min-height:28px!important;
+    padding:0!important;
+    border:1px solid rgba(183,154,90,.85)!important;
+    border-radius:50%!important;
+    background:#fffaf0!important;
+    color:#173c2b!important;
+    box-shadow:0 2px 7px rgba(0,0,0,.16)!important;
+    font:21px/1 Arial,sans-serif!important;
+  }
+  .menu-page .mobile-bar.is-expanded>a,
+  .menu-page .mobile-bar.is-expanded>button:not(.mobile-bar-toggle){
+    display:flex!important;
+    align-items:center!important;
+    justify-content:center!important;
+    min-width:0!important;
+    min-height:46px!important;
+    padding:7px 1px!important;
+    border:0!important;
+    border-radius:12px!important;
+    background:transparent!important;
+    color:#fff!important;
+    font:800 9px/1.15 Arial,sans-serif!important;
+    text-decoration:none!important;
+    white-space:nowrap!important;
+  }
+  .menu-page .mobile-bar.is-expanded>a.accent{
+    background:rgba(255,255,255,.12)!important;
+  }
+  .menu-page .menu-content{
+    padding-bottom:calc(76px + env(safe-area-inset-bottom))!important;
+  }
+  body.tcc-quick-actions-open .menu-page .menu-content{
+    padding-bottom:calc(112px + env(safe-area-inset-bottom))!important;
+  }
+}
+@media(min-width:850px){
+  .menu-page .menu-search-control{
+    display:block!important;
+    width:100%!important;
+    margin-top:10px!important;
+  }
+  .menu-page .menu-search-toggle,
+  .menu-page .menu-search-close{display:none!important}
+  .menu-page .menu-search-panel{
+    display:block!important;
+    width:100%!important;
+    max-width:520px!important;
+    margin:0 auto!important;
+  }
+  .menu-page .menu-search-panel .menu-search{
+    display:block!important;
+    width:100%!important;
+    max-width:none!important;
+    margin:0!important;
+  }
+  .menu-page .menu-search-panel .menu-search-status{min-height:15px!important}
+}
+@media(prefers-reduced-motion:no-preference){
+  .menu-page .menu-search-toggle,
+  .menu-page .menu-search-panel,
+  .menu-page .mobile-bar{transition:width .2s ease,opacity .18s ease,transform .2s ease,box-shadow .2s ease!important}
 }
 </style>
