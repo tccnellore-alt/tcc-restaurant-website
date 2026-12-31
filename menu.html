@@ -6105,14 +6105,20 @@ body:not(.menu-text-mode) .menu-group .m-item.tcc-best-seller-gold-card button:e
 <style id="tcc-compact-menu-controls">
 /* Compact search and quick actions — scoped to the menu page only. */
 @media(max-width:849px){
+  /* Keep the collapsed search as a single floating button, outside document flow. */
+  .menu-page .menu-tools .container{position:relative!important;}
   .menu-page .menu-search-control{
-    display:flex!important;
-    justify-content:flex-end!important;
-    align-items:center!important;
-    width:40px!important;
-    min-width:40px!important;
-    min-height:40px!important;
-    margin:4px 0 0 auto!important;
+    position:absolute!important;
+    right:0!important;
+    bottom:0!important;
+    z-index:8!important;
+    display:block!important;
+    width:44px!important;
+    min-width:44px!important;
+    max-width:44px!important;
+    height:44px!important;
+    min-height:44px!important;
+    margin:0!important;
     padding:0!important;
   }
   .menu-page .menu-search-toggle{
@@ -6139,11 +6145,20 @@ body:not(.menu-text-mode) .menu-group .m-item.tcc-best-seller-gold-card button:e
   }
   .menu-page .menu-search-panel[hidden]{display:none!important}
   .menu-page .menu-search-panel:not([hidden]){
+    position:absolute!important;
+    top:0!important;
+    right:0!important;
+    z-index:9!important;
     display:grid!important;
     grid-template-columns:minmax(0,1fr) 40px!important;
     align-items:center!important;
     gap:7px!important;
-    width:100%!important;
+    width:min(100%,520px)!important;
+    padding:2px!important;
+    border-radius:14px!important;
+    background:#f8f3e8!important;
+    box-shadow:0 5px 18px rgba(20,42,31,.12)!important;
+    box-sizing:border-box!important;
   }
   .menu-page .menu-search-panel .menu-search{
     display:block!important;
