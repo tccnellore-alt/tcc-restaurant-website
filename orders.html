@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#173c2b"><meta name="robots" content="noindex,nofollow">
-<title>TCC Order Desk</title><link rel="stylesheet" href="orders-dashboard.css?v=theme-switch-1">
+<title>TCC Order Desk</title><link rel="stylesheet" href="orders-dashboard.css?v=theme-switch-1"><link rel="stylesheet" href="customer-visits.css?v=customer-visits-1">
 </head>
 <body>
 <style id="tcc-login-premium-inline">
@@ -38,6 +38,7 @@ body:has(#loginView:not([hidden])) .login-card label{color:#244a34!important;fon
         <button class="sidebar-link" id="sidebarMenuUpdatesButton" type="button" aria-pressed="false"><span class="sidebar-icon">☷</span><span>Menu Updates</span></button>
         <button class="sidebar-link" id="sidebarHistoryButton" type="button" data-order-view="history" aria-pressed="false"><span class="sidebar-icon">◷</span><span>Order History</span></button>
         <button class="sidebar-link" id="sidebarCustomerEngagementButton" type="button" aria-pressed="false"><span class="sidebar-icon">★</span><span>Customer Engagement</span></button>
+        <button class="sidebar-link" id="sidebarCustomerVisitsButton" type="button" aria-pressed="false"><span class="sidebar-icon">♙</span><span>Customer Visits</span></button>
         <a class="sidebar-link" href="orders-reports.html"><span class="sidebar-icon">▥</span><span>Reports &amp; Analytics</span></a>
         <a class="sidebar-link" href="customers.html"><span class="sidebar-icon">♙</span><span>Customer Management</span></a>
         <a class="sidebar-link" href="table-qr-admin.html"><span class="sidebar-icon">▦</span><span>Table QR Codes</span></a>
@@ -62,6 +63,25 @@ body:has(#loginView:not([hidden])) .login-card label{color:#244a34!important;fon
       <div class="customer-engagement-table-wrap" id="customerEngagementTable"></div>
       <button class="quiet customer-engagement-more" id="customerEngagementMore" type="button" hidden>Load more</button>
       <p class="customer-engagement-error" id="customerEngagementError" role="alert"></p>
+    </section>
+    <section id="customerVisitsView" class="customer-visits-view" hidden aria-labelledby="customerVisitsTitle">
+      <div class="customer-visits-heading">
+        <div><p class="assistance-kicker">VISIT MANAGEMENT</p><h2 id="customerVisitsTitle">Customer Visits</h2><p>All customer and table orders for today, grouped into visits.</p></div>
+        <button class="quiet" id="customerVisitsRefresh" type="button">↻ Fetch Latest Data</button>
+      </div>
+      <div class="customer-visits-metrics" id="customerVisitsMetrics"></div>
+      <div class="customer-visits-toolbar">
+        <label for="customerVisitsStatus">Visit status</label>
+        <select id="customerVisitsStatus"><option value="active">Active Customers / Visits</option><option value="completed">Completed Today</option><option value="all">All Customers Today</option></select>
+        <label for="customerVisitsSearch">Search customer or table</label>
+        <input id="customerVisitsSearch" type="search" placeholder="Table, customer name or mobile number">
+      </div>
+      <p class="customer-visits-summary" id="customerVisitsSummary">Loading today's visits…</p>
+      <div class="customer-visits-layout">
+        <div class="customer-visits-list" id="customerVisitsList" aria-live="polite"><p class="customer-visits-empty">Loading visits…</p></div>
+        <div class="customer-visits-detail" id="customerVisitDetails"><p class="customer-visits-empty">Select a customer or table visit to see its orders.</p></div>
+      </div>
+      <p class="customer-visits-error" id="customerVisitsError" role="alert"></p>
     </section>
     <section class="assistance-panel" id="billAssistancePanel" aria-labelledby="billAssistanceTitle">
       <div class="assistance-heading"><div><p class="assistance-kicker">TABLE SUPPORT</p><h2 id="billAssistanceTitle">Bill Requests</h2><p>Pending requests from customers using table QR codes.</p></div><span class="assistance-count" id="billAssistanceCount">0 pending</span></div>
@@ -109,4 +129,5 @@ body:has(#loginView:not([hidden])) .login-card label{color:#244a34!important;fon
 </main>
 <script src="orders-dashboard.js?v=quantity-number-emphasis-1"></script>
 <script src="customer-engagement.js?v=customer-engagement-1"></script>
+<script src="customer-visits.js?v=customer-visits-1"></script>
 </body></html>
