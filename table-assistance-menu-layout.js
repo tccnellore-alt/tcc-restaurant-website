@@ -186,6 +186,51 @@
  }
  `;
  document.head.append(contentFix);
+
+ const gridContentFix=document.createElement("style");
+ gridContentFix.id="tcc-google-review-tile-grid-content-v4";
+ gridContentFix.textContent=`
+ @media(max-width:849px){
+  body.tcc-menu-page .menu-intro .menu-intro-actions>a.tcc-google-review-tile{
+   display:grid!important;
+   grid-template-columns:30px minmax(0,1fr)!important;
+   grid-template-rows:minmax(0,1fr)!important;
+   grid-auto-flow:initial!important;
+   align-items:center!important;
+   justify-items:stretch!important;
+   column-gap:8px!important;
+   row-gap:0!important;
+   width:100%!important;min-width:0!important;max-width:100%!important;
+   padding:7px 8px!important;box-sizing:border-box!important;
+   overflow:hidden!important;text-align:left!important;
+  }
+  body.tcc-menu-page .menu-intro .menu-intro-actions>a.tcc-google-review-tile>span:first-child{
+   grid-column:1!important;grid-row:1!important;
+   display:grid!important;place-items:center!important;
+   width:30px!important;min-width:30px!important;max-width:30px!important;
+   height:30px!important;margin:0!important;padding:0!important;
+  }
+  body.tcc-menu-page .menu-intro .menu-intro-actions>a.tcc-google-review-tile>span:last-child{
+   grid-column:2!important;grid-row:1!important;
+   display:flex!important;flex-direction:column!important;
+   align-items:flex-start!important;justify-content:center!important;
+   width:auto!important;min-width:0!important;max-width:none!important;
+   height:auto!important;margin:0!important;padding:0!important;
+   overflow:hidden!important;gap:2px!important;
+  }
+  body.tcc-menu-page .menu-intro .menu-intro-actions>a.tcc-google-review-tile>span:last-child>*{
+   display:block!important;position:static!important;
+   width:100%!important;min-width:0!important;max-width:100%!important;
+   height:auto!important;max-height:none!important;
+   margin:0!important;padding:0!important;
+   overflow:visible!important;white-space:normal!important;
+   word-break:normal!important;overflow-wrap:break-word!important;
+   writing-mode:horizontal-tb!important;transform:none!important;
+   text-align:left!important;
+  }
+ }
+ `;
+ document.head.append(gridContentFix);
  let restored=false,billButton=null,note=null;
  function restore(){
   if(restored)return;
