@@ -268,6 +268,21 @@
  }
  `;
  document.head.append(ratingButtonStyle);
+ const ratingButtonRefine=document.createElement("style");
+ ratingButtonRefine.id="tcc-google-review-button-reference-v6";
+ ratingButtonRefine.textContent=`
+ @media(max-width:849px){
+ body.tcc-menu-page .menu-intro .menu-intro-actions>a.tcc-google-review-tile{display:grid!important;grid-template-columns:28px minmax(0,1fr) 10px!important;grid-template-rows:minmax(0,1fr)!important;column-gap:6px!important;align-items:center!important;padding:6px 8px!important;text-align:left!important}
+ body.tcc-menu-page .menu-intro .menu-intro-actions>a.tcc-google-review-tile>.tcc-google-mark{grid-column:1!important;grid-row:1!important;display:grid!important;place-items:center!important;width:28px!important;height:28px!important;border-right:1px solid rgba(160,132,70,.45)!important;border-radius:0!important;background:none!important;box-shadow:none!important;font:900 25px/1 Arial,sans-serif!important;color:#4285f4!important}
+ body.tcc-menu-page .menu-intro .menu-intro-actions>a.tcc-google-review-tile>.tcc-google-copy{grid-column:2!important;grid-row:1!important;display:flex!important;flex-direction:column!important;align-items:flex-start!important;justify-content:center!important;min-width:0!important;width:100%!important;gap:1px!important;overflow:hidden!important}
+ body.tcc-menu-page .menu-intro .menu-intro-actions>a.tcc-google-review-tile .tcc-google-stars{display:block!important;color:#e3a91f!important;font:900 12px/1 Arial,sans-serif!important;letter-spacing:1px!important;white-space:nowrap!important;margin:0!important}
+ body.tcc-menu-page .menu-intro .menu-intro-actions>a.tcc-google-review-tile .tcc-google-copy strong{display:block!important;color:#8c7130!important;font:800 7px/1.1 Manrope,Arial,sans-serif!important;letter-spacing:.055em!important;white-space:nowrap!important}
+ body.tcc-menu-page .menu-intro .menu-intro-actions>a.tcc-google-review-tile .takeaway-charge-amount{display:block!important;color:#173c2b!important;font:800 10px/1.15 Manrope,Arial,sans-serif!important;white-space:normal!important;overflow-wrap:normal!important}
+ body.tcc-menu-page .menu-intro .menu-intro-actions>a.tcc-google-review-tile>.tcc-google-arrow{grid-column:3!important;grid-row:1!important;display:grid!important;place-items:center!important;color:#173c2b!important;font:700 25px/1 Arial,sans-serif!important}
+ body.tcc-menu-page .menu-intro .menu-intro-actions>a.tcc-google-review-tile:after{content:none!important;display:none!important}
+ }
+ `;
+ document.head.append(ratingButtonRefine);
  let restored=false,billButton=null,note=null;
  function restore(){
   if(restored)return;
@@ -282,7 +297,7 @@
   notice.target="_blank";
   notice.rel="noopener noreferrer";
   notice.setAttribute("aria-label","Rate TCC on Google");
-  notice.innerHTML='<span class="takeaway-charge-icon" aria-hidden="true">⭐</span><span><strong>ENJOYED YOUR VISIT?</strong><small class="takeaway-charge-amount">Rate Us on Google</small><small class="takeaway-charge-detail">Tap here to share your experience</small></span>';
+  notice.innerHTML='<span class="tcc-google-mark" aria-hidden="true">G</span><span class="tcc-google-copy"><span class="tcc-google-stars" aria-hidden="true">★★★★★</span><strong>ENJOYED YOUR VISIT?</strong><small class="takeaway-charge-amount">Rate Us on Google</small></span><span class="tcc-google-arrow" aria-hidden="true">›</span>';
   slot.replaceChildren(notice,billButton);
   if(note)slot.append(note);
   restored=true;
