@@ -133,6 +133,40 @@ const body=document.body,toggle=document.querySelector('[data-toggle]'),close=do
     .tcc-wish-float .tcc-wish-count{display:grid;place-items:center;min-width:21px;height:21px;padding:0 5px;border-radius:50%;background:#f2dfb0;color:#173c2b;font-size:10px}
     @media(max-width:480px){.tcc-wish-float{right:12px;bottom:calc(108px + env(safe-area-inset-bottom))}}
     .tcc-wish-count{display:grid;place-items:center;min-width:21px;height:21px;padding:0 5px;border-radius:50%;background:#f2dfb0;color:#173c2b;font-size:10px}
+    /* Mobile floating controls: equal circular buttons on one baseline. */
+    @media(max-width:849px){
+      .tcc-wish-float{
+        right:calc(16px + 50px + 12px)!important;
+        bottom:calc(14px + env(safe-area-inset-bottom))!important;
+        width:50px!important;
+        height:50px!important;
+        min-width:50px!important;
+        min-height:50px!important;
+        padding:0!important;
+        display:grid!important;
+        place-items:center!important;
+        gap:0!important;
+        border-radius:50%!important;
+        box-shadow:0 0 0 5px rgba(255,250,240,.94),0 7px 22px rgba(0,0,0,.2)!important;
+      }
+      .tcc-wish-float>span:not(.tcc-wish-count){display:none!important}
+      .tcc-wish-float .tcc-cart-icon{width:23px!important;height:23px!important}
+      .tcc-wish-float .tcc-wish-count{
+        position:absolute!important;
+        top:-5px!important;
+        right:-5px!important;
+        min-width:21px!important;
+        height:21px!important;
+        padding:0 4px!important;
+        border:2px solid #fffaf0!important;
+        box-sizing:content-box!important;
+        font-size:10px!important;
+      }
+      body.tcc-quick-actions-open .tcc-wish-float{
+        right:16px!important;
+        bottom:calc(88px + env(safe-area-inset-bottom))!important;
+      }
+    }
     .tcc-wish-backdrop{position:fixed;inset:0;z-index:10000;display:none;align-items:flex-end;justify-content:center;padding:16px;background:rgba(7,22,15,.62);backdrop-filter:blur(4px)}
     .tcc-wish-backdrop.is-open{display:flex}
     .tcc-wish-panel{width:min(100%,560px);max-height:min(82dvh,760px);overflow:auto;border:1px solid rgba(183,154,90,.55);border-radius:22px;background:#fffaf0;color:#173c2b;box-shadow:0 20px 70px rgba(0,0,0,.3);padding:20px}
