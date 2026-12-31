@@ -42,8 +42,8 @@ if(req.method==="POST"&&action==="create-table-assistance"){
  const qrRows=await db("tcc_table_qr_tokens?token_hash=eq."+encodeURIComponent(await digest(qrToken))+"&is_active=eq.true&select=table_number&limit=1");
  if(!Array.isArray(qrRows)||!qrRows[0])return json({error:"This table QR is invalid or has been disabled."},403);
  const tableNumber=String(qrRows[0].table_number||"").trim().toUpperCase();
- const customerName=String(body.customer_name||"").trim().slice(0,120),customerPhone=String(body.customer_phone||"").replace(/\\D/g,"").replace(/^91(?=\\d{10}$)/,"");
- const hasCheckoutPhone=requestType==="bill"&&/^\\d{10}$/.test(customerPhone);
+ const customerName=String(body.customer_name||"").trim().slice(0,120),customerPhone=String(body.customer_phone||"").replace(/\D/g,"").replace(/^91(?=\d{10}$)/,"");
+ const hasCheckoutPhone=requestType==="bill"&&/^\d{10}$/.test(customerPhone);
  let linkedOrder:any=null;
  if(hasCheckoutPhone){
   const recentOrders=await db("tcc_orders?table_number=eq."+encodeURIComponent(tableNumber)+"&customer_phone=eq."+encodeURIComponent(customerPhone)+"&created_at=gte."+encodeURIComponent(new Date(Date.now()-4*60*60*1000).toISOString())+"&archived_at=is.null&status=not.in.(cancelled,rejected)&select=order_number,customer_name&order=created_at.desc&limit=1");
