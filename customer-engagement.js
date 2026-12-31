@@ -1,0 +1,74 @@
+(function(){
+ "use strict";
+ const API="https://pcxsdypqlavtulidpydn.supabase.co/functions/v1/tcc-orders";
+ const TOKEN_KEY="tccOrderDeskSessionV1";
+ const $=id=>document.getElementById(id);
+ const view=$("customerEngagementView"),nav=$("sidebarCustomerEngagementButton");
+ if(!view||!nav)return;
+ const tabs={clicks:$("googleReviewClicksTab"),bills:$("billRequestHistoryTab")};
+ const table=$("customerEngagementTable"),metrics=$("customerEngagementMetrics"),status=$("customerEngagementStatus"),error=$("customerEngagementError"),more=$("customerEngagementMore");
+ let active="clicks",offset=0,hasMore=false,busy=false,clickSummary={total:0,menu_clicks:0,after_order_clicks:0},rows=[];
+ const esc=v=>String(v??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+ const date=v=>{const d=new Date(v);return Number.isFinite(d.getTime())?d.toLocaleString("en-IN",{dateStyle:"medium",timeStyle:"short"}):"—";};
+ async function request(action,query={}){
+  const token=localStorage.getItem(TOKEN_KEY)||"";
+  if(!token)throw new Error("Please sign in to the Order Desk again.");
+  const url=new URL(API);url.searchParams.set("action",action);Object.entries(query).forEach(([k,v])=>url.searchParams.set(k,String(v)));
+  const response=await fetch(url,{headers:{"apikey":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBjeHNkeXBxbGF2dHVsaWRweWRuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQ2NzM3MjcsImV4cCI6MjExMDI0OTcyN30.RJ6Q8gcGbC-cfX93oG-6Y7-YGpNkUCDzkrDioTHgM_A","Authorization":"Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBjeHNkeXBxbGF2dHVsaWRweWRuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQ2NzM3MjcsImV4cCI6MjExMDI0OTcyN30.RJ6Q8gcGbC-cfX93oG-6Y7-YGpNkUCDzkrDioTHgM_A","x-tcc-admin-session":token},cache:"no-store"});
+  const data=await response.json().catch(()=>({}));if(!response.ok)throw new Error(data.error||"Unable to fetch customer engagement data.");return data;
+ }
+ function renderMetrics(){
+  if(active==="clicks"){
+   metrics.innerHTML='<article><span>Total Google clicks</span><strong>'+Number(clickSummary.total||0).toLocaleString("en-IN")+'</strong></article><article><span>From menu</span><strong>'+Number(clickSummary.menu_clicks||0).toLocaleString("en-IN")+'</strong></article><article><span>After ordering</span><strong>'+Number(clickSummary.after_order_clicks||0).toLocaleString("en-IN")+'</strong></article>';
+  }else{
+   const pending=rows.filter(x=>x.status==="pending").length,attended=rows.filter(x=>x.status==="attended").length;
+   metrics.innerHTML='<article><span>Requests loaded</span><strong>'+rows.length+'</strong></article><article><span>Pending</span><strong>'+pending+'</strong></article><article><span>Attended</span><strong>'+attended+'</strong></article>';
+  }
+ }
+ function renderRows(){
+  if(active==="clicks"){
+   table.innerHTML='<div class="customer-engagement-table-scroll"><table><thead><tr><th>Date &amp; time</th><th>Source</th><th>Order / table</th><th>Customer</th><th>Mobile</th></tr></thead><tbody>'+
+    (rows.length?rows.map(r=>'<tr><td>'+esc(date(r.created_at))+'</td><td><span class="engagement-source '+(r.source==="after_order"?"after-order":"menu")+'">'+(r.source==="after_order"?"After order":"Menu")+'</span></td><td>'+esc(r.order_number||r.table_number||"—")+'</td><td>'+esc(r.customer_name||"—")+'</td><td>'+esc(r.customer_phone||"—")+'</td></tr>').join(""):'<tr><td colspan="5" class="engagement-empty">No Google rating clicks recorded yet.</td></tr>')+
+    '</tbody></table></div><p class="customer-engagement-note">Menu clicks are anonymous unless an order reference is available. After-order clicks are linked to the order details.</p>';
+  }else{
+   table.innerHTML='<div class="customer-engagement-table-scroll"><table><thead><tr><th>Requested</th><th>Table</th><th>Status</th><th>Attended</th><th>Customer</th><th>Mobile</th></tr></thead><tbody>'+
+    (rows.length?rows.map(r=>'<tr><td>'+esc(date(r.created_at))+'</td><td><strong>'+esc(r.table_number||"—")+'</strong></td><td><span class="engagement-status '+(r.status==="attended"?"attended":"pending")+'">'+(r.status==="attended"?"Attended":"Pending")+'</span></td><td>'+esc(r.attended_at?date(r.attended_at):"—")+'</td><td>'+esc(r.customer_name||"—")+'</td><td>'+esc(r.customer_phone||"—")+'</td></tr>').join(""):'<tr><td colspan="6" class="engagement-empty">No bill requests recorded yet.</td></tr>')+
+    '</tbody></table></div><p class="customer-engagement-note">Customer details are shown only when a recent checkout order could be matched to the same table. Otherwise, only the bill request is listed.</p>';
+  }
+  renderMetrics();more.hidden=!hasMore;
+ }
+ async function load(reset=true){
+  if(busy)return;busy=true;error.textContent="";if(reset){offset=0;rows=[];table.innerHTML='<p class="engagement-loading">Loading…</p>';}
+  status.textContent="Fetching latest data…";more.disabled=true;
+  try{
+   const action=active==="clicks"?"google-review-click-report":"bill-request-history";
+   const data=await request(action,{offset,limit:50});
+   rows=reset?(data.clicks||data.requests||[]):rows.concat(data.clicks||data.requests||[]);
+   hasMore=!!data.has_more;offset+=50;
+   if(active==="clicks")clickSummary={total:data.total||0,menu_clicks:data.menu_clicks||0,after_order_clicks:data.after_order_clicks||0};
+   renderRows();status.textContent="Updated "+new Date().toLocaleString("en-IN");
+  }catch(e){error.textContent=e.message||"Unable to load data.";table.innerHTML='<p class="engagement-empty">Data could not be loaded.</p>';status.textContent="Fetch failed.";}
+  finally{busy=false;more.disabled=false;}
+ }
+ function setTab(next){active=next;offset=0;rows=[];Object.entries(tabs).forEach(([key,button])=>{const selected=key===next;button.classList.toggle("active",selected);button.setAttribute("aria-selected",String(selected));});load(true);}
+ function open(){
+  view.hidden=false;
+  ["menuUpdatesView","billAssistancePanel","historyTabs","stats","historyTools","filters","resultsSummary","dashboardError","ordersList","loadMoreOrdersButton"].forEach(id=>{const el=$(id);if(el)el.hidden=true;});
+  document.querySelectorAll(".sidebar-nav .sidebar-link").forEach(el=>el.classList.remove("active"));
+  nav.classList.add("active");nav.setAttribute("aria-pressed","true");
+  load(true);
+ }
+ function close(){
+  view.hidden=true;nav.classList.remove("active");nav.setAttribute("aria-pressed","false");
+  ["billAssistancePanel","stats","filters","resultsSummary","dashboardError","ordersList"].forEach(id=>{const el=$(id);if(el)el.hidden=false;});
+  const hist=$("historyTools");if(hist)hist.hidden=true;
+  const tabsEl=$("historyTabs");if(tabsEl)tabsEl.hidden=false;
+  const moreOrders=$("loadMoreOrdersButton");if(moreOrders)moreOrders.hidden=true;
+ }
+ nav.addEventListener("click",open);
+ document.querySelector(".sidebar-nav")?.addEventListener("click",event=>{if(event.target.closest("#sidebarCustomerEngagementButton"))return;close();});
+ tabs.clicks.addEventListener("click",()=>setTab("clicks"));
+ tabs.bills.addEventListener("click",()=>setTab("bills"));
+ $("customerEngagementRefresh").addEventListener("click",()=>load(true));
+ more.addEventListener("click",()=>load(false));
+})();
