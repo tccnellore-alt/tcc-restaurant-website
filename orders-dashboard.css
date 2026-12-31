@@ -1748,3 +1748,15 @@ body.tcc-classic-theme #deskThemeToggle.is-green .theme-green-label{color:#f4e8c
  .simple-order-editor .editor-menu-results{max-height:260px!important}
  .simple-order-editor .editor-menu-results .editor-menu-result{min-height:56px!important}
 }
+
+.simple-order-editor .editor-addon-editor{display:grid;gap:8px;margin-top:12px;padding:11px;border:1px solid #e1e8df;border-radius:12px;background:#f7f9f4}
+.simple-order-editor .editor-addon-editor>strong,.simple-order-editor .editor-new-addon-entry>strong{color:#315642;font-size:12px;font-weight:800}
+.simple-order-editor .editor-addon-list{display:flex;flex-wrap:wrap;gap:6px}
+.simple-order-editor .editor-addon-chip{display:flex;align-items:center;gap:7px;max-width:100%;padding:6px 9px;border-radius:9px;background:#e8f0e6;color:#294b38;font-size:11px}
+.simple-order-editor .editor-addon-chip button{width:22px;height:22px;padding:0;border:0;border-radius:50%;background:#d5e2d3;color:#315642;font-size:16px;line-height:1;cursor:pointer}
+.simple-order-editor .editor-addon-entry{display:grid;grid-template-columns:minmax(0,1fr) 90px auto;gap:6px;align-items:center}
+.simple-order-editor .editor-addon-entry input,.simple-order-editor .editor-new-addon-entry input{min-width:0;width:100%;min-height:40px;padding:8px 10px;border:1px solid #d8dfd5;border-radius:9px;background:#fff;color:#203b30;font:inherit;font-size:12px}
+.simple-order-editor .editor-addon-entry button{min-height:40px;padding:0 10px;border:0;border-radius:9px;background:#315d49;color:#fff;font-size:11px;font-weight:750;white-space:nowrap}
+.simple-order-editor .editor-new-addon-entry{display:grid;grid-template-columns:1fr 1fr;gap:7px;padding:10px;border:1px solid #dfe7dc;border-radius:10px;background:#fff}
+.simple-order-editor .editor-new-addon-entry>strong{grid-column:1/-1}
+@media(max-width:520px){.simple-order-editor .editor-addon-entry{grid-template-columns:minmax(0,1fr) 78px}.simple-order-editor .editor-addon-entry button{grid-column:1/-1}.simple-order-editor .editor-new-addon-entry{grid-template-columns:1fr}}
