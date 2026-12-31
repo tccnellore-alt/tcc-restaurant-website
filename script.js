@@ -1181,10 +1181,13 @@ const body=document.body,toggle=document.querySelector('[data-toggle]'),close=do
       reviewAction.textContent='Click here ↗';
       Object.assign(reviewAction.style,{font:'800 11px/1.2 Arial,sans-serif',color:'#8d6d2e',letterSpacing:'.04em'});
       const reviewCopy=document.createElement('span');
-      Object.assign(reviewCopy.style,{display:'flex',flexDirection:'column',alignItems:'flex-start',gap:'4px',textAlign:'left'});
+      Object.assign(reviewCopy.style,{display:'flex',flexDirection:'column',alignItems:'flex-start',gap:'4px',textAlign:'left',flex:'1'});
       reviewCopy.append(reviewLabel,reviewAction);
-      googleReview.append(googleMark,reviewCopy);
-      Object.assign(googleReview.style,{display:'flex',flexDirection:'row',alignItems:'center',justifyContent:'center',gap:'12px',width:'100%',minHeight:'62px',marginTop:'12px',padding:'10px 16px',boxSizing:'border-box',border:'1px solid #d8bd7c',borderRadius:'999px',background:'#fff6df',color:'#173c2b',font:'800 14px/1.2 Arial,sans-serif',textDecoration:'none',boxShadow:'0 3px 10px rgba(0,0,0,.12)',cursor:'pointer'});
+      const reviewArrow=document.createElement('span');
+      reviewArrow.textContent='↗';
+      Object.assign(reviewArrow.style,{display:'flex',alignItems:'center',justifyContent:'center',width:'34px',height:'34px',flex:'0 0 34px',border:'1.5px solid #173c2b',borderRadius:'50%',color:'#173c2b',font:'800 21px/1 Arial,sans-serif',boxShadow:'0 2px 5px rgba(23,60,43,.14)'});
+      googleReview.append(googleMark,reviewCopy,reviewArrow);
+      Object.assign(googleReview.style,{display:'flex',flexDirection:'row',alignItems:'center',justifyContent:'space-between',gap:'12px',width:'100%',minHeight:'62px',marginTop:'12px',padding:'10px 16px',boxSizing:'border-box',border:'1px solid #d8bd7c',borderRadius:'999px',background:'#fff6df',color:'#173c2b',font:'800 14px/1.2 Arial,sans-serif',textDecoration:'none',boxShadow:'0 3px 10px rgba(0,0,0,.12)',cursor:'pointer'});
       const reviewNote=document.createElement('p');
       reviewNote.textContent='Your kind review will help our café grow. Thank you for supporting TCC!';
       Object.assign(reviewNote.style,{margin:'9px 4px 0',color:'#fff6df',font:'500 12px/1.45 Arial,sans-serif',textAlign:'center'});
