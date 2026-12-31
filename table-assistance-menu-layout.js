@@ -139,6 +139,53 @@
  }
  `;
  document.head.append(placementFix);
+
+ const contentFix=document.createElement("style");
+ contentFix.id="tcc-google-review-tile-content-fix-v3";
+ contentFix.textContent=`
+ @media(max-width:849px){
+  body.tcc-menu-page .menu-intro .menu-intro-actions>.tcc-google-review-tile{
+   display:flex!important;flex-direction:row!important;
+   align-items:center!important;justify-content:flex-start!important;
+   gap:8px!important;padding:8px 9px!important;
+   overflow:hidden!important;white-space:normal!important;
+   text-align:left!important;
+  }
+  body.tcc-menu-page .menu-intro .menu-intro-actions>.tcc-google-review-tile>.takeaway-charge-icon{
+   display:grid!important;place-items:center!important;
+   flex:0 0 30px!important;width:30px!important;min-width:30px!important;
+   height:30px!important;margin:0!important;font-size:21px!important;
+  }
+  body.tcc-menu-page .menu-intro .menu-intro-actions>.tcc-google-review-tile>span:last-child{
+   display:flex!important;flex:1 1 0!important;flex-direction:column!important;
+   align-items:flex-start!important;justify-content:center!important;
+   width:0!important;min-width:0!important;max-width:none!important;
+   gap:2px!important;margin:0!important;padding:0!important;
+   overflow:hidden!important;white-space:normal!important;
+  }
+  body.tcc-menu-page .menu-intro .menu-intro-actions>.tcc-google-review-tile strong,
+  body.tcc-menu-page .menu-intro .menu-intro-actions>.tcc-google-review-tile .takeaway-charge-amount,
+  body.tcc-menu-page .menu-intro .menu-intro-actions>.tcc-google-review-tile .takeaway-charge-detail{
+   display:block!important;position:static!important;
+   width:100%!important;max-width:100%!important;min-width:0!important;
+   height:auto!important;max-height:none!important;margin:0!important;padding:0!important;
+   overflow:visible!important;white-space:normal!important;
+   word-break:normal!important;overflow-wrap:break-word!important;
+   transform:none!important;writing-mode:horizontal-tb!important;
+   text-align:left!important;
+  }
+  body.tcc-menu-page .menu-intro .menu-intro-actions>.tcc-google-review-tile strong{
+   font:800 7.5px/1.15 Manrope,Arial,sans-serif!important;letter-spacing:.06em!important;
+  }
+  body.tcc-menu-page .menu-intro .menu-intro-actions>.tcc-google-review-tile .takeaway-charge-amount{
+   font:800 11px/1.15 Manrope,Arial,sans-serif!important;color:#173c2b!important;
+  }
+  body.tcc-menu-page .menu-intro .menu-intro-actions>.tcc-google-review-tile .takeaway-charge-detail{
+   font:500 8px/1.2 Manrope,Arial,sans-serif!important;color:#173c2b!important;
+  }
+ }
+ `;
+ document.head.append(contentFix);
  let restored=false,billButton=null,note=null;
  function restore(){
   if(restored)return;
