@@ -6149,17 +6149,28 @@ body:not(.menu-text-mode) .menu-group .m-item.tcc-best-seller-gold-card button:e
     outline-offset:3px!important;
   }
   .menu-page .menu-search-panel[hidden]{display:none!important}
-  .menu-page .menu-search-panel:not([hidden]){
-    position:fixed!important;
-    top:var(--tcc-search-top,160px)!important;
-    left:16px!important;
-    right:16px!important;
-    z-index:1000!important;
+  /* Expanded search returns to document flow and pushes menu content down. */
+  .menu-page .menu-search-control:has(.menu-search-panel:not([hidden])){
+    position:relative!important;
+    inset:auto!important;
+    z-index:12!important;
+    display:block!important;
+    width:100%!important;
+    max-width:none!important;
+    height:auto!important;
+    min-height:54px!important;
+    margin:8px 0 10px!important;
+    padding:0!important;
+  }
+  .menu-page .menu-search-control:has(.menu-search-panel:not([hidden])) .menu-search-panel{
+    position:relative!important;
+    inset:auto!important;
+    z-index:12!important;
     display:grid!important;
     grid-template-columns:minmax(0,1fr) 40px!important;
     align-items:center!important;
     gap:7px!important;
-    width:auto!important;
+    width:100%!important;
     max-width:none!important;
     min-width:0!important;
     padding:6px!important;
@@ -6168,6 +6179,8 @@ body:not(.menu-text-mode) .menu-group .m-item.tcc-best-seller-gold-card button:e
     box-shadow:0 5px 18px rgba(20,42,31,.12)!important;
     box-sizing:border-box!important;
   }
+  .menu-page .menu-search-control:has(.menu-search-panel:not([hidden])) .menu-search-toggle{display:none!important}
+  .menu-page .menu-search-control:has(.menu-search-panel:not([hidden])) ~ .food-tabs{padding-right:0!important}
   .menu-page .menu-search-panel .menu-search{
     display:block!important;
     width:100%!important;
