@@ -1172,8 +1172,13 @@ const body=document.body,toggle=document.querySelector('[data-toggle]'),close=do
       googleReview.target='_blank';
       googleReview.rel='noopener noreferrer';
       googleReview.setAttribute('aria-label','Rate TCC on Google');
-      googleReview.textContent='★  Please rate us on Google';
-      Object.assign(googleReview.style,{display:'flex',alignItems:'center',justifyContent:'center',gap:'8px',width:'100%',minHeight:'46px',marginTop:'12px',padding:'11px 16px',boxSizing:'border-box',border:'1px solid #d8bd7c',borderRadius:'999px',background:'#fff6df',color:'#173c2b',font:'800 14px/1.2 Arial,sans-serif',textDecoration:'none',boxShadow:'0 3px 10px rgba(0,0,0,.12)'});
+      const reviewLabel=document.createElement('span');
+      reviewLabel.textContent='★  Please rate us on Google';
+      const reviewAction=document.createElement('span');
+      reviewAction.textContent='Click here ↗';
+      Object.assign(reviewAction.style,{font:'800 11px/1.2 Arial,sans-serif',color:'#8d6d2e',letterSpacing:'.04em'});
+      googleReview.append(reviewLabel,reviewAction);
+      Object.assign(googleReview.style,{display:'flex',flexDirection:'column',alignItems:'center',justifyContent:'center',gap:'4px',width:'100%',minHeight:'58px',marginTop:'12px',padding:'10px 16px',boxSizing:'border-box',border:'1px solid #d8bd7c',borderRadius:'999px',background:'#fff6df',color:'#173c2b',font:'800 14px/1.2 Arial,sans-serif',textDecoration:'none',boxShadow:'0 3px 10px rgba(0,0,0,.12)',cursor:'pointer'});
       const reviewNote=document.createElement('p');
       reviewNote.textContent='Your kind review will help our café grow. Thank you for supporting TCC!';
       Object.assign(reviewNote.style,{margin:'9px 4px 0',color:'#fff6df',font:'500 12px/1.45 Arial,sans-serif',textAlign:'center'});
