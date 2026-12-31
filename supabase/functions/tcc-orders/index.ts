@@ -99,6 +99,22 @@ if(req.method==="GET"&&action==="orderdesk-live-poll"){
  ]);
  return json({orders:orders||[],requests:requests||[]});
 }
+if(req.method==="GET"&&action==="bill-request-history"){
+ const offset=Math.max(0,Math.min(100000,Number(url.searchParams.get("offset")||0))),limit=Math.max(1,Math.min(100,Number(url.searchParams.get("limit")||50)));
+ const rows=await db("tcc_table_assistance_requests?request_type=eq.bill&select=id,table_number,request_type,status,created_at,attended_at,attended_by,customer_name,customer_phone,order_number&order=created_at.desc&limit="+limit+"&offset="+offset);
+ return json({requests:rows||[],offset,limit,has_more:Array.isArray(rows)&&rows.length===limit});
+}
+if(req.method==="GET"&&action==="google-review-click-report"){
+ const offset=Math.max(0,Math.min(100000,Number(url.searchParams.get("offset")||0))),limit=Math.max(1,Math.min(100,Number(url.searchParams.get("limit")||50)));
+ const rows=await db("tcc_google_review_clicks?select=id,source,order_id,created_at&order=created_at.desc&limit="+limit+"&offset="+offset);
+ const ids=[...new Set((rows||[]).map((r:any)=>String(r.order_id||"")).filter((id:string)=>/^[0-9a-f-]{36}$/i.test(id)))];
+ let orders:any[]=[];
+ if(ids.length)orders=await db("tcc_orders?id=in.("+ids.map((id:string)=>encodeURIComponent(id)).join(",")+")&select=id,order_number,customer_name,customer_phone,table_number");
+ const byId=new Map((orders||[]).map((o:any)=>[String(o.id),o]));
+ const clicks=(rows||[]).map((r:any)=>{const o=byId.get(String(r.order_id||""))||{};return{id:r.id,source:r.source,created_at:r.created_at,order_number:o.order_number||"",table_number:o.table_number||"",customer_name:o.customer_name||"",customer_phone:o.customer_phone||""};});
+ const counts=await db("tcc_google_review_clicks?select=id,source&limit=10000");
+ return json({clicks,offset,limit,has_more:Array.isArray(rows)&&rows.length===limit,total:(counts||[]).length,menu_clicks:(counts||[]).filter((r:any)=>r.source==="menu").length,after_order_clicks:(counts||[]).filter((r:any)=>r.source==="after_order").length});
+}
 if(req.method==="GET"&&action==="rating-report"){
  const feedback=await db("tcc_order_feedback?select=id,order_id,rating,created_at&order=created_at.desc&limit=1000");
  const valid=(feedback||[]).filter((r:any)=>/^[0-9a-f-]{36}$/i.test(String(r.order_id||""))&&Number(r.rating)>=1&&Number(r.rating)<=5);
