@@ -6111,7 +6111,7 @@ body:not(.menu-text-mode) .menu-group .m-item.tcc-best-seller-gold-card button:e
     position:absolute!important;
     right:0!important;
     bottom:0!important;
-    z-index:8!important;
+    z-index:12!important;
     display:block!important;
     width:44px!important;
     min-width:44px!important;
@@ -6120,6 +6120,11 @@ body:not(.menu-text-mode) .menu-group .m-item.tcc-best-seller-gold-card button:e
     min-height:44px!important;
     margin:0!important;
     padding:0!important;
+  }
+  /* Reserve a button-sized lane so category labels never sit beneath search. */
+  .menu-page .food-tabs{
+    box-sizing:border-box!important;
+    padding-right:54px!important;
   }
   .menu-page .menu-search-toggle{
     display:grid!important;
@@ -6145,16 +6150,17 @@ body:not(.menu-text-mode) .menu-group .m-item.tcc-best-seller-gold-card button:e
   }
   .menu-page .menu-search-panel[hidden]{display:none!important}
   .menu-page .menu-search-panel:not([hidden]){
-    position:absolute!important;
-    top:0!important;
-    right:0!important;
-    z-index:9!important;
+    position:fixed!important;
+    top:var(--tcc-search-top,160px)!important;
+    left:16px!important;
+    right:16px!important;
+    z-index:1000!important;
     display:grid!important;
     grid-template-columns:minmax(0,1fr) 40px!important;
     align-items:center!important;
     gap:7px!important;
-    width:min(520px,calc(100vw - 32px))!important;
-    max-width:calc(100vw - 32px)!important;
+    width:auto!important;
+    max-width:none!important;
     min-width:0!important;
     padding:6px!important;
     border-radius:14px!important;
