@@ -167,8 +167,8 @@ function printKitchenTicket(order,ticketType){
    return;
   }
   const raw=String(item.category||item.section||"").toLowerCase(),known=groupForName(item.name)||(
-   /coffee|refresh|shake|tea|signature|dessert|ice cream|beverage/.test(raw)?"Hot & Cold Coffee":
-   /starter|snack|meal|main|food|pizza|burger|sandwich|pasta|rice|appetizer/.test(raw)?"Meals & Main Course":null);
+   /coffee|refresh|shake|tea|signature|dessert|ice cream|beverage|cold brew|smoothie|mojito|fizzy|matcha|davidoff|packaged water|water|v60/.test(raw)?"Hot & Cold Coffee":
+   /starter|snack|meal|main|food|pizza|burger|sandwich|pasta|rice|appetizer|morning club|south indian/.test(raw)?"Meals & Main Course":null);
   if(ticketType==="drink"?drinkGroups.includes(known):foodGroups.includes(known))selected.push(item);
  });
  if(!selected.length){alert("No "+(ticketType==="drink"?"drink":"food")+" items found in this order.");popup.close();return;}
