@@ -80,6 +80,15 @@ if(req.method==="GET"&&action==="menu-sales-proof"){
  return new Response(JSON.stringify(payload),{headers:{...corsHeaders,"Cache-Control":"public, max-age=21600, s-maxage=21600"}});
 }
 if(req.method==="GET"&&action==="menu-availability"){const rows=await cachedConfig("menu-availability",10000,"tcc_menu_item_overrides?select=product_key,availability");return json({overrides:(rows||[]).map((r:any)=>({product_key:r.product_key,availability:r.availability,}))});}
+if(req.method==="POST"&&action==="track-google-review-click"){
+ const body=await req.json(),source=String(body.source||"").trim(),orderNumber=String(body.order_number||"").trim().slice(0,40);
+ if(!["menu","after_order"].includes(source))return json({error:"Invalid review source."},400);
+ let orderId:string|null=null;
+ if(orderNumber){const orders=await db("tcc_orders?order_number=eq."+encodeURIComponent(orderNumber)+"&select=id&limit=1");if(orders?.[0])orderId=String(orders[0].id);}
+ if(source==="after_order"&&!orderId)return json({error:"Order reference not found."},404);
+ const rows=await db("tcc_google_review_clicks?select=id,source,order_id,created_at",{method:"POST",headers:{Prefer:"return=representation"},body:JSON.stringify({source,order_id:orderId})});
+ return json({tracked:!!rows?.[0]},201);
+}
 if(!(await session(req)))return json({error:"Please log in again."},401);
 if(req.method==="GET"&&action==="orderdesk-live-poll"){
  const rawSince=String(url.searchParams.get("since")||""),parsedSince=Date.parse(rawSince),since=new Date(Number.isFinite(parsedSince)?parsedSince:Date.now()-30000).toISOString();
