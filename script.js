@@ -1158,7 +1158,13 @@ const body=document.body,toggle=document.querySelector('[data-toggle]'),close=do
       try{sessionStorage.removeItem('tccPendingOrderRequestKey');sessionStorage.removeItem('tccPendingOrderSignature');}catch{}
       const notice=document.createElement('div');notice.className='tcc-order-send-notice';notice.setAttribute('role','status');
       const confirmation=document.createElement('div');
-      confirmation.textContent='Order placed successfully! Reference: '+order.ref+'. Your order has been sent to TCC’s kitchen.';
+      const successHeading=document.createElement('strong');
+      successHeading.textContent='✓  ORDER PLACED SUCCESSFULLY!';
+      Object.assign(successHeading.style,{display:'block',margin:'0 0 10px',padding:'10px 12px',borderRadius:'9px',background:'#fff0c7',color:'#563047',font:'900 15px/1.25 Arial,sans-serif',letterSpacing:'.035em',textAlign:'center',boxShadow:'inset 0 0 0 1px rgba(216,189,124,.7)'});
+      const orderDetails=document.createElement('div');
+      orderDetails.textContent='Reference: '+order.ref+'. Your order has been sent to TCC’s kitchen.';
+      Object.assign(orderDetails.style,{color:'#fffaf0',font:'600 13px/1.5 Arial,sans-serif',textAlign:'center'});
+      confirmation.append(successHeading,orderDetails);
       notice.append(confirmation);
       const googleReview=document.createElement('a');
       googleReview.className='tcc-order-google-review';
