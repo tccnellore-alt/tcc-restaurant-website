@@ -8,7 +8,8 @@ const money=value=>"₹"+Number(value||0).toLocaleString("en-IN",{maximumFractio
 const esc=value=>String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const dateTime=value=>value?new Date(value).toLocaleString("en-IN",{dateStyle:"medium",timeStyle:"short"}):"—";
 const shortTime=value=>value?new Date(value).toLocaleTimeString("en-IN",{hour:"numeric",minute:"2-digit"}):"—";
-const orderAmount=o=>["cancelled","rejected"].includes(String(o.status||"").toLowerCase())?0:Number(o.total||0);
+const orderTaxAmount=o=>(o.items||[]).filter(i=>String(i.item_status||"").toLowerCase()!=="cancelled"&&!/water/i.test(String(i.name||""))).reduce((sum,i)=>sum+(Number(i.unit_price||0)+(i.addons||[]).reduce((a,x)=>a+Number(x.price||0),0))*Math.max(1,Number(i.quantity)||1),0)*0.05;
+const orderAmount=o=>["cancelled","rejected"].includes(String(o.status||"").toLowerCase())?0:Number(o.total||0)+orderTaxAmount(o);
 async function api(action,{method="GET",body}={}){
  const token=localStorage.getItem(TOKEN_KEY)||"";
  if(!token)throw new Error("Please log in again.");
