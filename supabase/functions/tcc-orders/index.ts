@@ -90,6 +90,17 @@ if(req.method==="POST"&&action==="track-google-review-click"){
  if(!["menu","after_order"].includes(source))return json({error:"Invalid review source."},400);
  let orderId:string|null=null;
  if(orderNumber){const orders=await db("tcc_orders?order_number=eq."+encodeURIComponent(orderNumber)+"&select=id&limit=1");if(orders?.[0])orderId=String(orders[0].id);}
+ if(source==="menu"&&!orderId){
+  const qrToken=String(body.table_qr_token||"").trim();
+  if(/^[A-Za-z0-9_-]{40,80}$/.test(qrToken)){
+   const qrRows=await db("tcc_table_qr_tokens?token_hash=eq."+encodeURIComponent(await digest(qrToken))+"&is_active=eq.true&select=table_number&limit=1");
+   if(qrRows?.[0]){
+    const table=String(qrRows[0].table_number||"").trim().toUpperCase();
+    const recent=await db("tcc_orders?table_number=eq."+encodeURIComponent(table)+"&created_at=gte."+encodeURIComponent(new Date(Date.now()-4*60*60*1000).toISOString())+"&archived_at=is.null&status=not.in.(cancelled,rejected)&select=id&order=created_at.desc&limit=1");
+    if(recent?.[0])orderId=String(recent[0].id);
+   }
+  }
+ }
  if(source==="after_order"&&!orderId)return json({error:"Order reference not found."},404);
  const rows=await db("tcc_google_review_clicks?select=id,source,order_id,created_at",{method:"POST",headers:{Prefer:"return=representation"},body:JSON.stringify({source,order_id:orderId})});
  return json({tracked:!!rows?.[0]},201);
