@@ -231,6 +231,43 @@
  }
  `;
  document.head.append(gridContentFix);
+
+ const ratingButtonStyle=document.createElement("style");
+ ratingButtonStyle.id="tcc-google-review-button-look-v5";
+ ratingButtonStyle.textContent=`
+ @media(max-width:849px){
+  body.tcc-menu-page .menu-intro .menu-intro-actions>a.tcc-google-review-tile{
+   position:relative!important;
+   border:1.5px solid #c7a75d!important;
+   border-radius:18px!important;
+   background:linear-gradient(145deg,#fffdf5 0%,#f6e9c8 100%)!important;
+   box-shadow:0 4px 0 rgba(139,111,48,.25),0 5px 12px rgba(29,54,39,.12)!important;
+   color:#173c2b!important;
+   padding-right:25px!important;
+  }
+  body.tcc-menu-page .menu-intro .menu-intro-actions>a.tcc-google-review-tile:after{
+   content:"› ★★★★★";
+   position:absolute!important;
+   right:7px!important;top:7px!important;
+   display:block!important;
+   color:#a27c28!important;
+   font:900 8px/1 Manrope,Arial,sans-serif!important;
+   letter-spacing:.4px!important;
+   white-space:nowrap!important;
+  }
+  body.tcc-menu-page .menu-intro .menu-intro-actions>a.tcc-google-review-tile>.takeaway-charge-icon{
+   border:1px solid rgba(174,137,49,.3)!important;
+   border-radius:10px!important;
+   background:linear-gradient(145deg,#fff5d8,#ead39a)!important;
+   box-shadow:inset 0 1px 2px rgba(255,255,255,.8)!important;
+  }
+  body.tcc-menu-page .menu-intro .menu-intro-actions>a.tcc-google-review-tile:active{
+   transform:translateY(2px)!important;
+   box-shadow:0 1px 0 rgba(139,111,48,.25)!important;
+  }
+ }
+ `;
+ document.head.append(ratingButtonStyle);
  let restored=false,billButton=null,note=null;
  function restore(){
   if(restored)return;
