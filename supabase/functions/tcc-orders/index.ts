@@ -42,9 +42,23 @@ if(req.method==="POST"&&action==="create-table-assistance"){
  const qrRows=await db("tcc_table_qr_tokens?token_hash=eq."+encodeURIComponent(await digest(qrToken))+"&is_active=eq.true&select=table_number&limit=1");
  if(!Array.isArray(qrRows)||!qrRows[0])return json({error:"This table QR is invalid or has been disabled."},403);
  const tableNumber=String(qrRows[0].table_number||"").trim().toUpperCase();
- const open=await db("tcc_table_assistance_requests?table_number=eq."+encodeURIComponent(tableNumber)+"&request_type=eq."+encodeURIComponent(requestType)+"&status=eq.pending&select=id,table_number,request_type,status,created_at&order=created_at.desc&limit=1");
- if(open?.[0])return json({request:open[0],duplicate:true});
- const rows=await db("tcc_table_assistance_requests?select=id,table_number,request_type,status,created_at",{method:"POST",headers:{Prefer:"return=representation"},body:JSON.stringify({table_number:tableNumber,request_type:requestType,status:"pending"})});
+ const customerName=String(body.customer_name||"").trim().slice(0,120),customerPhone=String(body.customer_phone||"").replace(/\D/g,"").replace(/^91(?=\d{10}$)/,"");
+ const hasCheckoutPhone=requestType==="bill"&&/^\d{10}$/.test(customerPhone);
+ let linkedOrder:any=null;
+ if(hasCheckoutPhone){
+  const recentOrders=await db("tcc_orders?table_number=eq."+encodeURIComponent(tableNumber)+"&customer_phone=eq."+encodeURIComponent(customerPhone)+"&created_at=gte."+encodeURIComponent(new Date(Date.now()-4*60*60*1000).toISOString())+"&archived_at=is.null&status=not.in.(cancelled,rejected)&select=order_number,customer_name&order=created_at.desc&limit=1");
+  linkedOrder=recentOrders?.[0]||null;
+ }
+ const customerFields=hasCheckoutPhone?{customer_name:customerName||linkedOrder?.customer_name||null,customer_phone:customerPhone,order_number:linkedOrder?.order_number||null}:{};
+ const open=await db("tcc_table_assistance_requests?table_number=eq."+encodeURIComponent(tableNumber)+"&request_type=eq."+encodeURIComponent(requestType)+"&status=eq.pending&select=id,table_number,request_type,status,created_at,customer_name,customer_phone,order_number&order=created_at.desc&limit=1");
+ if(open?.[0]){
+  if(hasCheckoutPhone&&!open[0].customer_phone){
+   const patched=await db("tcc_table_assistance_requests?id=eq."+encodeURIComponent(open[0].id)+"&customer_phone=is.null&select=id,table_number,request_type,status,created_at,customer_name,customer_phone,order_number",{method:"PATCH",headers:{Prefer:"return=representation"},body:JSON.stringify(customerFields)});
+   return json({request:patched?.[0]||open[0],duplicate:true});
+  }
+  return json({request:open[0],duplicate:true});
+ }
+ const rows=await db("tcc_table_assistance_requests?select=id,table_number,request_type,status,created_at,customer_name,customer_phone,order_number",{method:"POST",headers:{Prefer:"return=representation"},body:JSON.stringify({table_number:tableNumber,request_type:requestType,status:"pending",...customerFields})});
  if(!rows?.[0])throw new Error("Unable to create table request.");
  return json({request:rows[0]},201);
 }
@@ -80,6 +94,15 @@ if(req.method==="GET"&&action==="menu-sales-proof"){
  return new Response(JSON.stringify(payload),{headers:{...corsHeaders,"Cache-Control":"public, max-age=21600, s-maxage=21600"}});
 }
 if(req.method==="GET"&&action==="menu-availability"){const rows=await cachedConfig("menu-availability",10000,"tcc_menu_item_overrides?select=product_key,availability");return json({overrides:(rows||[]).map((r:any)=>({product_key:r.product_key,availability:r.availability,}))});}
+if(req.method==="POST"&&action==="track-google-review-click"){
+ const body=await req.json(),source=String(body.source||"").trim(),orderNumber=String(body.order_number||"").trim().slice(0,40);
+ if(!["menu","after_order"].includes(source))return json({error:"Invalid review source."},400);
+ let orderId:string|null=null;
+ if(orderNumber){const orders=await db("tcc_orders?order_number=eq."+encodeURIComponent(orderNumber)+"&select=id&limit=1");if(orders?.[0])orderId=String(orders[0].id);}
+ if(source==="after_order"&&!orderId)return json({error:"Order reference not found."},404);
+ const rows=await db("tcc_google_review_clicks?select=id,source,order_id,created_at",{method:"POST",headers:{Prefer:"return=representation"},body:JSON.stringify({source,order_id:orderId})});
+ return json({tracked:!!rows?.[0]},201);
+}
 if(!(await session(req)))return json({error:"Please log in again."},401);
 if(req.method==="GET"&&action==="orderdesk-live-poll"){
  const rawSince=String(url.searchParams.get("since")||""),parsedSince=Date.parse(rawSince),since=new Date(Number.isFinite(parsedSince)?parsedSince:Date.now()-30000).toISOString();
@@ -89,6 +112,23 @@ if(req.method==="GET"&&action==="orderdesk-live-poll"){
   includeAssistance?db("tcc_table_assistance_requests?status=eq.pending&select=id,table_number,request_type,status,created_at,attended_at,attended_by&order=created_at.desc&limit=100"):Promise.resolve([])
  ]);
  return json({orders:orders||[],requests:requests||[]});
+}
+if(req.method==="GET"&&action==="bill-request-history"){
+ const offset=Math.max(0,Math.min(100000,Number(url.searchParams.get("offset")||0))),limit=Math.max(1,Math.min(100,Number(url.searchParams.get("limit")||50)));
+ const rows=await db("tcc_table_assistance_requests?request_type=eq.bill&select=id,table_number,request_type,status,created_at,attended_at,attended_by,customer_name,customer_phone,order_number&order=created_at.desc&limit="+limit+"&offset="+offset);
+ const requests=(rows||[]).map((r:any)=>({...r,customer_name:r.customer_name||"",customer_phone:r.customer_phone||"",order_number:r.order_number||""}));
+ return json({requests,offset,limit,has_more:Array.isArray(rows)&&rows.length===limit});
+}
+if(req.method==="GET"&&action==="google-review-click-report"){
+ const offset=Math.max(0,Math.min(100000,Number(url.searchParams.get("offset")||0))),limit=Math.max(1,Math.min(100,Number(url.searchParams.get("limit")||50)));
+ const rows=await db("tcc_google_review_clicks?select=id,source,order_id,created_at&order=created_at.desc&limit="+limit+"&offset="+offset);
+ const ids=[...new Set((rows||[]).map((r:any)=>String(r.order_id||"")).filter((id:string)=>/^[0-9a-f-]{36}$/i.test(id)))];
+ let orders:any[]=[];
+ if(ids.length)orders=await db("tcc_orders?id=in.("+ids.map((id:string)=>encodeURIComponent(id)).join(",")+")&select=id,order_number,customer_name,customer_phone,table_number");
+ const byId=new Map((orders||[]).map((o:any)=>[String(o.id),o]));
+ const clicks=(rows||[]).map((r:any)=>{const o=byId.get(String(r.order_id||""))||{};return{id:r.id,source:r.source,created_at:r.created_at,order_number:o.order_number||"",table_number:o.table_number||"",customer_name:o.customer_name||"",customer_phone:o.customer_phone||""};});
+ const counts=await db("tcc_google_review_clicks?select=id,source&limit=10000");
+ return json({clicks,offset,limit,has_more:Array.isArray(rows)&&rows.length===limit,total:(counts||[]).length,menu_clicks:(counts||[]).filter((r:any)=>r.source==="menu").length,after_order_clicks:(counts||[]).filter((r:any)=>r.source==="after_order").length});
 }
 if(req.method==="GET"&&action==="rating-report"){
  const feedback=await db("tcc_order_feedback?select=id,order_id,rating,created_at&order=created_at.desc&limit=1000");

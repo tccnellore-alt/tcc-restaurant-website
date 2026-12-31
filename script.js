@@ -1172,6 +1172,10 @@ const body=document.body,toggle=document.querySelector('[data-toggle]'),close=do
       googleReview.target='_blank';
       googleReview.rel='noopener noreferrer';
       googleReview.setAttribute('aria-label','Rate TCC on Google');
+      googleReview.addEventListener('click',()=>{
+        const reviewKey='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBjeHNkeXBxbGF2dHVsaWRweWRuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQ2NzM3MjcsImV4cCI6MjExMDI0OTcyN30.RJ6Q8gcGbC-cfX93oG-6Y7-YGpNkUCDzkrDioTHgM_A';
+        fetch('https://pcxsdypqlavtulidpydn.supabase.co/functions/v1/tcc-orders?action=track-google-review-click',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json','apikey':reviewKey,'Authorization':'Bearer '+reviewKey},body:JSON.stringify({source:'after_order',order_number:order.ref})}).catch(()=>{});
+      });
       const googleMark=document.createElement('span');
       googleMark.textContent='G';
       Object.assign(googleMark.style,{font:'900 27px/1 Arial,sans-serif',background:'conic-gradient(from -45deg,#4285F4 0deg 90deg,#34A853 90deg 180deg,#FBBC05 180deg 245deg,#EA4335 245deg 310deg,#4285F4 310deg 360deg)',backgroundClip:'text',WebkitBackgroundClip:'text',color:'transparent',WebkitTextFillColor:'transparent',flex:'0 0 auto'});
