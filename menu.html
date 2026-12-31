@@ -3141,10 +3141,10 @@ body:not(.menu-text-mode) .menu-section .m-item{
     <h1>The TCC Menu</h1>
     <p>Coffee, food, signatures and more.</p>
     <div class="menu-intro-actions">
-      <div class="takeaway-charge-notice" role="note" aria-label="Takeaway packaging charge">
-      <span class="takeaway-charge-icon" aria-hidden="true">🛍</span>
-      <span><strong>TAKEAWAY ORDERS</strong><small class="takeaway-charge-amount">10 Packaging Charge</small><small class="takeaway-charge-detail">Per product on takeaway orders</small></span>
-    </div>
+      <a class="takeaway-charge-notice tcc-google-review-tile" href="https://g.page/r/CTLF5lr7fxTIEBI/review" target="_blank" rel="noopener noreferrer" aria-label="Rate TCC on Google">
+      <span class="takeaway-charge-icon" aria-hidden="true">⭐</span>
+      <span><strong>ENJOYED YOUR VISIT?</strong><small class="takeaway-charge-amount">Rate Us on Google</small><small class="takeaway-charge-detail">Tap here to share your experience</small></span>
+    </a>
     </div>
 
 
@@ -5858,6 +5858,41 @@ body:not(.menu-text-mode) .menu-group .m-photo[src*="potato-cheese-balls"]{
 </style>
 </style>
 
+
+<style id="tcc-google-review-tile-v1">
+.tcc-google-review-tile{
+  text-decoration:none!important;
+  cursor:pointer!important;
+  transition:transform .18s ease,box-shadow .18s ease!important;
+}
+.tcc-google-review-tile:hover{
+  transform:translateY(-2px);
+  box-shadow:0 7px 18px rgba(0,0,0,.16)!important;
+}
+.tcc-google-review-tile:focus-visible{
+  outline:3px solid #d2b878!important;
+  outline-offset:3px!important;
+}
+.tcc-google-review-tile .takeaway-charge-icon{
+  background:#f2e8ce!important;
+}
+@media(max-width:849px){
+  .menu-intro .menu-intro-actions .tcc-google-review-tile{
+    display:flex!important;
+    grid-column:1 / 8!important;
+    grid-row:2!important;
+    align-items:center!important;
+    min-height:62px!important;
+    height:62px!important;
+    margin:0!important;
+    padding:7px 9px!important;
+    gap:7px!important;
+  }
+  .menu-intro .menu-intro-actions .tcc-google-review-tile .takeaway-charge-amount{
+    font-size:clamp(11px,3.4vw,14px)!important;
+  }
+}
+</style>
 </body>
 </html>
 
