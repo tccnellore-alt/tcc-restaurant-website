@@ -6153,8 +6153,10 @@ body:not(.menu-text-mode) .menu-group .m-item.tcc-best-seller-gold-card button:e
     grid-template-columns:minmax(0,1fr) 40px!important;
     align-items:center!important;
     gap:7px!important;
-    width:min(100%,520px)!important;
-    padding:2px!important;
+    width:min(520px,calc(100vw - 32px))!important;
+    max-width:calc(100vw - 32px)!important;
+    min-width:0!important;
+    padding:6px!important;
     border-radius:14px!important;
     background:#f8f3e8!important;
     box-shadow:0 5px 18px rgba(20,42,31,.12)!important;
