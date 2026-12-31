@@ -39,6 +39,12 @@
    box-sizing:border-box!important;border-radius:20px!important;
    overflow:hidden!important;
   }
+  .menu-intro .menu-intro-actions>.tcc-google-review-tile{
+   text-decoration:none!important;cursor:pointer!important;color:#173c2b!important;
+  }
+  .menu-intro .menu-intro-actions>.tcc-google-review-tile:focus-visible{
+   outline:3px solid #d2b878!important;outline-offset:3px!important;
+  }
   .menu-intro .menu-intro-actions>.takeaway-charge-notice{
    grid-column:1!important;justify-content:center!important;
    gap:5px!important;text-align:left!important;
@@ -93,11 +99,13 @@
   billButton=actions.querySelector(".tcc-table-action.bill");
   if(!billButton)return;
   note=actions.querySelector(".tcc-table-action-note");
-  const notice=document.createElement("div");
-  notice.className="takeaway-charge-notice";
-  notice.setAttribute("role","note");
-  notice.setAttribute("aria-label","Takeaway packaging charge");
-  notice.innerHTML='<span class="takeaway-charge-icon" aria-hidden="true">🛍</span><span><strong>TAKEAWAY ORDERS</strong><small class="takeaway-charge-amount">10 Packaging Charge</small><small class="takeaway-charge-detail">Per product on takeaway orders</small></span>';
+  const notice=document.createElement("a");
+  notice.className="takeaway-charge-notice tcc-google-review-tile";
+  notice.href="https://g.page/r/CTLF5lr7fxTIEBI/review";
+  notice.target="_blank";
+  notice.rel="noopener noreferrer";
+  notice.setAttribute("aria-label","Rate TCC on Google");
+  notice.innerHTML='<span class="takeaway-charge-icon" aria-hidden="true">⭐</span><span><strong>ENJOYED YOUR VISIT?</strong><small class="takeaway-charge-amount">Rate Us on Google</small><small class="takeaway-charge-detail">Tap here to share your experience</small></span>';
   slot.replaceChildren(notice,billButton);
   if(note)slot.append(note);
   restored=true;
