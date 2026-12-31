@@ -174,7 +174,6 @@ function printKitchenTicket(order,ticketType){
  if(!selected.length){alert("No "+(ticketType==="drink"?"drink":"food")+" items found in this order.");popup.close();return;}
  const itemRows=selected.map(item=>{
   const qty=Math.max(1,Math.floor(Number(item.quantity)||1)),addons=Array.isArray(item.addons)?item.addons:[],details=[];
-  if(item.combo_child)details.push("COMBO ITEM · "+safe(item.combo_parent));
   if(addons.length)details.push("ADD: "+addons.map(a=>safe(a.name)).join(", "));
   if(item.fulfillment_type==="takeaway"||order.order_type==="takeaway")details.push("PACK AS TAKEAWAY");
   if(item.note)details.push("NOTE: "+safe(item.note));
