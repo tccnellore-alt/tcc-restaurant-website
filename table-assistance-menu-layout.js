@@ -91,6 +91,54 @@
  @media(min-width:850px){.menu-intro .menu-intro-actions .tcc-table-action.bill{display:none!important}}
  `;
  document.head.append(style);
+
+ const placementFix=document.createElement("style");
+ placementFix.id="tcc-table-actions-clear-row-v2";
+ placementFix.textContent=`
+ @media(max-width:849px){
+  body.tcc-menu-page main.menu-page>section.menu-intro{
+   display:block!important;
+   height:auto!important;min-height:0!important;max-height:none!important;
+   padding-bottom:18px!important;margin-bottom:0!important;
+   overflow:visible!important;
+  }
+  body.tcc-menu-page main.menu-page>section.menu-intro>.container{
+   display:grid!important;
+   grid-template-columns:repeat(12,minmax(0,1fr))!important;
+   grid-template-rows:66px 78px!important;
+   grid-auto-rows:0!important;
+   row-gap:8px!important;
+   height:auto!important;min-height:0!important;max-height:none!important;
+   overflow:visible!important;
+  }
+  body.tcc-menu-page main.menu-page>section.menu-intro .menu-intro-actions{
+   display:grid!important;
+   grid-column:1 / 13!important;grid-row:2!important;
+   grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
+   grid-template-rows:66px!important;
+   align-items:stretch!important;align-content:start!important;
+   gap:10px!important;
+   position:relative!important;
+   width:100%!important;height:66px!important;min-height:66px!important;max-height:66px!important;
+   margin:0!important;padding:0!important;transform:none!important;
+   overflow:visible!important;box-sizing:border-box!important;
+  }
+  body.tcc-menu-page main.menu-page>section.menu-intro .menu-intro-actions>.tcc-google-review-tile{
+   grid-column:1!important;grid-row:1!important;
+   position:relative!important;inset:auto!important;
+   width:100%!important;height:66px!important;min-height:66px!important;max-height:66px!important;
+   margin:0!important;box-sizing:border-box!important;
+  }
+  body.tcc-menu-page main.menu-page>section.menu-intro .menu-intro-actions>.tcc-table-action.bill{
+   display:flex!important;grid-column:2!important;grid-row:1!important;
+   position:relative!important;inset:auto!important;align-self:stretch!important;justify-self:stretch!important;
+   width:100%!important;height:66px!important;min-height:66px!important;max-height:66px!important;
+   margin:0!important;padding:6px 8px!important;box-sizing:border-box!important;
+   transform:none!important;float:none!important;z-index:1!important;
+  }
+ }
+ `;
+ document.head.append(placementFix);
  let restored=false,billButton=null,note=null;
  function restore(){
   if(restored)return;
