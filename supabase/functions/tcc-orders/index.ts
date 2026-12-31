@@ -116,18 +116,8 @@ if(req.method==="GET"&&action==="orderdesk-live-poll"){
 if(req.method==="GET"&&action==="bill-request-history"){
  const offset=Math.max(0,Math.min(100000,Number(url.searchParams.get("offset")||0))),limit=Math.max(1,Math.min(100,Number(url.searchParams.get("limit")||50)));
  const rows=await db("tcc_table_assistance_requests?request_type=eq.bill&select=id,table_number,request_type,status,created_at,attended_at,attended_by,customer_name,customer_phone,order_number&order=created_at.desc&limit="+limit+"&offset="+offset);
- const requests=rows||[],tables=[...new Set(requests.map((r:any)=>String(r.table_number||"").trim()).filter(Boolean))];
- let recentOrders:any[]=[];
- if(requests.length&&tables.length){
-  const earliest=new Date(Math.min(...requests.map((r:any)=>Date.parse(r.created_at)||Date.now()))-4*60*60*1000).toISOString();
-  recentOrders=await db("tcc_orders?table_number=in.("+tables.map((t:string)=>encodeURIComponent(t)).join(",")+")&created_at=gte."+encodeURIComponent(earliest)+"&archived_at=is.null&status=not.in.(cancelled,rejected)&select=order_number,customer_name,customer_phone,table_number,created_at&order=created_at.desc&limit=2000");
- }
- const enriched=requests.map((r:any)=>{
-  const requestTime=Date.parse(r.created_at)||0;
-  const linked=recentOrders.find((o:any)=>String(o.table_number||"")===String(r.table_number||"")&&(Date.parse(o.created_at)||0)<=requestTime&&requestTime-(Date.parse(o.created_at)||0)<=4*60*60*1000);
-  return{...r,customer_name:r.customer_name||linked?.customer_name||"",customer_phone:r.customer_phone||linked?.customer_phone||"",order_number:r.order_number||linked?.order_number||""};
- });
- return json({requests:enriched,offset,limit,has_more:Array.isArray(rows)&&rows.length===limit});
+ const requests=(rows||[]).map((r:any)=>({...r,customer_name:r.customer_name||"",customer_phone:r.customer_phone||"",order_number:r.order_number||""}));
+ return json({requests,offset,limit,has_more:Array.isArray(rows)&&rows.length===limit});
 }
 if(req.method==="GET"&&action==="google-review-click-report"){
  const offset=Math.max(0,Math.min(100000,Number(url.searchParams.get("offset")||0))),limit=Math.max(1,Math.min(100,Number(url.searchParams.get("limit")||50)));
