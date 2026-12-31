@@ -295,6 +295,16 @@
  }
  `;
  document.head.append(ratingArrowFix);
+ const introSpacingFix=document.createElement("style");
+ introSpacingFix.id="tcc-table-intro-bottom-spacing-v8";
+ introSpacingFix.textContent=`
+ @media(max-width:849px){
+ body.tcc-menu-page main.menu-page>section.menu-intro{padding-bottom:0!important;margin-bottom:0!important}
+ body.tcc-menu-page main.menu-page>section.menu-intro>.container{padding-bottom:0!important;margin-bottom:0!important}
+ body.tcc-menu-page main.menu-page>section.menu-intro .menu-intro-actions{margin-bottom:0!important}
+ }
+ `;
+ document.head.append(introSpacingFix);
  let restored=false,billButton=null,note=null;
  function restore(){
   if(restored)return;
