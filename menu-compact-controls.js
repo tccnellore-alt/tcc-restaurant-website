@@ -26,7 +26,6 @@
       stopSearchAutoClose();
       if(!searchOpen)return;
       searchAutoCloseTimer=window.setTimeout(()=>{
-        if(document.activeElement===searchInput)return;
         clearSearch();
         setSearchOpen(false,false);
       },SEARCH_IDLE_MS);
