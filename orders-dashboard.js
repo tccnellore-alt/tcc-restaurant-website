@@ -52,20 +52,18 @@ document.addEventListener("click",async event=>{
 });
 function isScheduledOrderPause(){const parts=new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Kolkata",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(new Date()),hour=Number(parts.find(p=>p.type==="hour")?.value||0),minute=Number(parts.find(p=>p.type==="minute")?.value||0),minutes=hour*60+minute;return minutes>=0&&minutes<7*60;}
 let livePollBusy=false;
-let lastAssistancePollAt=0;
 async function pollLiveUpdates(){
  if(!token||!ordersInitialized||livePollBusy||viewingTrash||isScheduledOrderPause())return;
  livePollBusy=true;
  const pollStartedAt=Date.now();
- const includeAssistance=pollStartedAt-lastAssistancePollAt>=15000;
- if(includeAssistance)lastAssistancePollAt=pollStartedAt;
  try{
   const since=orderNotificationCursor||new Date(pollStartedAt-30000).toISOString();
-  const data=await request("orderdesk-live-poll",{query:{since,include_assistance:includeAssistance}});
+  // Always fetch pending table assistance alongside new orders so bill requests
+  // cannot be skipped by a second, competing 15-second timing gate.
+  const data=await request("orderdesk-live-poll",{query:{since,include_assistance:true}});
   await pollNewOrders(data);
-  if(includeAssistance)await refreshBillRequests(data);
+  await refreshBillRequests(data);
  }catch(error){
-  if(includeAssistance)lastAssistancePollAt=0;
   if(/log in/i.test(error.message)){token="";localStorage.removeItem(TOKEN_KEY);showLogin();}
   else console.warn("Unable to refresh live Order Desk data",error);
  }finally{livePollBusy=false;}
