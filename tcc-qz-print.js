@@ -71,12 +71,35 @@ function ticketText(order,kind,items){
  return lines.join("\n");
 }
 function cleanName(value){return String(value||"").replace(/\s*♛\s*BEST SELLER/gi,"").replace(/\s*✦\s*TCC\s+SPECIAL/gi,"").trim();}
-async function printText(kind,text){
+async function formatReceipt(kind,text){
+ const rows=String(text??"").replace(/\r/g,"").split("\n");
+ const output=["\x1B@"];
+ rows.forEach(raw=>{
+  const line=String(raw??"").replace(/₹/g,"Rs ").replace(/[·•]/g,"-").replace(/×/g,"x").replace(/[—–]/g,"-").normalize("NFKD").replace(/[\u0300-\u036f]/g,"").replace(/[^\x20-\x7E]/g,"").replace(/[ \t]+$/g,"");
+  if(!line){output.push("\n");return;}
+  if(/^TABLE\s*:/i.test(line)){
+   const table="TABLE "+line.replace(/^TABLE\s*:\s*/i,"").trim();
+   output.push("\x1Ba0","-".repeat(42),"\n","\x1Ba1","\x1bE\x01","\x1d!\x11",table,"\x1d!\x00","\x1bE\x00","\n","\x1Ba0","-".repeat(42),"\n");
+   return;
+  }
+  let align=0,bold=false,size="\x00";
+  if(/^(TCC - |THE COFFEE CLUB$|NELLORE$|Good Food, Brighter Days\.$|KITCHEN ORDER TICKET$|CUSTOMER BILL$)/i.test(line)||/^PLEASE PREPARE$/i.test(line)){align=1;bold=true;size="\x10";}
+  else if(/^\d+\s*x\s+/.test(line)){bold=true;size="\x10";}
+  else if(/^ORDER:/i.test(line)){bold=true;}
+  else if(/^GRAND TOTAL:/i.test(line)){bold=true;size="\x10";}
+  else if(/^TAKEAWAY$/i.test(line)){align=1;bold=true;size="\x11";}
+  output.push("\x1Ba"+align,"\x1bE"+(bold?"\x01":"\x00"),"\x1d!"+size,line,"\x1d!\x00","\x1bE\x00","\n");
+  if(kind==="bill"&&/^\s*Rs .+\s+x\s+\d+\s+=\s+Rs /i.test(line))output.push("-".repeat(42),"\n");
+ });
+ output.push("\x1Ba0","\x1bE\x00","\x1d!\x00","\n\n");
+ return output.join("");
+}
+function printText(kind,text){
  const printer=PRINTERS[kind];if(!printer)throw new Error("Unknown printer route.");
  if(!await connect(false))throw new Error("QZ Tray or the local signing service is not connected. Start both and retry.");
  const found=await qz.printers.find(printer);
  const config=qz.configs.create(found,{encoding:"CP437",copies:1});
- const payload="\x1B@\x1Ba\x00"+text+"\n\n\x1DV\x41\x03";
+ const payload=formatReceipt(kind,text)+"\x1DV\x41\x03";
  await qz.print(config,[{type:"raw",format:"plain",data:payload}]);
  status("Last print: "+printer,"ready");
  return true;
