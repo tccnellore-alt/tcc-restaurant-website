@@ -45,7 +45,7 @@ async function connect(showErrors){
   return false;
  }
 }
-function esc(value){return String(value??"").replace(/[\r\n\t]+/g," ").replace(/[^\x20-\x7E]/g,"?").trim();}
+function esc(value){return String(value??"").replace(/₹/g,"Rs ").replace(/[\r\n\t]+/g," ").replace(/[^\x20-\x7E]/g,"?").trim();}
 function rule(width){return "-".repeat(width)+"\n";}
 function wrap(value,width){
  const words=esc(value).split(/\s+/);const lines=[];let line="";
