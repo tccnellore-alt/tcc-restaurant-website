@@ -126,7 +126,7 @@ async function printVisit(v,rows){
  lines.push("Taxable items: "+fmt(taxableSubtotal),"Water bottles (GST exempt): "+fmt(waterSubtotal));
  if(takeawayFees)lines.push("Takeaway packing: "+fmt(takeawayFees));
  lines.push("GST 5% (excluding water): "+fmt(gst),"-".repeat(width),"GRAND TOTAL: "+fmt(total),"Cancelled/rejected orders excluded.","","Thank you for visiting TCC!","","");
- try{await window.TCCQZ.printText("bill",lines.join("\\n"));}
+ try{await window.TCCQZ.printText("bill",lines.join("\n"));}
  catch(error){alert("Could not print the bill. "+(error.message||"Check QZ Tray and the local printer service."));}
 }
 window.printTccVisitBill=printVisit;
