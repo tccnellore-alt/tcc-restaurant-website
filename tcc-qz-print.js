@@ -34,7 +34,7 @@ async function connect(showErrors){
  try{
   initSecurity();
   if(qz.websocket.isActive()){status("Printers connected · Click to reconnect","ready");return true;}
-  if(!connectionPromise)connectionPromise=qz.websocket.connect({host:"localhost",port:{ secure:8181, insecure:8182 }}).finally(()=>{connectionPromise=null;});
+  if(!connectionPromise)connectionPromise=qz.websocket.connect({host:"localhost",port:{ secure:[8181,8282,8383,8484], insecure:[8182,8283,8384,8485] }}).finally(()=>{connectionPromise=null;});
   await connectionPromise;
   status("Printers connected · QZ Tray ready","ready");
   return true;
