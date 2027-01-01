@@ -345,10 +345,7 @@
   notice.target="_blank";
   notice.rel="noopener noreferrer";
   notice.setAttribute("aria-label","Rate TCC on Google");
-  notice.addEventListener("click",()=>{
-   const reviewKey="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBjeHNkeXBxbGF2dHVsaWRweWRuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQ2NzM3MjcsImV4cCI6MjExMDI0OTcyN30.RJ6Q8gcGbC-cfX93oG-6Y7-YGpNkUCDzkrDioTHgM_A";
-   fetch("https://pcxsdypqlavtulidpydn.supabase.co/functions/v1/tcc-orders?action=track-google-review-click",{method:"POST",keepalive:true,headers:{"Content-Type":"application/json","apikey":reviewKey,"Authorization":"Bearer "+reviewKey},body:JSON.stringify({source:"menu",table_qr_token:new URLSearchParams(window.location.search).get("tcc_qr")||""})}).catch(()=>{});
-  });
+  
   notice.innerHTML='<span class="tcc-google-mark" aria-hidden="true">G</span><span class="tcc-google-copy"><span class="tcc-google-stars" aria-hidden="true">★★★★★</span><strong>ENJOYED YOUR VISIT?</strong><small class="takeaway-charge-amount">Rate Us on Google</small></span><span class="tcc-google-arrow" aria-hidden="true">›</span>';
   slot.replaceChildren(notice,billButton);
   if(note)slot.append(note);
