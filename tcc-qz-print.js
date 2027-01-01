@@ -20,6 +20,7 @@ function initSecurity(){
    .then(r=>{if(!r.ok)throw new Error("Certificate endpoint returned "+r.status);return r.text();})
    .then(resolve).catch(reject);
  });
+ qz.security.setSignatureAlgorithm("SHA512");
  qz.security.setSignaturePromise(function(toSign){
   return function(resolve,reject){
    fetch(LOCAL+"/sign",{method:"POST",mode:"cors",cache:"no-store",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:toSign})})
