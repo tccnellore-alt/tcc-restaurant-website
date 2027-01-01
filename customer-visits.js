@@ -100,23 +100,34 @@ function renderDetail(v){
 
  $("#closeCustomerVisit")?.addEventListener("click",()=>closeVisit(v));
 }
-function printVisit(v,rows){
- const popup=window.open("","_blank","width=420,height=800");if(!popup){alert("Please allow pop-ups to print the POS bill.");return;}
+async function printVisit(v,rows){
  const valid=rows.filter(o=>!["cancelled","rejected"].includes(orderStatus(o)));
  const isWater=item=>/water/i.test(String(item.name||""));
  const lineAmount=item=>Math.max(1,Number(item.quantity)||1)*(Number(item.unit_price||0)+(Array.isArray(item.addons)?item.addons.reduce((s,a)=>s+Number(a.price||0),0):0));
  const taxableSubtotal=valid.reduce((sum,o)=>sum+(Array.isArray(o.items)?o.items.filter(i=>String(i.item_status||"").toLowerCase()!=="cancelled"&&!isWater(i)).reduce((s,i)=>s+lineAmount(i),0):0),0);
  const waterSubtotal=valid.reduce((sum,o)=>sum+(Array.isArray(o.items)?o.items.filter(i=>String(i.item_status||"").toLowerCase()!=="cancelled"&&isWater(i)).reduce((s,i)=>s+lineAmount(i),0):0),0);
- const itemSubtotal=valid.reduce((sum,o)=>sum+(Array.isArray(o.items)?o.items.filter(i=>String(i.item_status||"").toLowerCase()!=="cancelled").reduce((s,i)=>s+lineAmount(i),0):0),0);
  const takeawayFees=valid.reduce((sum,o)=>sum+Math.max(0,Number(o.total||0)-(Array.isArray(o.items)?o.items.filter(i=>String(i.item_status||"").toLowerCase()!=="cancelled").reduce((s,i)=>s+lineAmount(i),0):0)),0);
- const gst=taxableSubtotal*0.05,total=taxableSubtotal+waterSubtotal+takeawayFees+gst;
- const orderMarkup=rows.map(o=>{
-  const items=Array.isArray(o.items)?o.items:[],cancelled=["cancelled","rejected"].includes(orderStatus(o));
-  const lines=items.filter(item=>String(item.item_status||"").toLowerCase()!=="cancelled").map(item=>{const addons=Array.isArray(item.addons)?item.addons:[],addonTotal=addons.reduce((s,a)=>s+Number(a.price||0),0),qty=Math.max(1,Number(item.quantity)||1),unit=Number(item.unit_price||0)+addonTotal,isCombo=!!item.combo_id,original=isCombo?Number(item.combo_original_price||item.unit_price||0)+addonTotal:unit,discount=isCombo?Math.max(0,Number(item.combo_savings||0)):0,finalUnit=unit;const rate=isCombo?'<small class="combo-price"><b>Combo value:</b> '+money(original)+'</small><small class="combo-discount"><b>Combo discount:</b> −'+money(discount)+'</small><small class="combo-final"><b>Final combo price:</b> '+money(finalUnit)+'</small>':money(unit);return '<tr><td><b>'+esc(item.name||"Item")+'</b>'+(addons.length?'<small class="addon">'+esc(addons.map(a=>a.name).join(", "))+'</small>':'')+'</td><td class="num">'+qty+'</td><td class="num">'+rate+'</td><td class="num">'+money(qty*finalUnit)+'</td></tr>';}).join("");
-  return '<section class="order"><div class="orderhead"><b>'+esc(o.order_number||"Order")+'</b><span>'+esc(shortTime(o.created_at))+'</span></div>'+(cancelled?'<p class="void">CANCELLED / REJECTED — EXCLUDED FROM TOTAL</p>':'')+'<table><thead><tr><th>Item</th><th>Qty</th><th>Rate</th><th>Amt</th></tr></thead><tbody>'+lines+'</tbody></table><div class="subtotal"><span>Order total</span><b>'+money(o.total)+'</b></div></section>';
- }).join("");
- const html='<!doctype html><html><head><meta charset="utf-8"><title>TCC Visit Bill</title><style>*{box-sizing:border-box}body{width:72mm;margin:0 auto;padding:2mm;color:#111;font:11px/1.35 Arial,sans-serif}h1{margin:0;text-align:center;font:700 20px Georgia,serif}p{margin:3px 0;text-align:center}.rule{border-top:1px dashed #333;margin:8px 0}.meta{display:flex;justify-content:space-between;gap:8px;margin:3px 0}.order{margin:8px 0;page-break-inside:avoid}.orderhead,.subtotal{display:flex;justify-content:space-between;gap:8px;margin:5px 0}table{width:100%;border-collapse:collapse;font-size:10px}th{text-align:left;border-bottom:1px solid #222;padding:4px 1px}td{padding:4px 1px;vertical-align:top;border-bottom:1px dotted #bbb}.num{text-align:right;white-space:nowrap}.addon{display:block;color:#555;font-size:9px}.combo-price,.combo-discount,.combo-final{display:block;font-size:9px;line-height:1.4;text-align:right;white-space:nowrap}.combo-discount{font-weight:bold}.combo-final{font-weight:800}.void{font-weight:bold;text-align:center}.grand{display:flex;justify-content:space-between;gap:8px;font-size:16px;font-weight:bold;margin:10px 0}.foot{text-align:center;margin-top:12px}@page{size:80mm auto;margin:3mm}@media print{body{width:72mm;padding:0}}</style></head><body><h1>TCC</h1><p><b>THE COFFEE CLUB · NELLORE</b></p><p>Good Food, Brighter Days.</p><div class="rule"></div><div class="meta"><b>Visit Bill</b><span>'+esc(dateTime(new Date().toISOString()))+'</span></div><div class="meta"><span>Table: <b>'+esc(v.table_number||"—")+'</b></span><span>Orders: '+rows.length+'</span></div><div class="meta"><span>Customer: '+esc(v.customer_name||"Guest")+'</span></div><div class="meta"><span>Mobile: '+esc(v.customer_phone||"—")+'</span></div><div class="meta"><span>Visit started: '+esc(dateTime(v.started_at))+'</span></div><div class="rule"></div>'+orderMarkup+'<div class="rule"></div><div class="subtotal"><span>Taxable items</span><b>'+money(taxableSubtotal)+'</b></div><div class="subtotal"><span>Water bottles (GST exempt)</span><b>'+money(waterSubtotal)+'</b></div>'+(takeawayFees?'<div class="subtotal"><span>Takeaway packing</span><b>'+money(takeawayFees)+'</b></div>':'')+'<div class="subtotal"><span>GST 5% (excluding water)</span><b>'+money(gst)+'</b></div><div class="grand"><span>GRAND TOTAL</span><span>'+money(total)+'</span></div><p>Cancelled/rejected orders are excluded.</p><div class="rule"></div><p class="foot">Thank you for visiting TCC!</p></body></html>';
- popup.document.open();popup.document.write(html);popup.document.close();popup.focus();setTimeout(()=>{popup.print();},350);popup.onafterprint=()=>popup.close();
+ const gst=taxableSubtotal*0.05,total=taxableSubtotal+waterSubtotal+takeawayFees+gst,width=42;
+ const fmt=n=>money(n).replace(/₹/g,"Rs ");
+ const lines=["TCC - THE COFFEE CLUB","NELLORE","Good Food, Brighter Days.","-".repeat(width),"CUSTOMER BILL",dateTime(new Date().toISOString()),"Table: "+(v.table_number||"-"),"Customer: "+(v.customer_name||"Guest"),"Mobile: "+(v.customer_phone||"-"),"Visit started: "+dateTime(v.started_at),"Orders: "+rows.length,"-".repeat(width)];
+ const wrap=value=>{const words=String(value||"").replace(/[\\r\\n\\t]+/g," ").split(/\\s+/);const out=[];let line="";for(const word of words){if(!word)continue;if(line&&line.length+1+word.length>width){out.push(line);line=word;}else line+=(line?" ":"")+word;}if(line)out.push(line);return out;};
+ rows.forEach(o=>{
+  lines.push("ORDER: "+(o.order_number||"Order")+"  "+shortTime(o.created_at));
+  if(["cancelled","rejected"].includes(orderStatus(o)))lines.push("CANCELLED / REJECTED - EXCLUDED");
+  (Array.isArray(o.items)?o.items:[]).filter(item=>String(item.item_status||"").toLowerCase()!=="cancelled").forEach(item=>{
+   const qty=Math.max(1,Number(item.quantity)||1),addons=Array.isArray(item.addons)?item.addons:[],addonTotal=addons.reduce((s,a)=>s+Number(a.price||0),0),unit=Number(item.unit_price||0)+addonTotal;
+   lines.push(...wrap(qty+" x "+item.name));
+   if(addons.length)lines.push(...wrap("  ADD: "+addons.map(a=>a.name).join(", ")));
+   if(item.combo_id){lines.push(...wrap("  Combo value: "+fmt(Number(item.combo_original_price||item.unit_price||0)+addonTotal)));lines.push(...wrap("  Combo discount: -"+fmt(Number(item.combo_savings||0))));}
+   lines.push("  "+fmt(unit)+" x "+qty+" = "+fmt(qty*unit));
+  });
+  lines.push("Order total: "+fmt(o.total),"-".repeat(width));
+ });
+ lines.push("Taxable items: "+fmt(taxableSubtotal),"Water bottles (GST exempt): "+fmt(waterSubtotal));
+ if(takeawayFees)lines.push("Takeaway packing: "+fmt(takeawayFees));
+ lines.push("GST 5% (excluding water): "+fmt(gst),"-".repeat(width),"GRAND TOTAL: "+fmt(total),"Cancelled/rejected orders excluded.","","Thank you for visiting TCC!","","");
+ try{await window.TCCQZ.printText("bill",lines.join("\\n"));}
+ catch(error){alert("Could not print the bill. "+(error.message||"Check QZ Tray and the local printer service."));}
 }
 window.printTccVisitBill=printVisit;
 
