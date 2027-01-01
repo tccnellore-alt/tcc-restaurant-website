@@ -71,7 +71,7 @@ function ticketText(order,kind,items){
  return lines.join("\n");
 }
 function cleanName(value){return String(value||"").replace(/\s*♛\s*BEST SELLER/gi,"").replace(/\s*✦\s*TCC\s+SPECIAL/gi,"").trim();}
-async function formatReceipt(kind,text){
+function formatReceipt(kind,text){
  const rows=String(text??"").replace(/\r/g,"").split("\n");
  const output=["\x1B@"];
  rows.forEach(raw=>{
@@ -94,7 +94,7 @@ async function formatReceipt(kind,text){
  output.push("\x1Ba0","\x1bE\x00","\x1d!\x00","\n\n");
  return output.join("");
 }
-function printText(kind,text){
+async function printText(kind,text){
  const printer=PRINTERS[kind];if(!printer)throw new Error("Unknown printer route.");
  if(!await connect(false))throw new Error("QZ Tray or the local signing service is not connected. Start both and retry.");
  const found=await qz.printers.find(printer);
