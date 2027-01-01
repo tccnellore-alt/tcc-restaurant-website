@@ -104,6 +104,17 @@ async function printText(kind,text){
  status("Last print: "+printer,"ready");
  return true;
 }
-window.TCCQZ={connect,printText,ticketText,status,printerFor:kind=>PRINTERS[kind]};
+
+async function printHtml(kind,html){
+ const printer=PRINTERS[kind];if(!printer)throw new Error("Unknown printer route.");
+ if(!await connect(false))throw new Error("QZ Tray or the local signing service is not connected. Start both and retry.");
+ const found=await qz.printers.find(printer);
+ const config=qz.configs.create(found,{margins:0,copies:1,colorType:"grayscale",jobName:"TCC "+kind.toUpperCase()+" RECEIPT"});
+ const data=[{type:"pixel",format:"html",flavor:"plain",data:String(html??""),options:{pageWidth:3.15}}];
+ await qz.print(config,data);
+ status("Last print: "+printer,"ready");
+ return true;
+}
+window.TCCQZ={connect,printText,printHtml,ticketText,status,printerFor:kind=>PRINTERS[kind]};
 document.addEventListener("DOMContentLoaded",()=>{status("Printer service · Checking…","idle");connect(false);});
 })();
